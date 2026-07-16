@@ -25,23 +25,23 @@ PROV_LABEL = {
 }
 
 CSS = """
-:root { --border:#e8eaed; --text:#202124; --sub:#80868b; --accent:#3d6fb4; --pos:#188038; --neg:#c5221f; }
+:root { --border:#d1d9e0; --grid:#eef0f2; --text:#1f2328; --sub:#59636e; --accent:#3d6fb4; --pos:#1a7f37; --neg:#c5221f; }
 * { box-sizing:border-box; margin:0; }
 body { font-family:Roboto,'Helvetica Neue',Arial,'Hiragino Kaku Gothic ProN',Meiryo,sans-serif;
-       background:#f6f7f9; color:var(--text); padding:16px;
+       background:#f6f8fa; color:var(--text); padding:16px;
        font-feature-settings:'tnum'; }
 .ds-banner { background:#fef7e0; border:1px solid #f9ab00; border-radius:6px;
              padding:10px 14px; margin-bottom:12px; font-size:13px; }
 .ds-page { background:#fff; border:1px solid var(--border); border-radius:8px;
            margin:0 auto 24px; position:relative;
-           box-shadow:0 1px 2px rgba(0,0,0,.04); }
+           box-shadow:0 1px 1px rgba(9,30,66,.06), 0 0 1px rgba(9,30,66,.10); }
 .ds-page-title { font-size:12px; color:var(--sub); padding:6px 12px;
                  border-bottom:1px solid var(--border); background:#fafafa;
                  border-radius:8px 8px 0 0; }
 .ds-comp { background:#fff; border:none; padding:8px 10px; overflow:hidden; }
-.ds-comp h3 { font-size:11px; font-weight:500; color:var(--sub); margin-bottom:6px;
+.ds-comp h3 { font-size:12px; font-weight:500; color:var(--sub); margin-bottom:8px;
               text-transform:none; letter-spacing:.2px; }
-.ds-kpi { font-size:32px; font-weight:400; font-variant-numeric:tabular-nums;
+.ds-kpi { font-size:32px; font-weight:600; font-variant-numeric:tabular-nums;
           letter-spacing:-.5px; line-height:1.15; }
 .ds-kpi-cmp { font-size:11px; color:var(--pos); margin-top:2px; }
 .ds-badge { display:inline-block; font-size:9px; color:#9aa0a6;
@@ -56,7 +56,7 @@ table.ds-table { border-collapse:collapse; width:100%; font-size:11px;
 table.ds-table th { text-align:left; color:var(--sub); font-weight:500;
                     border-bottom:1px solid #dadce0; padding:5px 8px; }
 table.ds-table th.num, table.ds-table td.num { text-align:right; }
-table.ds-table td { border-bottom:1px solid #f1f3f4; padding:5px 8px; }
+table.ds-table td { border-bottom:1px solid var(--grid); padding:6px 8px; }
 .ds-control { display:flex; align-items:center; gap:6px; font-size:12px; height:100%;
               border:1px solid #dadce0; border-radius:16px; padding:5px 12px;
               background:#fff; color:var(--sub); }
@@ -112,10 +112,10 @@ def svg_line(w=280, h=120, sv=None):
     lab = ""
     if labels:
         lab = "".join(f'<text x="{10 + i * (w - 20) / (len(series) - 1):.0f}" y="{h-1}" '
-                      f'text-anchor="middle" font-size="8" fill="#80868b">{html.escape(l)}</text>'
+                      f'text-anchor="middle" font-size="8" fill="#6e7781">{html.escape(l)}</text>'
                       for i, l in enumerate(labels) if len(labels) <= 13 or i % 2 == 0)
     return (f'<svg viewBox="0 0 {w} {h}" width="100%" height="{h}">'
-            f'<line x1="10" y1="{h-12}" x2="{w-10}" y2="{h-12}" stroke="#e8eaed"/>'
+            f'<line x1="10" y1="{h-12}" x2="{w-10}" y2="{h-12}" stroke="#eef0f2"/>'
             f'<polyline points="{pts}" fill="none" stroke="#3d6fb4" stroke-width="2"/>{lab}</svg>')
 
 
@@ -138,7 +138,7 @@ def svg_bar(w=280, h=120, horizontal=False, sv=None):
             bw = max(1, v * (w - label_w - 50) / 100)
             y = 4 + i * rh
             out.append(f'<rect x="{label_w}" y="{y:.0f}" width="{bw:.0f}" '
-                       f'height="{max(2, rh - 5):.0f}" rx="2" fill="#3d6fb4"/>')
+                       f'height="{max(2, rh - 5):.0f}" fill="#3d6fb4"/>')
             if labels:
                 out.append(f'<text x="{label_w-4}" y="{y + rh/2 + 2:.0f}" text-anchor="end" '
                            f'font-size="9" fill="#5f6368">{html.escape(labels[i][:12])}</text>')
@@ -151,14 +151,14 @@ def svg_bar(w=280, h=120, horizontal=False, sv=None):
             x = 10 + i * ((w - 20) / n)
             bh_ = v * (h - 34) / 100
             out.append(f'<rect x="{x:.0f}" y="{h - 14 - bh_:.0f}" width="{bw:.0f}" '
-                       f'height="{max(1, bh_):.0f}" rx="2" fill="#3d6fb4"/>')
+                       f'height="{max(1, bh_):.0f}" fill="#3d6fb4"/>')
             if raw:
                 out.append(f'<text x="{x + bw/2:.0f}" y="{h - 17 - bh_:.0f}" text-anchor="middle" '
                            f'font-size="8" fill="#202124">{fmt_num(raw[i])}</text>')
             if labels:
                 out.append(f'<text x="{x + bw/2:.0f}" y="{h-3}" text-anchor="middle" '
-                           f'font-size="8" fill="#80868b">{html.escape(labels[i][:8])}</text>')
-        out.append(f'<line x1="4" y1="{h-14}" x2="{w-4}" y2="{h-14}" stroke="#e8eaed"/>')
+                           f'font-size="8" fill="#6e7781">{html.escape(labels[i][:8])}</text>')
+        out.append(f'<line x1="4" y1="{h-14}" x2="{w-4}" y2="{h-14}" stroke="#eef0f2"/>')
     out.append("</svg>")
     return "".join(out)
 
@@ -174,7 +174,7 @@ def svg_pie(w=140, h=120, donut=False):
 
 def svg_gauge(w=200, h=110):
     return (f'<svg viewBox="0 0 {w} {h}" width="100%" height="{h}">'
-            '<path d="M20 100 A80 80 0 0 1 180 100" fill="none" stroke="#e8eaed" stroke-width="16"/>'
+            '<path d="M20 100 A80 80 0 0 1 180 100" fill="none" stroke="#eef0f2" stroke-width="16"/>'
             '<path d="M20 100 A80 80 0 0 1 130 26" fill="none" stroke="#3d6fb4" stroke-width="16"/>'
             '<text x="100" y="95" text-anchor="middle" font-size="20">68%</text></svg>')
 
@@ -183,8 +183,8 @@ def svg_scatter(w=280, h=120):
     pts = [(20, 90), (50, 70), (75, 80), (100, 55), (130, 60), (160, 40), (200, 45), (240, 25)]
     dots = "".join(f'<circle cx="{x}" cy="{y}" r="4" fill="#3d6fb4" opacity="0.8"/>' for x, y in pts)
     return (f'<svg viewBox="0 0 {w} {h}" width="100%" height="{h}">'
-            f'<line x1="10" y1="{h-10}" x2="{w-10}" y2="{h-10}" stroke="#dadce0"/>'
-            f'<line x1="10" y1="10" x2="10" y2="{h-10}" stroke="#dadce0"/>{dots}</svg>')
+            f'<line x1="10" y1="{h-10}" x2="{w-10}" y2="{h-10}" stroke="#d8dde3"/>'
+            f'<line x1="10" y1="10" x2="10" y2="{h-10}" stroke="#d8dde3"/>{dots}</svg>')
 
 
 def svg_geo(w=280, h=120):
@@ -259,7 +259,7 @@ def render_body(comp):
         return '<div class="ds-control">🔍 ' + esc(comp.get("title", "入力")) + "</div>"
     if t == "slider_control":
         return ('<div class="ds-control"><svg viewBox="0 0 120 12" width="120" height="12">'
-                '<line x1="4" y1="6" x2="116" y2="6" stroke="#dadce0" stroke-width="3"/>'
+                '<line x1="4" y1="6" x2="116" y2="6" stroke="#d8dde3" stroke-width="3"/>'
                 '<line x1="30" y1="6" x2="90" y2="6" stroke="#3d6fb4" stroke-width="3"/>'
                 '<circle cx="30" cy="6" r="5" fill="#3d6fb4"/><circle cx="90" cy="6" r="5" fill="#3d6fb4"/>'
                 "</svg></div>")
@@ -295,7 +295,9 @@ def render_component(comp, layout_mode, canvas):
     if comp.get("component_type") in ("bar", "time_series", "line", "area") and not _real:
         prov = prov or "placeholder"
     badges = ""
-    if prov:
+    # 実データ検証済みはデフォルト扱いでバッジを出さない。
+    # 注意が必要な由来(仮値・サンプル・匿名化)だけを表示してノイズを減らす
+    if prov and prov != "verified_real":
         badges += f'<span class="ds-badge">{esc(PROV_LABEL.get(prov, prov))}</span> '
     if needs_test:
         badges += '<span class="ds-badge ds-warn">要実機確認 — 承認対象外</span>'
