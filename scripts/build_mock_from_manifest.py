@@ -130,6 +130,19 @@ def norm_series(sv, fallback):
     return labels, [v / top * 100 for v in raw], raw, True
 
 
+def tick_indices(n, w):
+    """幅 w px に収まる軸ラベルの添字を返す。最大 w/90 個、先頭と末尾は必ず含める。
+    回転はさせない(Datawrapper 規範: 回転ラベルは読みにくく省スペース効果も薄い)。"""
+    if n <= 0:
+        return []
+    max_ticks = max(3, int(w / 90))
+    if n <= max_ticks:
+        return list(range(n))
+    step = (n - 1) / (max_ticks - 1)
+    idx = sorted({round(i * step) for i in range(max_ticks)})
+    return [i for i in idx if 0 <= i < n]
+
+
 def fmt_num(v):
     if v == int(v):
         v = int(v)
@@ -168,10 +181,11 @@ def svg_line(w=280, h=120, sv=None, comp=None):
     labels = series_list[0].get("labels")
     if labels:
         n = len(labels)
+        show = set(tick_indices(n, w - label_pad))
         out.append("".join(
             f'<text x="{10 + i * (w - 20 - label_pad) / max(1, n - 1):.0f}" y="{h-1}" '
-            f'text-anchor="middle" font-size="8" fill="#6e7781">{html.escape(l)}</text>'
-            for i, l in enumerate(labels) if n <= 13 or i % 2 == 0))
+            f'text-anchor="middle" font-size="10" fill="#6e7781">{html.escape(l)}</text>'
+            for i, l in enumerate(labels) if i in show))
     out.append("</svg>")
     return "".join(out)
 
@@ -240,8 +254,9 @@ def svg_gauge(w=200, h=110):
 
 
 def svg_scatter(w=280, h=120):
-    pts = [(20, 90), (50, 70), (75, 80), (100, 55), (130, 60), (160, 40), (200, 45), (240, 25)]
-    dots = "".join(f'<circle cx="{x}" cy="{y}" r="4" fill="#3d6fb4" opacity="0.8"/>' for x, y in pts)
+    rel = [(0.07, 0.75), (0.18, 0.58), (0.27, 0.67), (0.36, 0.46), (0.46, 0.5),
+           (0.57, 0.33), (0.71, 0.38), (0.86, 0.21)]
+    dots = "".join(f'<circle cx="{x*w:.0f}" cy="{y*h:.0f}" r="4" fill="#3d6fb4" opacity="0.8"/>' for x, y in rel)
     return (f'<svg viewBox="0 0 {w} {h}" width="100%" height="{h}">'
             f'<line x1="10" y1="{h-10}" x2="{w-10}" y2="{h-10}" stroke="#d8dde3"/>'
             f'<line x1="10" y1="10" x2="10" y2="{h-10}" stroke="#d8dde3"/>{dots}</svg>')
@@ -249,18 +264,18 @@ def svg_scatter(w=280, h=120):
 
 def svg_geo(w=280, h=120):
     return (f'<svg viewBox="0 0 {w} {h}" width="100%" height="{h}">'
-            '<rect x="10" y="10" width="260" height="100" fill="#e8f0fe" rx="4"/>'
-            '<circle cx="90" cy="50" r="14" fill="#3d6fb4" opacity="0.7"/>'
-            '<circle cx="170" cy="75" r="9" fill="#3d6fb4" opacity="0.7"/>'
-            '<circle cx="220" cy="40" r="6" fill="#3d6fb4" opacity="0.7"/>'
-            f'<text x="{w/2:.0f}" y="{h-4}" text-anchor="middle" font-size="9" fill="#5f6368">地図(近似表示)</text></svg>')
+            f'<rect x="10" y="10" width="{w-20}" height="{h-20}" fill="#e8f0fe" rx="4"/>'
+            f'<circle cx="{w*0.32:.0f}" cy="{h*0.42:.0f}" r="{h*0.12:.0f}" fill="#3d6fb4" opacity="0.7"/>'
+            f'<circle cx="{w*0.61:.0f}" cy="{h*0.62:.0f}" r="{h*0.08:.0f}" fill="#3d6fb4" opacity="0.7"/>'
+            f'<circle cx="{w*0.79:.0f}" cy="{h*0.33:.0f}" r="{h*0.05:.0f}" fill="#3d6fb4" opacity="0.7"/>'
+            f'<text x="{w/2:.0f}" y="{h-4}" text-anchor="middle" font-size="10" fill="#5f6368">地図(近似表示)</text></svg>')
 
 
 def svg_treemap(w=280, h=120):
-    rects = [(0, 0, 150, 120, "#3d6fb4"), (150, 0, 80, 70, "#6f95c8"),
-             (230, 0, 50, 70, "#a5bedd"), (150, 70, 130, 50, "#cddcee")]
+    rects = [(0, 0, w*0.54, h, "#3d6fb4"), (w*0.54, 0, w*0.28, h*0.58, "#6f95c8"),
+             (w*0.82, 0, w*0.18, h*0.58, "#a5bedd"), (w*0.54, h*0.58, w*0.46, h*0.42, "#cddcee")]
     return (f'<svg viewBox="0 0 {w} {h}" width="100%" height="{h}">'
-            + "".join(f'<rect x="{x}" y="{y}" width="{ww}" height="{hh}" fill="{c}" stroke="#fff"/>'
+            + "".join(f'<rect x="{x:.0f}" y="{y:.0f}" width="{ww:.0f}" height="{hh:.0f}" fill="{c}" stroke="#fff"/>'
                       for x, y, ww, hh, c in rects) + "</svg>")
 
 
@@ -281,7 +296,7 @@ def render_table(comp):
     return f'<table class="ds-table"><thead><tr>{th}</tr></thead><tbody>{trs}</tbody></table>'
 
 
-def render_body(comp):
+def render_body(comp, cw=280, ch=120):
     t = comp.get("component_type")
     sv = comp.get("sample_values") or {}
     if t == "scorecard":
@@ -292,23 +307,23 @@ def render_body(comp):
     if t in ("table", "pivot_table"):
         return render_table(comp)
     if t in ("time_series", "line"):
-        return svg_line(sv=sv, comp=comp)
+        return svg_line(w=cw, h=ch, sv=sv, comp=comp)
     if t == "area":
-        return svg_area()
+        return svg_area(w=cw, h=ch)
     if t == "bar":
         horiz = "horizontal" in str(comp.get("component_variant", "")) or \
                 (isinstance(sv, dict) and sv.get("categories") and len(sv.get("categories", [])) > 0)
-        return svg_bar(horizontal=horiz, sv=sv, comp=comp)
+        return svg_bar(w=cw, h=ch, horizontal=horiz, sv=sv, comp=comp)
     if t == "pie":
         return svg_pie(donut="donut" in str(comp.get("component_variant", "")))
     if t in ("gauge", "bullet"):
-        return svg_gauge()
+        return svg_gauge(w=min(cw, 260), h=min(ch, 130))
     if t in ("scatter",):
-        return svg_scatter()
+        return svg_scatter(w=cw, h=ch)
     if t == "geo_map":
-        return svg_geo()
+        return svg_geo(w=cw, h=ch)
     if t == "treemap":
-        return svg_treemap()
+        return svg_treemap(w=cw, h=ch)
     if t == "date_range_control":
         label = (comp.get("title") + ": ") if comp.get("title") else ""
         return f'<div class="ds-control">📅 {esc(label)}{esc(sv.get("value", "過去30日間"))} ▾</div>' 
@@ -366,12 +381,16 @@ def render_component(comp, layout_mode, canvas):
     title = comp.get("title") or comp.get("mock_id")
     title_html = f"<h3>{esc(title)}</h3>" if comp.get("component_type") not in NO_TITLE_TYPES_BADGE else ""
     comp_class = "ds-comp ds-inline" if is_control_like else "ds-comp"
+    # チャートSVGの実描画サイズ: カード内寸(パディングとタイトル行を差し引く)
+    lay = comp.get("layout") or {}
+    cw = max(120, int(lay.get("width", 300)) - 20)
+    ch = max(60, int(lay.get("height", 140)) - (34 if title_html else 16) - (18 if badges else 0))
     return (f'<div class="{comp_class}" style="{style}" '
             f'data-mock-id="{esc(comp["mock_id"])}" '
             f'data-ds-component="{esc(comp["component_type"])}" '
             f'data-capability-id="{esc(",".join(comp.get("capability_ids", [])))}" '
             f'data-feasibility="{esc(feas)}">'
-            f"{title_html}{render_body(comp)}{badges}</div>")
+            f"{title_html}{render_body(comp, cw, ch)}{badges}</div>")
 
 
 def main():
