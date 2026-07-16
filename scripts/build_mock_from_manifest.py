@@ -71,6 +71,31 @@ table.ds-table td { border-bottom:1px solid var(--grid); padding:6px 8px; }
 svg text { font-family:inherit; }
 """
 
+# カテゴリカル固定パレット(最大6色 + 脇役グレー)。順番は固定、循環させない。
+# 7個目以降のエンティティは「その他」としてグレーに畳む(dataviz 規範)
+CATEGORICAL_PALETTE = ["#3d6fb4", "#d9822b", "#2f9e8f", "#8e6cb8", "#c05b5b", "#7f8a4a"]
+MUTED_GRAY = "#c4ccd4"
+
+
+def resolve_series_color(comp, name, idx):
+    """component.color 仕様に基づき、シリーズ/エンティティ名 → 色を解決する。
+
+    color: { "mode": "single" | "dimension_values" | "sequential",
+             "map": {"東京DC": "#3d6fb4", ...},   # dimension_values の固定割当
+             "focus": "SKU-002" }                  # 指定時: focus のみアクセント、他はグレー
+    """
+    spec = comp.get("color") or {}
+    mode = spec.get("mode", "single")
+    if spec.get("focus"):
+        return CATEGORICAL_PALETTE[0] if name == spec["focus"] else MUTED_GRAY
+    if mode == "dimension_values":
+        m = spec.get("map") or {}
+        if name in m:
+            return m[name]
+        return CATEGORICAL_PALETTE[idx] if idx < len(CATEGORICAL_PALETTE) else MUTED_GRAY
+    return CATEGORICAL_PALETTE[0]
+
+
 BAR_SERIES = [78, 62, 88, 45, 70, 55, 92, 60]
 LINE_SERIES = [30, 42, 38, 55, 50, 66, 72, 68, 80, 84, 78, 90]
 
@@ -111,20 +136,44 @@ def fmt_num(v):
     return f"{v:,}"
 
 
-def svg_line(w=280, h=120, sv=None):
-    labels, series, raw, real = norm_series(sv, LINE_SERIES)
-    if len(series) < 2:
-        series = series * 2
-    pts = " ".join(f"{10 + i * (w - 20) / (len(series) - 1):.0f},{h - 10 - v * (h - 30) / 100:.0f}"
-                   for i, v in enumerate(series))
-    lab = ""
+def svg_line(w=280, h=120, sv=None, comp=None):
+    comp = comp or {}
+    multi = isinstance(sv, dict) and isinstance(sv.get("series"), list) and sv["series"]
+    if not multi:
+        labels, series, raw, real = norm_series(sv, LINE_SERIES)
+        series_list = [{"name": None, "vals": series, "labels": labels}]
+        gmax = 100
+    else:
+        # series: [{"name": "東京DC", "points": [["W14", 3], ...]}, ...]
+        gmax = max((float(pt[1]) for s in sv["series"] for pt in s.get("points", [])), default=1) or 1
+        series_list = []
+        for s in sv["series"]:
+            pts = s.get("points", [])
+            series_list.append({"name": s.get("name"),
+                                "vals": [float(p[1]) / gmax * 100 for p in pts],
+                                "labels": [str(p[0]) for p in pts]})
+    out = [f'<svg viewBox="0 0 {w} {h}" width="100%" height="{h}">',
+           f'<line x1="10" y1="{h-12}" x2="{w-10}" y2="{h-12}" stroke="#eef0f2"/>']
+    label_pad = 60 if multi else 0
+    for si, s in enumerate(series_list):
+        vals = s["vals"] if len(s["vals"]) >= 2 else s["vals"] * 2
+        color = resolve_series_color(comp, s["name"], si) if s["name"] else "#3d6fb4"
+        pts = " ".join(f"{10 + i * (w - 20 - label_pad) / (len(vals) - 1):.0f},"
+                       f"{h - 14 - v * (h - 34) / 100:.0f}" for i, v in enumerate(vals))
+        out.append(f'<polyline points="{pts}" fill="none" stroke="{color}" stroke-width="2"/>')
+        if s["name"]:  # 凡例ではなく線の終端に直接ラベル
+            last_y = h - 14 - vals[-1] * (h - 34) / 100
+            out.append(f'<text x="{w - 6 - label_pad + 4}" y="{last_y + 3:.0f}" font-size="9" '
+                       f'fill="{color}">{html.escape(str(s["name"])[:10])}</text>')
+    labels = series_list[0].get("labels")
     if labels:
-        lab = "".join(f'<text x="{10 + i * (w - 20) / (len(series) - 1):.0f}" y="{h-1}" '
-                      f'text-anchor="middle" font-size="8" fill="#6e7781">{html.escape(l)}</text>'
-                      for i, l in enumerate(labels) if len(labels) <= 13 or i % 2 == 0)
-    return (f'<svg viewBox="0 0 {w} {h}" width="100%" height="{h}">'
-            f'<line x1="10" y1="{h-12}" x2="{w-10}" y2="{h-12}" stroke="#eef0f2"/>'
-            f'<polyline points="{pts}" fill="none" stroke="#3d6fb4" stroke-width="2"/>{lab}</svg>')
+        n = len(labels)
+        out.append("".join(
+            f'<text x="{10 + i * (w - 20 - label_pad) / max(1, n - 1):.0f}" y="{h-1}" '
+            f'text-anchor="middle" font-size="8" fill="#6e7781">{html.escape(l)}</text>'
+            for i, l in enumerate(labels) if n <= 13 or i % 2 == 0))
+    out.append("</svg>")
+    return "".join(out)
 
 
 def svg_area(w=280, h=120):
@@ -135,7 +184,7 @@ def svg_area(w=280, h=120):
             f'<polyline points="{pts}" fill="none" stroke="#3d6fb4" stroke-width="2"/></svg>')
 
 
-def svg_bar(w=280, h=120, horizontal=False, sv=None):
+def svg_bar(w=280, h=120, horizontal=False, sv=None, comp=None):
     labels, series, raw, real = norm_series(sv, BAR_SERIES)
     n = len(series)
     out = [f'<svg viewBox="0 0 {w} {h}" width="100%" height="{h}">']
@@ -145,8 +194,11 @@ def svg_bar(w=280, h=120, horizontal=False, sv=None):
         for i, v in enumerate(series):
             bw = max(1, v * (w - label_w - 50) / 100)
             y = 4 + i * rh
+            bar_color = resolve_series_color(comp or {}, labels[i] if labels else None, i) \
+                if (comp or {}).get("color", {}).get("mode") == "dimension_values" \
+                   or (comp or {}).get("color", {}).get("focus") else "#3d6fb4"
             out.append(f'<rect x="{label_w}" y="{y:.0f}" width="{bw:.0f}" '
-                       f'height="{max(2, rh - 5):.0f}" fill="#3d6fb4"/>')
+                       f'height="{max(2, rh - 5):.0f}" fill="{bar_color}"/>')
             if labels:
                 out.append(f'<text x="{label_w-4}" y="{y + rh/2 + 2:.0f}" text-anchor="end" '
                            f'font-size="9" fill="#5f6368">{html.escape(labels[i][:12])}</text>')
@@ -240,13 +292,13 @@ def render_body(comp):
     if t in ("table", "pivot_table"):
         return render_table(comp)
     if t in ("time_series", "line"):
-        return svg_line(sv=sv)
+        return svg_line(sv=sv, comp=comp)
     if t == "area":
         return svg_area()
     if t == "bar":
         horiz = "horizontal" in str(comp.get("component_variant", "")) or \
                 (isinstance(sv, dict) and sv.get("categories") and len(sv.get("categories", [])) > 0)
-        return svg_bar(horizontal=horiz, sv=sv)
+        return svg_bar(horizontal=horiz, sv=sv, comp=comp)
     if t == "pie":
         return svg_pie(donut="donut" in str(comp.get("component_variant", "")))
     if t in ("gauge", "bullet"):

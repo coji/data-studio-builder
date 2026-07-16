@@ -241,6 +241,39 @@ def main():
             if not (isinstance(cs, int) and isinstance(sp, int) and 1 <= cs <= 12 and 1 <= sp <= 12 and cs + sp <= 13):
                 errors.append(f"{cid}: responsive では layout.col_start/col_span を12列グリッド内で指定")
 
+    # 色仕様の検査: series_order 禁止・UNIFY(同一エンティティ=同一色)・色数上限
+    ALLOWED_COLOR_MODES = {"single", "dimension_values", "sequential"}
+    value_color_map = {}   # エンティティ値 → (色, 最初に使った mock_id)
+    for comp in manifest.get("components", []):
+        cid = comp.get("mock_id", "?")
+        spec = comp.get("color")
+        if spec is None:
+            # ブレークダウン(複数シリーズ)があるのに色仕様が無い場合は注意喚起
+            sv = comp.get("sample_values") or {}
+            if isinstance(sv.get("series"), list) and len(sv.get("series", [])) > 1:
+                warnings.append(f"{cid}: 複数シリーズがあるのに color 仕様が無い。"
+                                "識別が目的なら mode=dimension_values で値→色を固定すること")
+            continue
+        mode = spec.get("mode")
+        if mode == "series_order":
+            errors.append(f"{cid}: color.mode=series_order は禁止。フィルタで並びが変わると"
+                          "同じエンティティの色が変わり閲覧者の学習を破壊する。"
+                          "識別には dimension_values(値→色の固定マップ)を使うこと")
+        elif mode is not None and mode not in ALLOWED_COLOR_MODES:
+            errors.append(f"{cid}: color.mode={mode} は不正 (許可: {sorted(ALLOWED_COLOR_MODES)})")
+        cmap = spec.get("map") or {}
+        if len(set(cmap.values())) > 6:
+            warnings.append(f"{cid}: カラーマップが6色を超えている。识別可能な上限を超えるため"
+                            "『その他』へ畳むかチャートを分けること")
+        for value, color in cmap.items():
+            prev = value_color_map.get(value)
+            if prev and prev[0].lower() != str(color).lower():
+                errors.append(f"{cid}: 『{value}』に {color} が割られているが、"
+                              f"{prev[1]} では {prev[0]}。同じエンティティは全チャートで"
+                              "同じ色にすること(IBCS UNIFY / レポートレベルのカラーマップで統一)")
+            else:
+                value_color_map.setdefault(value, (str(color), cid))
+
     # freeform: 部品同士の重なり検出(Data Studio では前面/背面で合法だが、
     # 意図しない重なりはモックを壊すので、装飾系(rectangle/image)以外は警告する)
     if layout_mode == "freeform":
