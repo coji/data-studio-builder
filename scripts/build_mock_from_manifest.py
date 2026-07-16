@@ -17,6 +17,13 @@ import json
 import sys
 from pathlib import Path
 
+# コントロール類はラベルをピル内に表示し(実物と同じ)、タイトル行も由来バッジも描かない
+NO_TITLE_TYPES_BADGE = {"text", "rectangle", "image", "button",
+                        "date_range_control", "dropdown_control", "fixed_size_list_control",
+                        "input_box_control", "slider_control", "checkbox_control",
+                        "advanced_filter_control", "preset_filter_control",
+                        "data_control", "dimension_control"}
+
 PROV_LABEL = {
     "verified_real": "実データ検証済み",
     "anonymized_real": "匿名化実データ",
@@ -39,6 +46,7 @@ body { font-family:Roboto,'Helvetica Neue',Arial,'Hiragino Kaku Gothic ProN',Mei
                  border-bottom:1px solid var(--border); background:#fafafa;
                  border-radius:8px 8px 0 0; }
 .ds-comp { background:#fff; border:none; padding:8px 10px; overflow:hidden; }
+.ds-comp.ds-inline { display:flex; align-items:center; gap:8px; }
 .ds-comp h3 { font-size:12px; font-weight:500; color:var(--sub); margin-bottom:8px;
               text-transform:none; letter-spacing:.2px; }
 .ds-kpi { font-size:32px; font-weight:600; font-variant-numeric:tabular-nums;
@@ -295,23 +303,18 @@ def render_component(comp, layout_mode, canvas):
     if comp.get("component_type") in ("bar", "time_series", "line", "area") and not _real:
         prov = prov or "placeholder"
     badges = ""
+    is_control_like = comp.get("component_type") in NO_TITLE_TYPES_BADGE
     # 実データ検証済みはデフォルト扱いでバッジを出さない。
-    # 注意が必要な由来(仮値・サンプル・匿名化)だけを表示してノイズを減らす
-    if prov and prov != "verified_real":
+    # コントロール/コンテンツ類の表示値はデータの主張ではないため由来バッジ自体を描かない
+    if prov and prov != "verified_real" and not is_control_like:
         badges += f'<span class="ds-badge">{esc(PROV_LABEL.get(prov, prov))}</span> '
     if needs_test:
         badges += '<span class="ds-badge ds-warn">要実機確認 — 承認対象外</span>'
 
     title = comp.get("title") or comp.get("mock_id")
-    # コントロール類はラベルをピル内に表示する(Data Studio の実物と同じ)ため、
-    # 別建てのタイトル行を描かない(高さ44pxに収まらず切れる)
-    NO_TITLE_TYPES = {"text", "rectangle", "image", "button",
-                      "date_range_control", "dropdown_control", "fixed_size_list_control",
-                      "input_box_control", "slider_control", "checkbox_control",
-                      "advanced_filter_control", "preset_filter_control",
-                      "data_control", "dimension_control"}
-    title_html = f"<h3>{esc(title)}</h3>" if comp.get("component_type") not in NO_TITLE_TYPES else ""
-    return (f'<div class="ds-comp" style="{style}" '
+    title_html = f"<h3>{esc(title)}</h3>" if comp.get("component_type") not in NO_TITLE_TYPES_BADGE else ""
+    comp_class = "ds-comp ds-inline" if is_control_like else "ds-comp"
+    return (f'<div class="{comp_class}" style="{style}" '
             f'data-mock-id="{esc(comp["mock_id"])}" '
             f'data-ds-component="{esc(comp["component_type"])}" '
             f'data-capability-id="{esc(",".join(comp.get("capability_ids", [])))}" '
