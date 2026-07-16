@@ -1,0 +1,12 @@
+{
+  "spreadsheet_url": "",
+  "spreadsheet_id": "",
+  "worksheet_name": "",
+  "optional_range": "",
+  "header_row": 1,
+  "access_method": "shared_link | csv_export | column_list_only | anonymized_sample",
+  "access_status": "OK | BLOCKED | NEEDS_VERIFICATION",
+  "contains_sensitive_data": false,
+  "data_owner": "",
+  "selected_at": ""
+}

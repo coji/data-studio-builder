@@ -1,0 +1,128 @@
+{
+  "pipeline_version": "1",
+  "task_slug": "example-sales-dashboard",
+  "nodes": [
+    {
+      "node_id": "src_sales",
+      "type": "source_worksheet",
+      "description": "売上明細の生データ",
+      "spreadsheet_id": "1AbC...",
+      "worksheet_name": "売上明細",
+      "range": "A1:M",
+      "columns": [
+        { "name": "売上日", "type": "date" },
+        { "name": "商品名", "type": "text" },
+        { "name": "カテゴリ", "type": "text" },
+        { "name": "地域", "type": "text" },
+        { "name": "数量", "type": "number" },
+        { "name": "売上金額", "type": "number" },
+        { "name": "キャンセル区分", "type": "boolean" }
+      ],
+      "status": "VERIFIED"
+    },
+    {
+      "node_id": "src_target",
+      "type": "source_worksheet",
+      "description": "月次目標(手入力)",
+      "spreadsheet_id": "1AbC...",
+      "worksheet_name": "月次目標",
+      "range": "A1:C",
+      "columns": [
+        { "name": "対象月", "type": "date" },
+        { "name": "地域", "type": "text" },
+        { "name": "目標金額", "type": "number" }
+      ],
+      "grain": ["対象月", "地域"],
+      "status": "VERIFIED"
+    },
+    {
+      "node_id": "stg_sales_clean",
+      "type": "derived_worksheet",
+      "description": "キャンセル除外 + 月列を追加した作業シート",
+      "inputs": ["src_sales"],
+      "worksheet_name": "作業_売上クレンジング",
+      "transform": {
+        "kind": "QUERY",
+        "formula": "=QUERY('売上明細'!A:M, \"select * where H = FALSE\", 1)",
+        "uses_columns": { "src_sales": ["売上日", "商品名", "カテゴリ", "地域", "数量", "売上金額", "キャンセル区分"] }
+      },
+      "columns": [
+        { "name": "売上日", "type": "date" },
+        { "name": "売上月", "type": "date", "derived_by": "EOMONTH等で月初日に正規化" },
+        { "name": "商品名", "type": "text" },
+        { "name": "カテゴリ", "type": "text" },
+        { "name": "地域", "type": "text" },
+        { "name": "数量", "type": "number" },
+        { "name": "売上金額", "type": "number" }
+      ],
+      "status": "PLANNED"
+    },
+    {
+      "node_id": "ds_sales",
+      "type": "data_source",
+      "description": "Data Studio データソース: 売上(クレンジング済)",
+      "inputs": ["stg_sales_clean"],
+      "connector": "google_sheets",
+      "columns": "inherit",
+      "status": "PLANNED"
+    },
+    {
+      "node_id": "ds_target",
+      "type": "data_source",
+      "description": "Data Studio データソース: 月次目標",
+      "inputs": ["src_target"],
+      "connector": "google_sheets",
+      "columns": "inherit",
+      "status": "PLANNED"
+    },
+    {
+      "node_id": "blend_sales_vs_target",
+      "type": "blend",
+      "description": "売上と目標の突合(月×地域)",
+      "inputs": ["ds_sales", "ds_target"],
+      "join": {
+        "type": "left_outer",
+        "keys": [
+          { "left": "売上月", "right": "対象月" },
+          { "left": "地域", "right": "地域" }
+        ]
+      },
+      "grain_verified": true,
+      "grain_note": "src_target は 対象月×地域 でユニーク(grain 宣言)なので水増しなし",
+      "columns": [
+        { "name": "売上月", "type": "date" },
+        { "name": "地域", "type": "text" },
+        { "name": "売上金額", "type": "number" },
+        { "name": "目標金額", "type": "number" }
+      ],
+      "status": "PLANNED"
+    },
+    {
+      "node_id": "cf_achievement_rate",
+      "type": "calculated_field",
+      "description": "達成率 = 売上合計 / 目標合計",
+      "inputs": ["blend_sales_vs_target"],
+      "expression": "SUM(売上金額) / SUM(目標金額)",
+      "output_column": { "name": "達成率", "type": "number" },
+      "status": "PLANNED"
+    },
+    {
+      "node_id": "flt_region",
+      "type": "filter",
+      "description": "地域ドロップダウン(ページ全体)",
+      "inputs": ["ds_sales"],
+      "field": "地域",
+      "scope": "page",
+      "status": "PLANNED"
+    },
+    {
+      "node_id": "chart_achievement_by_region",
+      "type": "chart",
+      "description": "地域別 目標達成率 (mock-manifest の mock_id と対応)",
+      "inputs": ["blend_sales_vs_target", "cf_achievement_rate"],
+      "mock_id": "achievement-by-region",
+      "uses_columns": { "blend_sales_vs_target": ["地域"], "cf_achievement_rate": ["達成率"] },
+      "status": "PLANNED"
+    }
+  ]
+}

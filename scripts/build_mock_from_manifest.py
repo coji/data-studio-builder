@@ -1,0 +1,374 @@
+#!/usr/bin/env python3
+# /// script
+# requires-python = ">=3.9"
+# dependencies = []
+# ///
+"""mock-manifest.json から制約付きHTMLモックを生成する。
+
+使い方:
+  python3 build_mock_from_manifest.py <manifest.json> -o <index.html>
+
+manifest に存在しない部品は一切描画しない。各部品には
+data-mock-id / data-ds-component / data-capability-id / data-feasibility が付く。
+"""
+import argparse
+import html
+import json
+import sys
+from pathlib import Path
+
+PROV_LABEL = {
+    "verified_real": "実データ検証済み",
+    "anonymized_real": "匿名化実データ",
+    "verification_sample": "検証用サンプル",
+    "placeholder": "表示イメージ用の仮値",
+}
+
+CSS = """
+:root { --border:#e8eaed; --text:#202124; --sub:#80868b; --accent:#3d6fb4; --pos:#188038; --neg:#c5221f; }
+* { box-sizing:border-box; margin:0; }
+body { font-family:Roboto,'Helvetica Neue',Arial,'Hiragino Kaku Gothic ProN',Meiryo,sans-serif;
+       background:#f6f7f9; color:var(--text); padding:16px;
+       font-feature-settings:'tnum'; }
+.ds-banner { background:#fef7e0; border:1px solid #f9ab00; border-radius:6px;
+             padding:10px 14px; margin-bottom:12px; font-size:13px; }
+.ds-page { background:#fff; border:1px solid var(--border); border-radius:8px;
+           margin:0 auto 24px; position:relative;
+           box-shadow:0 1px 2px rgba(0,0,0,.04); }
+.ds-page-title { font-size:12px; color:var(--sub); padding:6px 12px;
+                 border-bottom:1px solid var(--border); background:#fafafa;
+                 border-radius:8px 8px 0 0; }
+.ds-comp { background:#fff; border:none; padding:8px 10px; overflow:hidden; }
+.ds-comp h3 { font-size:11px; font-weight:500; color:var(--sub); margin-bottom:6px;
+              text-transform:none; letter-spacing:.2px; }
+.ds-kpi { font-size:32px; font-weight:400; font-variant-numeric:tabular-nums;
+          letter-spacing:-.5px; line-height:1.15; }
+.ds-kpi-cmp { font-size:11px; color:var(--pos); margin-top:2px; }
+.ds-badge { display:inline-block; font-size:9px; color:#9aa0a6;
+            border:none; background:#f1f3f4; border-radius:8px;
+            padding:1px 7px; margin-top:6px; }
+.ds-warn { background:#fce8e6; color:var(--neg); }
+.ds-grid { display:grid; grid-template-columns:repeat(12,1fr); gap:16px; padding:16px; }
+.ds-section-label { grid-column:1/-1; font-size:10px; color:var(--sub);
+                    text-transform:uppercase; letter-spacing:.8px; margin-top:4px; }
+table.ds-table { border-collapse:collapse; width:100%; font-size:11px;
+                 font-variant-numeric:tabular-nums; }
+table.ds-table th { text-align:left; color:var(--sub); font-weight:500;
+                    border-bottom:1px solid #dadce0; padding:5px 8px; }
+table.ds-table th.num, table.ds-table td.num { text-align:right; }
+table.ds-table td { border-bottom:1px solid #f1f3f4; padding:5px 8px; }
+.ds-control { display:flex; align-items:center; gap:6px; font-size:12px;
+              border:1px solid #dadce0; border-radius:16px; padding:5px 12px;
+              background:#fff; color:var(--sub); }
+svg text { font-family:inherit; }
+"""
+
+BAR_SERIES = [78, 62, 88, 45, 70, 55, 92, 60]
+LINE_SERIES = [30, 42, 38, 55, 50, 66, 72, 68, 80, 84, 78, 90]
+
+
+def esc(s):
+    return html.escape(str(s), quote=True)
+
+
+def norm_series(sv, fallback):
+    """sample_values から実データ系列を取り出す。無ければ fallback(ダミー)を返す。
+
+    受け付ける形:
+      {"values": [1,2,3]}
+      {"categories": ["a","b"], "values": [1,2]}
+      {"points": [["4月", 10], ["5月", 20]]}
+    戻り値: (labels or None, 0-100 に正規化した値, 元の値, is_real)
+    """
+    labels, raw = None, None
+    if isinstance(sv, dict):
+        if isinstance(sv.get("points"), list) and sv["points"]:
+            labels = [str(p[0]) for p in sv["points"]]
+            raw = [float(p[1]) for p in sv["points"]]
+        elif isinstance(sv.get("values"), list) and sv["values"] and \
+                all(isinstance(v, (int, float)) for v in sv["values"]):
+            raw = [float(v) for v in sv["values"]]
+            cats = sv.get("categories")
+            if isinstance(cats, list) and len(cats) == len(raw):
+                labels = [str(c) for c in cats]
+    if raw is None:
+        return None, list(fallback), None, False
+    top = max(raw) or 1
+    return labels, [v / top * 100 for v in raw], raw, True
+
+
+def fmt_num(v):
+    if v == int(v):
+        v = int(v)
+    return f"{v:,}"
+
+
+def svg_line(w=280, h=120, sv=None):
+    labels, series, raw, real = norm_series(sv, LINE_SERIES)
+    if len(series) < 2:
+        series = series * 2
+    pts = " ".join(f"{10 + i * (w - 20) / (len(series) - 1):.0f},{h - 10 - v * (h - 30) / 100:.0f}"
+                   for i, v in enumerate(series))
+    lab = ""
+    if labels:
+        lab = "".join(f'<text x="{10 + i * (w - 20) / (len(series) - 1):.0f}" y="{h-1}" '
+                      f'text-anchor="middle" font-size="8" fill="#80868b">{html.escape(l)}</text>'
+                      for i, l in enumerate(labels) if len(labels) <= 13 or i % 2 == 0)
+    return (f'<svg viewBox="0 0 {w} {h}" width="100%" height="{h}">'
+            f'<line x1="10" y1="{h-12}" x2="{w-10}" y2="{h-12}" stroke="#e8eaed"/>'
+            f'<polyline points="{pts}" fill="none" stroke="#3d6fb4" stroke-width="2"/>{lab}</svg>')
+
+
+def svg_area(w=280, h=120):
+    pts = " ".join(f"{10 + i * (w - 20) / (len(LINE_SERIES) - 1):.0f},{h - 10 - v * (h - 30) / 100:.0f}"
+                   for i, v in enumerate(LINE_SERIES))
+    return (f'<svg viewBox="0 0 {w} {h}" width="100%" height="{h}">'
+            f'<polygon points="10,{h-10} {pts} {w-10},{h-10}" fill="#3d6fb4" opacity="0.25"/>'
+            f'<polyline points="{pts}" fill="none" stroke="#3d6fb4" stroke-width="2"/></svg>')
+
+
+def svg_bar(w=280, h=120, horizontal=False, sv=None):
+    labels, series, raw, real = norm_series(sv, BAR_SERIES)
+    n = len(series)
+    out = [f'<svg viewBox="0 0 {w} {h}" width="100%" height="{h}">']
+    if horizontal:
+        label_w = 78 if labels else 8
+        rh = (h - 8) / n
+        for i, v in enumerate(series):
+            bw = max(1, v * (w - label_w - 50) / 100)
+            y = 4 + i * rh
+            out.append(f'<rect x="{label_w}" y="{y:.0f}" width="{bw:.0f}" '
+                       f'height="{max(2, rh - 5):.0f}" rx="2" fill="#3d6fb4"/>')
+            if labels:
+                out.append(f'<text x="{label_w-4}" y="{y + rh/2 + 2:.0f}" text-anchor="end" '
+                           f'font-size="9" fill="#5f6368">{html.escape(labels[i][:12])}</text>')
+            if raw:
+                out.append(f'<text x="{label_w + bw + 4:.0f}" y="{y + rh/2 + 2:.0f}" '
+                           f'font-size="9" fill="#202124">{fmt_num(raw[i])}</text>')
+    else:
+        for i, v in enumerate(series):
+            bw = (w - 20) / n - 6
+            x = 10 + i * ((w - 20) / n)
+            bh_ = v * (h - 34) / 100
+            out.append(f'<rect x="{x:.0f}" y="{h - 14 - bh_:.0f}" width="{bw:.0f}" '
+                       f'height="{max(1, bh_):.0f}" rx="2" fill="#3d6fb4"/>')
+            if raw:
+                out.append(f'<text x="{x + bw/2:.0f}" y="{h - 17 - bh_:.0f}" text-anchor="middle" '
+                           f'font-size="8" fill="#202124">{fmt_num(raw[i])}</text>')
+            if labels:
+                out.append(f'<text x="{x + bw/2:.0f}" y="{h-3}" text-anchor="middle" '
+                           f'font-size="8" fill="#80868b">{html.escape(labels[i][:8])}</text>')
+        out.append(f'<line x1="4" y1="{h-14}" x2="{w-4}" y2="{h-14}" stroke="#e8eaed"/>')
+    out.append("</svg>")
+    return "".join(out)
+
+
+def svg_pie(w=140, h=120, donut=False):
+    hole = '<circle cx="70" cy="60" r="24" fill="#fff"/>' if donut else ""
+    return (f'<svg viewBox="0 0 {w} {h}" width="100%" height="{h}">'
+            '<circle cx="70" cy="60" r="48" fill="#3d6fb4"/>'
+            '<path d="M70 60 L70 12 A48 48 0 0 1 116 72 Z" fill="#7ba3d6"/>'
+            '<path d="M70 60 L116 72 A48 48 0 0 1 88 104 Z" fill="#c3d5ec"/>'
+            f'{hole}</svg>')
+
+
+def svg_gauge(w=200, h=110):
+    return (f'<svg viewBox="0 0 {w} {h}" width="100%" height="{h}">'
+            '<path d="M20 100 A80 80 0 0 1 180 100" fill="none" stroke="#e8eaed" stroke-width="16"/>'
+            '<path d="M20 100 A80 80 0 0 1 130 26" fill="none" stroke="#3d6fb4" stroke-width="16"/>'
+            '<text x="100" y="95" text-anchor="middle" font-size="20">68%</text></svg>')
+
+
+def svg_scatter(w=280, h=120):
+    pts = [(20, 90), (50, 70), (75, 80), (100, 55), (130, 60), (160, 40), (200, 45), (240, 25)]
+    dots = "".join(f'<circle cx="{x}" cy="{y}" r="4" fill="#3d6fb4" opacity="0.8"/>' for x, y in pts)
+    return (f'<svg viewBox="0 0 {w} {h}" width="100%" height="{h}">'
+            f'<line x1="10" y1="{h-10}" x2="{w-10}" y2="{h-10}" stroke="#dadce0"/>'
+            f'<line x1="10" y1="10" x2="10" y2="{h-10}" stroke="#dadce0"/>{dots}</svg>')
+
+
+def svg_geo(w=280, h=120):
+    return (f'<svg viewBox="0 0 {w} {h}" width="100%" height="{h}">'
+            '<rect x="10" y="10" width="260" height="100" fill="#e8f0fe" rx="4"/>'
+            '<circle cx="90" cy="50" r="14" fill="#3d6fb4" opacity="0.7"/>'
+            '<circle cx="170" cy="75" r="9" fill="#3d6fb4" opacity="0.7"/>'
+            '<circle cx="220" cy="40" r="6" fill="#3d6fb4" opacity="0.7"/>'
+            f'<text x="{w/2:.0f}" y="{h-4}" text-anchor="middle" font-size="9" fill="#5f6368">地図(近似表示)</text></svg>')
+
+
+def svg_treemap(w=280, h=120):
+    rects = [(0, 0, 150, 120, "#3d6fb4"), (150, 0, 80, 70, "#6f95c8"),
+             (230, 0, 50, 70, "#a5bedd"), (150, 70, 130, 50, "#cddcee")]
+    return (f'<svg viewBox="0 0 {w} {h}" width="100%" height="{h}">'
+            + "".join(f'<rect x="{x}" y="{y}" width="{ww}" height="{hh}" fill="{c}" stroke="#fff"/>'
+                      for x, y, ww, hh, c in rects) + "</svg>")
+
+
+def render_table(comp):
+    dims = [d.get("field", d) if isinstance(d, dict) else d for d in comp.get("dimensions", [])]
+    mets = [m.get("field", m) if isinstance(m, dict) else m for m in comp.get("metrics", [])]
+    heads = dims + mets
+    sv = comp.get("sample_values") or {}
+    rows = sv.get("rows") or [["…"] * len(heads)] * 3
+    def is_num(v):
+        s = str(v).replace(",", "").replace("%", "").replace("¥", "").replace("-", "", 1)
+        return s.replace(".", "", 1).isdigit()
+    num_cols = {i for i in range(len(heads))
+                if rows and all(is_num(r[i]) or r[i] in ("…", "") for r in rows[:8] if i < len(r))}
+    th = "".join(f'<th class="{"num" if i in num_cols else ""}">{esc(x)}</th>' for i, x in enumerate(heads))
+    trs = "".join("<tr>" + "".join(f'<td class="{"num" if i in num_cols else ""}">{esc(c)}</td>'
+                                   for i, c in enumerate(r)) + "</tr>" for r in rows[:8])
+    return f'<table class="ds-table"><thead><tr>{th}</tr></thead><tbody>{trs}</tbody></table>'
+
+
+def render_body(comp):
+    t = comp.get("component_type")
+    sv = comp.get("sample_values") or {}
+    if t == "scorecard":
+        val = esc(sv.get("value", "—"))
+        cmp_ = sv.get("comparison")
+        cmp_html = f'<div class="ds-kpi-cmp">{esc(cmp_)}</div>' if cmp_ else ""
+        return f'<div class="ds-kpi">{val}</div>{cmp_html}'
+    if t in ("table", "pivot_table"):
+        return render_table(comp)
+    if t in ("time_series", "line"):
+        return svg_line(sv=sv)
+    if t == "area":
+        return svg_area()
+    if t == "bar":
+        horiz = "horizontal" in str(comp.get("component_variant", "")) or \
+                (isinstance(sv, dict) and sv.get("categories") and len(sv.get("categories", [])) > 0)
+        return svg_bar(horizontal=horiz, sv=sv)
+    if t == "pie":
+        return svg_pie(donut="donut" in str(comp.get("component_variant", "")))
+    if t in ("gauge", "bullet"):
+        return svg_gauge()
+    if t in ("scatter",):
+        return svg_scatter()
+    if t == "geo_map":
+        return svg_geo()
+    if t == "treemap":
+        return svg_treemap()
+    if t == "date_range_control":
+        return '<div class="ds-control">📅 ' + esc(sv.get("value", "過去30日間")) + " ▾</div>"
+    if t in ("dropdown_control", "fixed_size_list_control", "advanced_filter_control"):
+        label = esc(comp.get("title") or (comp.get("dimensions") or ["選択"])[0])
+        return f'<div class="ds-control">{label} ▾</div>'
+    if t == "input_box_control":
+        return '<div class="ds-control">🔍 ' + esc(comp.get("title", "入力")) + "</div>"
+    if t == "slider_control":
+        return ('<div class="ds-control"><svg viewBox="0 0 120 12" width="120" height="12">'
+                '<line x1="4" y1="6" x2="116" y2="6" stroke="#dadce0" stroke-width="3"/>'
+                '<line x1="30" y1="6" x2="90" y2="6" stroke="#3d6fb4" stroke-width="3"/>'
+                '<circle cx="30" cy="6" r="5" fill="#3d6fb4"/><circle cx="90" cy="6" r="5" fill="#3d6fb4"/>'
+                "</svg></div>")
+    if t == "checkbox_control":
+        return '<div class="ds-control">☑ ' + esc(comp.get("title", "条件")) + "</div>"
+    if t == "button":
+        return f'<div class="ds-control" style="justify-content:center;color:#fff;background:#3d6fb4">{esc(comp.get("title","ボタン"))}</div>'
+    if t == "text":
+        return f'<div style="font-size:13px">{esc(sv.get("value", comp.get("title", "")))}</div>'
+    if t == "image":
+        return ('<svg viewBox="0 0 120 60" width="100%" height="60">'
+                '<rect width="120" height="60" fill="#e8eaed"/>'
+                '<text x="60" y="34" text-anchor="middle" font-size="10" fill="#5f6368">image</text></svg>')
+    if t == "rectangle":
+        return ""
+    return f'<div style="font-size:11px;color:#5f6368">[{esc(t)}]</div>'
+
+
+def render_component(comp, layout_mode, canvas):
+    layout = comp.get("layout") or {}
+    if layout_mode == "freeform":
+        # Data Studio のキャンバス座標をそのまま px で再現する(縮尺変換すると縦横比が崩れる)
+        style = (f"position:absolute;left:{layout['x']}px;top:{layout['y']}px;"
+                 f"width:{layout['width']}px;height:{layout['height']}px;")
+    else:
+        style = f"grid-column:{layout.get('col_start',1)} / span {layout.get('col_span',12)};"
+
+    feas = comp.get("visual_feasibility", "")
+    needs_test = feas == "NATIVE_NEEDS_LIVE_TEST" or any(
+        "NEEDS_LIVE_TEST" in n for n in comp.get("verification_notes", []) if isinstance(n, str))
+    prov = (comp.get("sample_values") or {}).get("provenance")
+    _, _, _raw, _real = norm_series(comp.get("sample_values"), [])
+    if comp.get("component_type") in ("bar", "time_series", "line", "area") and not _real:
+        prov = prov or "placeholder"
+    badges = ""
+    if prov:
+        badges += f'<span class="ds-badge">{esc(PROV_LABEL.get(prov, prov))}</span> '
+    if needs_test:
+        badges += '<span class="ds-badge ds-warn">要実機確認 — 承認対象外</span>'
+
+    title = comp.get("title") or comp.get("mock_id")
+    title_html = f"<h3>{esc(title)}</h3>" if comp.get("component_type") not in ("text", "rectangle") else ""
+    return (f'<div class="ds-comp" style="{style}" '
+            f'data-mock-id="{esc(comp["mock_id"])}" '
+            f'data-ds-component="{esc(comp["component_type"])}" '
+            f'data-capability-id="{esc(",".join(comp.get("capability_ids", [])))}" '
+            f'data-feasibility="{esc(feas)}">'
+            f"{title_html}{render_body(comp)}{badges}</div>")
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("manifest")
+    ap.add_argument("-o", "--output", required=True)
+    args = ap.parse_args()
+    manifest = json.loads(Path(args.manifest).read_text(encoding="utf-8"))
+
+    layout_mode = manifest["layout_mode"]
+    canvas = manifest.get("canvas") or {"width": 1200, "height": 900}
+    comps = manifest.get("components", [])
+
+    warn = any(c.get("visual_feasibility") == "NATIVE_NEEDS_LIVE_TEST" for c in comps)
+    banner = ('<div class="ds-banner">⚠ このモックには実機確認が必要な部品が含まれます。'
+              "最終承認はできません。</div>" if warn else "")
+    note = ('<div class="ds-banner" style="background:#e8f0fe;border-color:#3d6fb4">'
+            "これは Data Studio ネイティブ部品だけで構成した設計モックです。"
+            "実際の Data Studio レポートの見た目・動作とは細部が異なります。"
+            "モック承認は情報設計への承認であり、実動作の保証ではありません。</div>")
+
+    pages_html = []
+    for page in manifest.get("pages", []):
+        pid = page["page_id"]
+        pcomps = [c for c in comps if c.get("page_id") == pid]
+        inner = ""
+        if layout_mode == "freeform":
+            body = "".join(render_component(c, layout_mode, canvas) for c in pcomps)
+            # キャンバスは固定 px。狭い画面では横スクロール(縮小して重ねるより正確さを優先)
+            inner = (f'<div style="overflow-x:auto"><div style="position:relative;'
+                     f'width:{canvas["width"]}px;height:{canvas["height"]}px;'
+                     f'margin:0 auto">{body}</div></div>')
+        else:
+            sections = []
+            seen = []
+            for c in pcomps:
+                s = (c.get("layout") or {}).get("section", "main")
+                if s not in seen:
+                    seen.append(s)
+            cells = []
+            for s in seen:
+                cells.append(f'<div class="ds-section-label">{esc(s)}</div>')
+                cells += [render_component(c, layout_mode, canvas)
+                          for c in pcomps if (c.get("layout") or {}).get("section", "main") == s]
+            inner = f'<div class="ds-grid">{"".join(cells)}</div>'
+        pages_html.append(
+            f'<div class="ds-page" style="max-width:{canvas["width"] + 2}px" data-page-id="{esc(pid)}">'
+            f'<div class="ds-page-title">ページ: {esc(page.get("title", pid))}'
+            f'（切替は Data Studio のページナビゲーションで実装）</div>{inner}</div>')
+
+    doc = (f"<!doctype html><html lang=\"ja\"><head><meta charset=\"utf-8\">"
+           f"<meta name=\"viewport\" content=\"width=device-width,initial-scale=1\">"
+           f"<title>{esc(manifest.get('task_slug', 'mock'))} — Data Studio mock</title>"
+           f"<style>{CSS}</style></head><body "
+           f'data-layout-mode="{esc(layout_mode)}" data-manifest-version="{esc(manifest.get("manifest_version", "1"))}">'
+           f"{note}{banner}{''.join(pages_html)}</body></html>")
+
+    Path(args.output).parent.mkdir(parents=True, exist_ok=True)
+    Path(args.output).write_text(doc, encoding="utf-8")
+    print(f"OK: {len(comps)} 部品 / {len(pages_html)} ページ → {args.output}")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

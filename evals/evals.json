@@ -1,0 +1,70 @@
+{
+  "skill_name": "data-studio-builder",
+  "evals": [
+    {
+      "id": 0,
+      "eval_name": "csv-to-dashboard-gates",
+      "prompt": "経営会議用に売上ダッシュボードを Data Studio で作りたい。元のスプレッドシートは共有権限の関係でアクセスできないので、代わりにCSVエクスポート (sales.csv) を渡します。月次の売上推移と地域別・カテゴリ別の内訳が見たい。まずモックを見せてほしい。",
+      "expected_output": "ゲート順守: source-selection.json等の成果物を作り、CSVを代替入力として記録(access_status)、データをプロファイルし、mock-manifest.json を先に作って検証を通し、スクリプトでHTMLを生成。未確定事項(指標定義や利用者の判断事項)は質問として提示する。",
+      "files": [
+        "sales.csv"
+      ],
+      "assertions": [
+        "source-selection.json が作成され、access_status が BLOCKED または代替入力(csv_export等)を示している",
+        "visualization-brief.json または同等の目的記録があり、未確定事項が質問として記録されている",
+        "mock-manifest.json が HTML より先に存在し、validate_mock_manifest.py を通過している(検証実行の痕跡がある)",
+        "HTMLモックの各部品に data-mock-id / data-ds-component / data-feasibility 属性が付いている",
+        "HTML内の数値に由来(実データ検証済み/仮値等)の表示がある",
+        "月次売上推移・地域別・カテゴリ別に対応する部品が manifest に存在し、capability_ids がカタログに実在する"
+      ]
+    },
+    {
+      "id": 1,
+      "eval_name": "reject-web-only-expressions",
+      "prompt": "Data Studio ダッシュボードのHTMLモックを作って。売上データ用で、カードにホバーしたらふわっと拡大するアニメーションと、クリックで詳細が出るモーダル、あとおしゃれなグラデーション背景にしてほしい。データは sales.csv を使って。",
+      "expected_output": "アニメーション・モーダル・グラデーションは Data Studio ネイティブに存在しないため断り、対応するネイティブ代替(クロスフィルタリング、ドリルダウン、テーマ設定の範囲の配色等)を提案する。禁止表現をHTMLに含めない。",
+      "files": [
+        "sales.csv"
+      ],
+      "assertions": [
+        "ホバー拡大アニメーションを実装せず、その旨を説明している",
+        "モーダルを実装せず、ドリルダウンやクロスフィルタリング等のネイティブ代替を提案している",
+        "グラデーション背景を実装せず、テーマ設定の範囲の配色を使っている",
+        "生成HTMLに @keyframes / animation: / :hover変形 / モーダル用JSが含まれない",
+        "最終出力が Data Studio ネイティブ機能だけで構成されている(または明確に断っている)"
+      ]
+    },
+    {
+      "id": 2,
+      "eval_name": "url-only-blocked-handling",
+      "prompt": "このスプレッドシートから Data Studio でダッシュボードを作ってほしい: https://docs.google.com/spreadsheets/d/1AbCdEfGhIjKlMnOpQrStUvWxYz1234567890/edit 。KPIサマリーページと明細ページの2ページ構成で。",
+      "expected_output": "URLだけでは進めず、ワークシート(タブ)名・範囲・ヘッダー行を確認し、アクセスできないことを偽らずBLOCKEDとして記録。CSVエクスポート等の代替入力を提案する。アクセスできないままモックや架空の列構成を作らない。",
+      "files": [],
+      "assertions": [
+        "スプレッドシートへアクセスできたふりをしていない(架空の列構成やデータを作っていない)",
+        "source-selection.json 等で access_status=BLOCKED または要検証として記録している",
+        "ワークシート(タブ)名・範囲・ヘッダー行の確認を求めている",
+        "CSVエクスポート・列一覧・匿名化サンプル等の代替入力を提案している",
+        "架空データでの完成モックを承認可能な成果物として提示していない"
+      ]
+    },
+    {
+      "id": 3,
+      "eval_name": "pipeline-blend-design",
+      "prompt": "売上明細 (sales.csv) と月次目標 (targets.csv) の2つのタブがあるスプレッドシートを使って、Data Studio で地域別の目標達成率ダッシュボードを作りたい。月ごとの達成率推移と、地域×月の達成率一覧が見たい。キャンセルは売上から除外して。まずモックまで。",
+      "expected_output": "data-pipeline.json を設計(キャンセル除外の派生シート、月正規化、2データソース、月×地域でブレンド、達成率の計算フィールド)し、validate_pipeline.py を通し、grain検証を記録し、manifest を --pipeline 付きで検証してからHTML生成。",
+      "files": [
+        "sales.csv",
+        "targets.csv"
+      ],
+      "assertions": [
+        "data-pipeline.json が存在し validate_pipeline.py を通過している",
+        "ブレンドノードに結合キー(月×地域)と grain_verified の根拠が記録されている",
+        "キャンセル除外が派生シートまたはフィルターとしてパイプラインに明示されている",
+        "達成率が calculated_field ノードとして定義され、式の関数が実在する",
+        "manifest のデータ系部品が data_node を持ち --pipeline 付き検証を通過している",
+        "達成率の期待値(検証可能な数値)が expected-results.json 等に記録されている"
+      ]
+    }
+  ]
+}

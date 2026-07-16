@@ -1,0 +1,1303 @@
+{
+  "version": "1.0.0",
+  "note": "モックの各表示スロットについて、Data Studio が『自動で出せる(auto)』『手で書ける静的(static_editable)』『不可能(impossible)』を公式ドキュメント引用付きで整理した表現可能性データ。DOC_SILENT — NEEDS_LIVE_TEST は文書に記載がなく実機確認が必要な事項。Gate 5 で各部品の全スロットをこれと突合すること。",
+  "generated_at": "2026-07-17",
+  "cross_cutting": [
+    "参照線/参照帯が正式サポートされるのは time series・column/bar・line/combo・area・scatter の5種のみ。1チャート最大10本、数値軸のみ(日付軸上は不可)。",
+    "メトリクスベースの参照線・参照帯は、チャートに現在表示されているデータ(フィルタ・Top N適用後)のみを集計し、データソース全体は見ない。",
+    "トレンドラインは時系列と散布図のみ。",
+    "データラベルは全チャートで『メトリクス値の数値表示形式』のカスタマイズに限定。任意の文字列・自然言語への置換は一切不可。",
+    "特定の1点/1本だけを条件で他と異なる色にする仕組みは、bar/column の Conditional formatting 以外に存在しない。",
+    "特定データポイントへの自由記述テキスト注釈機能は、全チャートの公式リファレンスに記載がない(DOC_SILENT — NEEDS_LIVE_TEST)。",
+    "ズームとクロスフィルタリングは排他(ズームはクロスフィルタリング有効時に使用不可)。",
+    "凡例エントリのテキストは常にデータから自動生成。個別書き換え不可。",
+    "全フィルタ系コントロールのスコープ限定手段は『グルーピング(Arrange > Group)』のみ(SC-76)。",
+    "異なるデータソース間のコントロール連動にはレポートレベルのフィールドID上書き(field override)が必要(SC-77)。",
+    "パラメータの許容値(Any value/List/Range)はデータソース側定義に縛られる(SC-49)。",
+    "クイックフィルタはディメンション専用(メトリクス不可)かつページ全体適用のみ(個別部品への適用不可)(SC-54)。",
+    "比較日付範囲は編集者のみ設定可能。閲覧者はDate range controlで現在期間しか変更できない(SC-68)。",
+    "静的コンテンツ(text/image/shape/line)にはデータ駆動のフックが文書上存在しない(DOC_SILENT)。"
+  ],
+  "components": {
+    "scorecard": {
+      "slots": [
+        {
+          "slot": "title",
+          "auto": "Autogenerate creates title from chart type and fields used",
+          "static_editable": "Custom title text field editable, plus font/position styling",
+          "impossible": "Data-driven dynamic title text (e.g. templated string built from a metric value) — only autogenerate-from-config or static manual text exist",
+          "evidence": "'Data Studio can automatically generate a title, or you can create a custom title for the chart.' (SC-12)"
+        },
+        {
+          "slot": "primary value",
+          "auto": "Displays the aggregated Dimension or Metric value from the data source, with Compact numbers / Decimal precision formatting",
+          "static_editable": "Number formatting only (compact/decimal), Missing data placeholder text ('No data','0','-','null',' ')",
+          "impossible": "Arbitrary natural-language text or annotation replacing/augmenting the numeric value; the field only ever renders a formatted number",
+          "evidence": "'Primary metric ... Compact numbers ... Decimal precision' (SC-12) — no free-text option listed"
+        },
+        {
+          "slot": "comparison area",
+          "auto": "Percent change or absolute change vs Period/Value/Metric comparison, auto-colored positive/negative",
+          "static_editable": "Comparison label text (editable string) when 'Hide comparison label' is off; Positive/Negative change colors; Show absolute change toggle; Decimal precision/compact numbers",
+          "impossible": "Natural-language insight/commentary text in place of the computed comparison number (e.g. 'concentrated in SKU-002'); comparison slot can ONLY be Period / Value / Metric / None — no freeform text data slot exists",
+          "evidence": "'Comparison type ... Period: ... Value: ... Metric: ... None' and 'Comparison label: ... you can edit the label for the comparison' (SC-12) — the label is a static caption, not a data-bound narrative field"
+        },
+        {
+          "slot": "sparkline",
+          "auto": "Trend line of primary metric over time using a chosen date dimension",
+          "static_editable": "Sparkline color, fill, smoothing, missing-data handling (line to zero/breaks/interpolation)",
+          "impossible": "Sparkline cannot coexist with 'Show as progress'; cannot show anything other than the primary metric's time trend (no secondary annotated series or text)",
+          "evidence": "'You cannot add a sparkline to a scorecard chart that has the Show as progress setting enabled.' (SC-12)"
+        },
+        {
+          "slot": "progress visual (bar/circle)",
+          "auto": "Percentage of primary metric toward the configured comparison-as-target value, rendered as bar or circle",
+          "static_editable": "Progress visual style (Bar/Circle/None); Starting value can be a manually entered static number",
+          "impossible": "Progress bar cannot coexist with sparkline; progress target itself is not free digital art/icon — only bar or circle shapes",
+          "evidence": "'If the Show as progress setting is enabled, you cannot add a sparkline visualization' and 'Progress Visual ... Bar ... Circle ... None' (SC-12)"
+        },
+        {
+          "slot": "labels (field name)",
+          "auto": "Field name pulled automatically from the data source",
+          "static_editable": "Hide field name toggle; font family/size/color; alignment",
+          "impossible": "Custom relabeling isn't mentioned as directly editable text here (only hide/show + style) — renaming the label itself is DOC_SILENT",
+          "evidence": "'Hide field Name: Hides the default field name (which comes from the data source).' (SC-12); DOC_SILENT — NEEDS_LIVE_TEST for custom rename of field name label"
+        },
+        {
+          "slot": "conditional background/font color",
+          "auto": "N/A",
+          "static_editable": "Conditional formatting rules (single color or color scale) based on the scorecard's own metric value only",
+          "impossible": "Conditional formatting on scorecards is restricted to 'Values' (the current scorecard metric) as the only basis — cannot condition on a different field or arbitrary logic/text",
+          "evidence": "'the Values option is selected and can't be changed. The Values option automatically uses the current scorecard metric as the basis of the formatting rule.' (SC-61)"
+        }
+      ],
+      "new_known_limitations": [
+        "スコアカードの比較スロットは Period／Value／Metric／None の4種のみ選択可能。自然言語の洞察テキストやコメントは一切表示不可。",
+        "スコアカードのスパークラインと進捗バーは同時に有効化できない（排他仕様）。",
+        "スコアカードの条件付き書式は『現在のスコアカードの指標値』にのみ基づける。他フィールドや自由なロジックでの着色は不可。",
+        "スコアカードのタイトルは自動生成か手動固定テキストのみ。指標値に応じた動的テキスト生成は不可。"
+      ]
+    },
+    "table": {
+      "slots": [
+        {
+          "slot": "header cells",
+          "auto": "Field name auto-populated from data source; field description tooltip icon auto-sourced from data source Description column",
+          "static_editable": "Show header on/off, font family/size/color, wrap text; header background color",
+          "impossible": "Custom per-cell header icons/images beyond the description info-icon; arbitrary header HTML/links",
+          "evidence": "'Show field descriptions: Inserts an info icon in column headers that displays the description for each field ... Field descriptions are sourced from the Description column in the data source.' (SC-10)"
+        },
+        {
+          "slot": "data cells (dimension/metric)",
+          "auto": "Aggregated values per row grouping; Number/Heatmap/Bar column render modes computed from data; hyperlinks in data render as clickable links (open in same/new tab per setting)",
+          "static_editable": "Compact numbers, decimal precision, alignment, column color, per-column display mode (Number/Heatmap/Bar)",
+          "impossible": "Images embedded in cells; natural-language auto-generated commentary per row; arbitrary per-row custom styling beyond conditional-formatting rules (row/cell color) — no free per-row icon/badge/image support documented",
+          "evidence": "Metrics drop-down only lists 'Number / Heatmap / Bar' (SC-10); doc never mentions images or icons in table cells"
+        },
+        {
+          "slot": "bar-in-cell target line",
+          "auto": "N/A",
+          "static_editable": "'Show target' reveals a Target value field (static number) and Target color — similar to a bullet chart",
+          "impossible": "Target value is manually entered only; no mention of binding target to another metric/field dynamically",
+          "evidence": "'Show target: Shows a target line for the value that is set in the Target value field ... When enabled, this setting reveals a Target value field to specify the target value' (SC-10) — field described as a value entry, not a field picker"
+        },
+        {
+          "slot": "summary row",
+          "auto": "Auto-aggregates each metric column (sum/avg/etc. per column config)",
+          "static_editable": "Summary row label text; Ignore canvas filters in summary row toggle",
+          "impossible": "Summary row cannot have conditional formatting applied (rules don't apply to subtotals/grand totals); can't show narrative text summarizing insights",
+          "evidence": "'Conditional formatting rules don't apply to subtotals or grand totals.' (SC-61)"
+        },
+        {
+          "slot": "pagination/footer",
+          "auto": "Auto-splits rows across pages when Pagination enabled",
+          "static_editable": "Per page row count, compact pagination toggle, footer border style/color/weight",
+          "impossible": "Pagination + Top N are mutually exclusive (enabling Top N disables pagination)",
+          "evidence": "'If you select the Top N setting, Pagination is disabled.' (SC-10)"
+        },
+        {
+          "slot": "row/cell coloring (conditional formatting)",
+          "auto": "N/A",
+          "static_editable": "Single color or color scale rules based on Dimension/Metric/Any field, entire row or specific field, AND/OR compound logic (up to 5 AND x 5 OR), up to 20 rules/chart",
+          "impossible": "Cannot format subtotals/grand totals; dimension-based compound conditions in pivot tables must reuse the same field across OR branches; formatting only for fields actually selected in the chart",
+          "evidence": "'Format rules can only use fields that are selected in the chart.' and 'Conditional formatting rules don't apply to subtotals or grand totals.' (SC-61)"
+        },
+        {
+          "slot": "tooltip",
+          "auto": "Field description text (if present in data source) shown as tooltip on header info icon",
+          "static_editable": "Tooltip position (relative to chart)",
+          "impossible": "Custom freeform tooltip content per cell/row is not documented — only the field-level description tooltip exists",
+          "evidence": "'Tooltip position: Determines where a tooltip will appear relative to the table chart.' (SC-10) — no per-cell custom tooltip content option documented; DOC_SILENT — NEEDS_LIVE_TEST for per-row custom tooltip text"
+        }
+      ],
+      "new_known_limitations": [
+        "テーブルのバー列における目標値（Show target）は静的な数値のみ。別指標を参照する動的目標値は記載なし。",
+        "テーブルのセルに画像やアイコンを埋め込む機能は文書上存在しない。ヒートマップ／バー／数値の3表示形式のみ。",
+        "テーブルの合計行（サマリー行）には条件付き書式が適用できない。",
+        "テーブルのページネーションとTop N設定は排他。両方同時には使えない。",
+        "テーブルのツールチップはフィールドの説明文（データソースのDescription列由来）の表示のみ。行ごとの自由なツールチップ文言は不明（要実機検証）。"
+      ]
+    },
+    "pivot_table": {
+      "slots": [
+        {
+          "slot": "row/column headers",
+          "auto": "Auto-derived from row/column dimension values; expand-collapse hierarchy auto-populated for Date/Date&Time/Geo fields",
+          "static_editable": "Wrap text toggle (row/column header), font family/size/color, header background color",
+          "impossible": "Row headers may be truncated even with Wrap text on ('Longer row headers may still be truncated to maintain data density') — cannot guarantee full custom text display",
+          "evidence": "'Important: Longer row headers may still be truncated to maintain data density.' (SC-11)"
+        },
+        {
+          "slot": "data cells (metrics)",
+          "auto": "Aggregated metric values; Number/Heatmap/Bar render modes",
+          "static_editable": "Metric color for heatmap/bar, compact numbers, decimal precision, bar scaling, show number for bar",
+          "impossible": "No images/icons in cells; metric filters cannot be applied to pivot tables at all (produces an error)",
+          "evidence": "'You can't apply metric filters to pivot tables; doing so displays an error message.' (SC-11)"
+        },
+        {
+          "slot": "totals/subtotals row & column",
+          "auto": "Computed grand total / subtotal per row or column dimension when toggled on",
+          "static_editable": "Subtotal label, Grand total label text",
+          "impossible": "Conditional formatting cannot apply to subtotals/grand totals; dimension-based compound OR conditions must use the same field",
+          "evidence": "'Conditional formatting rules don't apply to subtotals or grand totals.' / 'Dimension-based compound conditions in pivot table charts must use the same field in each OR condition.' (SC-61)"
+        },
+        {
+          "slot": "expand/collapse controls",
+          "auto": "+ / – icons auto-generated per hierarchy level",
+          "static_editable": "Default expand level setting",
+          "impossible": "Collapsed-row conditional formatting only applies if the 'Apply when collapsed' checkbox is explicitly set — otherwise collapsed rows don't reflect child-row conditions automatically",
+          "evidence": "'click the Apply when collapsed checkbox ... Conditional formatting will apply to the visible row when a collapsed value meets the applied conditions.' (SC-61)"
+        },
+        {
+          "slot": "conditional coloring",
+          "auto": "N/A",
+          "static_editable": "Single color / color scale on Metric, Row, Column, or Any field basis; pivot table color scale limited to ONE metric only",
+          "impossible": "Color scale conditional formatting on a pivot table can only format one of the metrics in the chart, not the whole row/multiple metrics simultaneously",
+          "evidence": "'For pivot table charts, you can format only one of the metrics in the chart.' (SC-61)"
+        },
+        {
+          "slot": "pagination",
+          "auto": "N/A — no pagination exists",
+          "static_editable": "Number of rows/columns limit per series, Group others aggregation",
+          "impossible": "Pivot tables don't paginate at all (unlike standard tables); Group others incompatible with comparison metrics",
+          "evidence": "'Pivot tables don't paginate as standard tables do.' and 'The Group others option is not compatible with comparison metrics.' (SC-11)"
+        }
+      ],
+      "new_known_limitations": [
+        "ピボットテーブルにはメトリクスフィルタを適用不可（エラー表示）。",
+        "ピボットテーブルの列見出しは折り返し設定をしても長すぎると省略される場合がある。",
+        "ピボットテーブルのカラースケール条件付き書式は1指標にしか適用できない。",
+        "ピボットテーブルには標準テーブルのようなページネーションが存在しない。",
+        "ピボットテーブルの折りたたみ時の条件付き書式反映には『Apply when collapsed』の明示的な有効化が必要。"
+      ]
+    },
+    "gauge": {
+      "slots": [
+        {
+          "slot": "center bar (value)",
+          "auto": "Renders the single configured metric's aggregated value automatically",
+          "static_editable": "Compact numbers, decimal precision, bar color",
+          "impossible": "Gauge supports exactly one metric — cannot show multiple values or a computed composite in the center bar",
+          "evidence": "'Gauge charts can have a single metric.' (SC-22)"
+        },
+        {
+          "slot": "ranges (colored bands)",
+          "auto": "N/A — ranges are not derived from data distribution",
+          "static_editable": "Up to 5 manually entered numeric threshold values (Range 1–5); Range color",
+          "impossible": "Ranges cannot be dynamically computed from another metric or percentile of the data — thresholds are fixed numeric inputs only; disabled by default",
+          "evidence": "'Range limits specify the threshold values for the chart ... turned off by default in gauge charts.' (SC-22)"
+        },
+        {
+          "slot": "target line",
+          "auto": "N/A",
+          "static_editable": "Show target toggle + Target value (manually entered numeric value)",
+          "impossible": "Target value field is a static number, not bindable to a metric/field — no data-driven dynamic target documented",
+          "evidence": "'Target value: Set the target value for the target line.' (SC-22)"
+        },
+        {
+          "slot": "comparison metric",
+          "auto": "Percent/absolute change vs Comparison date range, auto-colored, only when Comparison date range enabled",
+          "static_editable": "Positive/negative change color, compact numbers, decimal precision, show absolute change",
+          "impossible": "Comparison only for period-based date comparison — cannot compare against an arbitrary second metric (unlike scorecard) or show narrative text",
+          "evidence": "'Comparison metric options only appear when Comparison date range is enabled in the default date range settings.' (SC-22)"
+        },
+        {
+          "slot": "axis",
+          "auto": "N/A",
+          "static_editable": "Show axis toggle, Axis min, Axis max (manual numeric values)",
+          "impossible": "Axis min/max are static manual entries; default/auto behavior on unset is DOC_SILENT",
+          "evidence": "'Axis min: Sets the minimum value of the chart axis. Axis max: Sets the maximum value.' (SC-22); DOC_SILENT — NEEDS_LIVE_TEST"
+        },
+        {
+          "slot": "labels",
+          "auto": "Metric name and value auto-populated",
+          "static_editable": "Hide metric name / hide metric value toggles, font styling",
+          "impossible": "No free-text label replacement — only hide toggles",
+          "evidence": "'Hide metric name: Turn on the switch to hide the name of the metric.' (SC-22)"
+        }
+      ],
+      "new_known_limitations": [
+        "ゲージチャートは指標を1つしか設定できない（複数値の同時表示は不可）。",
+        "ゲージの目標値（Target value）は静的な数値入力のみ。他指標を参照する動的目標値の設定は文書上言及なし。",
+        "ゲージのレンジ（しきい値バンド）は最大5本、すべて手動の固定数値。データ分布から自動算出されるレンジは存在しない。",
+        "ゲージの比較指標は期間比較（Comparison date range）でのみ有効。スコアカードのような『別指標との比較』オプションは無い。"
+      ]
+    },
+    "bullet": {
+      "slots": [
+        {
+          "slot": "center bar (value)",
+          "auto": "Renders the single configured metric's value automatically",
+          "static_editable": "Bar color",
+          "impossible": "Bullet chart supports one metric only",
+          "evidence": "'Bullet charts can have one metric.' (SC-21)"
+        },
+        {
+          "slot": "range bands (poor/average/good)",
+          "auto": "N/A — defaults to 1, 2, 3 and must be manually tuned",
+          "static_editable": "Range 1/2/3 manual numeric thresholds; 0 removes a range; Range color",
+          "impossible": "Ranges are not computed from data distribution/percentiles — always static manual numbers; only 3 ranges max (vs gauge's 5)",
+          "evidence": "'By default, bullet charts set the range values to 1, 2, and 3. You should adjust these to better fit your actual data.' (SC-21)"
+        },
+        {
+          "slot": "target line",
+          "auto": "N/A",
+          "static_editable": "Show target toggle + Target value (manual numeric entry)",
+          "impossible": "Target value is a fixed manual number; no field/metric picker for a dynamic target",
+          "evidence": "'The Target setting lets you specify a target value for the chart ... set a Target value.' (SC-21)"
+        },
+        {
+          "slot": "axis",
+          "auto": "Auto scaling",
+          "static_editable": "Show axis toggle, font color/family, compact numbers, decimal precision",
+          "impossible": "No axis min/max override documented for bullet charts (unlike gauge)",
+          "evidence": "SC-21 Axis section lists only Show Axis/font/format options; DOC_SILENT — NEEDS_LIVE_TEST"
+        },
+        {
+          "slot": "companion scorecard overlay",
+          "auto": "N/A — separate chart layered on top",
+          "static_editable": "A scorecard chart manually placed on top shows the exact metric value as text",
+          "impossible": "The bullet chart itself has no native numeric label overlay slot — the value label in official examples is a separate scorecard stacked on it",
+          "evidence": "'The Avg Grade metric is shown by adding a scorecard on top of the bullet chart.' (SC-21)"
+        }
+      ],
+      "new_known_limitations": [
+        "バレットチャートは指標を1つのみ設定可能。",
+        "バレットチャートの目標値・レンジしきい値はすべて手動固定数値。データ由来の動的しきい値/目標値は不可。",
+        "バレットチャート自体には数値ラベルを表示するスロットが無い。値の表示には別途スコアカードを重ねる必要がある（モックで誤認しやすい）。",
+        "バレットチャートには軸最小値/最大値の手動設定オプションが文書上見当たらない（要実機検証）。"
+      ]
+    },
+    "time_series": {
+      "slots": [
+        {
+          "slot": "chart/axis title",
+          "auto": "Autogenerate builds title from chart type and fields used",
+          "static_editable": "Custom text title; font, size, color, style, position",
+          "impossible": "DOC_SILENT — NEEDS_LIVE_TEST (no per-title dynamic formula)",
+          "evidence": "'Data Studio can automatically generate a title, or you can create a custom title for the chart.' (SC-13)"
+        },
+        {
+          "slot": "axis labels (tick labels)",
+          "auto": "Derived from dimension values / metric scale automatically",
+          "static_editable": "Rotation, font, color, show/hide, custom tick interval, min/max, log scale",
+          "impossible": "Cannot substitute a custom computed string per tick",
+          "evidence": "'Show axis labels... Custom tick interval...' (SC-13)"
+        },
+        {
+          "slot": "data labels on series points",
+          "auto": "Shows the metric value automatically",
+          "static_editable": "Compact numbers, decimal precision, font, color, background, opacity, border radius",
+          "impossible": "Cannot display custom natural-language or computed label unrelated to the metric value",
+          "evidence": "'Displays individual values for the data points in the series...' (SC-13)"
+        },
+        {
+          "slot": "legend entries",
+          "auto": "Auto-populated from series/metric names or breakdown dimension values",
+          "static_editable": "Position, alignment, font, color, max lines",
+          "impossible": "Cannot rename an individual legend entry to arbitrary text (only via renaming the field)",
+          "evidence": "SC-13 Legend section"
+        },
+        {
+          "slot": "reference line/band value",
+          "auto": "Metric-based (Average/Median/Percentile/Min/Max/Total) computed from data currently in chart",
+          "static_editable": "Constant value, single-valued numeric Parameter, axis assignment, line style, label text",
+          "impossible": "Cannot base on non-numeric parameter, calculated string, or data not displayed in the chart",
+          "evidence": "'Only single-valued numeric parameters are allowed.' / 'Metric-based reference lines can only consider values currently displayed in the chart.' (SC-56)"
+        },
+        {
+          "slot": "reference line label text",
+          "auto": "Default label auto-generated",
+          "static_editable": "Custom label text; toggle 'Show reference value in label'",
+          "impossible": "DOC_SILENT — NEEDS_LIVE_TEST for dynamic interpolation",
+          "evidence": "'If you leave the Label field blank, Data Studio supplies a default label...' (SC-56)"
+        },
+        {
+          "slot": "trendline",
+          "auto": "Linear/Polynomial/Exponential/Moving average computed automatically",
+          "static_editable": "Weight, style, color",
+          "impossible": "No custom-formula trendline; whole displayed series only",
+          "evidence": "'Data Studio supports several types of trendlines...' (SC-13)"
+        },
+        {
+          "slot": "intervals (confidence/error bands)",
+          "auto": "CI/StdErr/StdDev/Range computed from a center metric",
+          "static_editable": "Top/bottom or center/width metrics, color, shape, label text",
+          "impossible": "Interval label is static text only; intervals are time-series-only",
+          "evidence": "'You can add intervals to time series charts.' (SC-57)"
+        },
+        {
+          "slot": "annotating a specific data point with custom text",
+          "auto": "-",
+          "static_editable": "-",
+          "impossible": "DOC_SILENT — NEEDS_LIVE_TEST; no annotation feature documented anywhere (zero 'annotat' matches in cached docs)",
+          "evidence": "grep across library/*.md returned zero matches"
+        },
+        {
+          "slot": "series color",
+          "auto": "Theme-driven (Series order / Dimension values)",
+          "static_editable": "Per-series color picker, Others color",
+          "impossible": "Cannot color one single point within a series differently by condition (conditional formatting is bar/column only)",
+          "evidence": "SC-13 Color by section; conditional formatting only appears in SC-15"
+        },
+        {
+          "slot": "tooltip content",
+          "auto": "Shows dimension/metric values automatically on hover",
+          "static_editable": "DOC_SILENT",
+          "impossible": "Cannot add custom free-text or extra fields to the tooltip",
+          "evidence": "SC-57 tooltip description; no customization documented"
+        },
+        {
+          "slot": "zoom",
+          "auto": "-",
+          "static_editable": "Click-drag or scroll zoom; Pan/Zoom X-axis only",
+          "impossible": "Zoom unavailable when cross-filtering is enabled",
+          "evidence": "'The Zoom option is not available when the Cross-filtering option is enabled.' (SC-13)"
+        },
+        {
+          "slot": "drill down levels",
+          "auto": "Each added dimension becomes a level",
+          "static_editable": "Enable/disable switch",
+          "impossible": "No custom drill paths independent of dimension order",
+          "evidence": "SC-13 drill down"
+        }
+      ],
+      "new_known_limitations": [
+        "時系列チャートの注釈(特定データポイントへの自由記述テキスト)機能は公式ドキュメントに記載がなく、存在するか不明(要実機検証)。",
+        "参照線/参照帯の値はメトリクス集計・定数値・単一値の数値パラメータのみ。自然言語や文字列パラメータは不可。",
+        "メトリクスベースの参照線はチャートに現在表示されているデータのみを集計対象とする(フィルタ外は含まれない)。",
+        "データラベルは対象メトリクス値の数値表示のみカスタマイズ可能で、任意の文字列には置換できない。",
+        "凡例エントリは系列名・ディメンション値から自動生成され、個別に自由テキストへ書き換え不可。",
+        "トレンドラインは時系列・散布図のみ。他チャートには適用できない。"
+      ]
+    },
+    "line": {
+      "slots": [
+        {
+          "slot": "data labels",
+          "auto": "Shows metric value automatically",
+          "static_editable": "Compact numbers, decimal precision, font, bar label type/position",
+          "impossible": "No custom computed string",
+          "evidence": "'Show data labels: Displays individual values on the data points in the series.' (SC-14)"
+        },
+        {
+          "slot": "reference line/band",
+          "auto": "Metric aggregation",
+          "static_editable": "Constant, numeric parameter, axis, label, style",
+          "impossible": "Stacked column/bar/area support only constant value and parameter reference lines",
+          "evidence": "'Stacked column, stacked bar, and stacked area charts only support constant value and parameter reference lines.' (SC-56)"
+        },
+        {
+          "slot": "series/bar color",
+          "auto": "Theme-based Series order / Dimension values",
+          "static_editable": "Per-series color, bar border color, Others color",
+          "impossible": "Cannot recolor one specific bar/point instance by rule",
+          "evidence": "SC-14 Color by section"
+        },
+        {
+          "slot": "trendline",
+          "auto": "-",
+          "static_editable": "-",
+          "impossible": "Line charts do not support trendlines at all",
+          "evidence": "'Line charts don't display trendlines. Time series do.' (SC-14)"
+        },
+        {
+          "slot": "stacked bar total card",
+          "auto": "Total computed automatically on hover",
+          "static_editable": "Toggle on/off",
+          "impossible": "No content customization",
+          "evidence": "'Show total card: Shows the total value of the metrics for a selected stacked bar.' (SC-14)"
+        },
+        {
+          "slot": "zoom",
+          "auto": "-",
+          "static_editable": "Zoom modes",
+          "impossible": "Unavailable when cross-filtering enabled",
+          "evidence": "SC-14"
+        }
+      ],
+      "new_known_limitations": [
+        "合計カード(Show total card)は自動計算のみで内容カスタマイズ不可。",
+        "線チャートはトレンドラインを一切サポートしない(時系列・散布図限定)。",
+        "積み上げ棒/エリアの参照線は定数値かパラメータのみ。メトリクスベース不可。"
+      ]
+    },
+    "bar": {
+      "slots": [
+        {
+          "slot": "data labels",
+          "auto": "Metric value per bar/segment",
+          "static_editable": "Bar label type (Metric value/Stacked/Total), Number/Percentage (100% stacked), format, font, position",
+          "impossible": "No custom text; 100% stacked + Percentage は小数2桁固定",
+          "evidence": "'If Show data labels as is set to Percentage, then the decimal precision will always be 2.' (SC-15)"
+        },
+        {
+          "slot": "conditional formatting on bars",
+          "auto": "-",
+          "static_editable": "Add conditional formatting rules (value-based color) — the one documented per-bar highlight mechanism",
+          "impossible": "DOC_SILENT on exact granularity (per-bar vs series) — NEEDS_LIVE_TEST",
+          "evidence": "'Click Add conditional formatting to apply conditional formatting rules to the chart.' (SC-15)"
+        },
+        {
+          "slot": "series/bar color",
+          "auto": "Theme-based Bar order / Dimension values",
+          "static_editable": "Single color, per-bar color by rank, bar border color, Others color",
+          "impossible": "Cannot target one specific bar instance outside conditional formatting",
+          "evidence": "SC-15 Color by"
+        },
+        {
+          "slot": "reference lines",
+          "auto": "Metric aggregation",
+          "static_editable": "Constant, parameter, axis, label, style",
+          "impossible": "Not available for 100% stacked bar/column; stacked (non-100%) support constant-value only",
+          "evidence": "'Reference lines are not available for 100% stacked bar charts or 100% stacked column charts.' (SC-15, SC-56)"
+        },
+        {
+          "slot": "zoom",
+          "auto": "-",
+          "static_editable": "Zoom modes",
+          "impossible": "Unavailable with cross-filtering",
+          "evidence": "SC-15"
+        }
+      ],
+      "new_known_limitations": [
+        "条件付き書式は棒/列チャート固有の、バーを条件で色分けする唯一の文書化された手段。ルール粒度は要実機検証。",
+        "100%積み上げ棒/列は参照線を一切サポートしない。通常の積み上げは定数値参照線のみ。",
+        "100%積み上げのPercentageラベルは小数2桁固定で変更不可。"
+      ]
+    },
+    "area": {
+      "slots": [
+        {
+          "slot": "metric/breakdown",
+          "auto": "Breakdown dimension auto-selected on creation",
+          "static_editable": "Change dimension",
+          "impossible": "単一メトリクス固定+ブレークダウンディメンション必須。外せない",
+          "evidence": "'You can display a single metric in an area chart.' / 'A breakdown dimension is required for area charts and is automatically selected.' (SC-16)"
+        },
+        {
+          "slot": "reference lines",
+          "auto": "Metric aggregation (non-100%)",
+          "static_editable": "Constant, parameter",
+          "impossible": "Not available at all for 100% stacked area",
+          "evidence": "'Reference lines are not available for 100% stacked area charts.' (SC-16)"
+        },
+        {
+          "slot": "missing data handling",
+          "auto": "Built-in strategies",
+          "static_editable": "Line to Zero / Line Breaks / Linear Interpolation の3択",
+          "impossible": "欠損箇所への注釈やカスタム値は不可",
+          "evidence": "SC-16 Missing data"
+        }
+      ],
+      "new_known_limitations": [
+        "エリアチャートは単一メトリクス+必須ブレークダウンディメンション構成に固定。",
+        "欠損データの表現は3種類の定義済み挙動のみで、欠損箇所への注釈は不可。"
+      ]
+    },
+    "histogram": {
+      "slots": [
+        {
+          "slot": "bin edges",
+          "auto": "Auto-bins; Auto bin button re-computes",
+          "static_editable": "Number of bins; custom bin field via fx editor",
+          "impossible": "範囲外の値は Others ビンにまとめられず null 同様の色で個別表示されるのみ",
+          "evidence": "'Histograms don't have a distinct Others bin...' (SC-86)"
+        },
+        {
+          "slot": "metric",
+          "auto": "Record count 固定 (データソースが提供する場合、変更不可)",
+          "static_editable": "Record count が無い場合のみ別メトリクス選択可",
+          "impossible": "Optional metrics 非対応。第2メトリクス追加不可",
+          "evidence": "'If Record count is provided by the data source, it must be used as the chart's metric and can't be changed.' / 'Histograms don't support optional metrics.' (SC-86)"
+        },
+        {
+          "slot": "drill down / blend",
+          "auto": "-",
+          "static_editable": "-",
+          "impossible": "ドリルダウン非対応。ブレンドデータの可視化不可",
+          "evidence": "'Histograms don't support drill down.' / 'Histograms can't visualize blended data.' (SC-86)"
+        }
+      ],
+      "new_known_limitations": [
+        "ヒストグラムはRecord count固定(変更不可の場合あり)・オプションメトリクス/ドリルダウン/ブレンドデータすべて非対応。",
+        "ビン範囲外のデータはOthersにまとめられずnull同様の色で表示されるのみ。"
+      ]
+    },
+    "boxplot": {
+      "slots": [
+        {
+          "slot": "box components",
+          "auto": "チャート自身は何も計算しない",
+          "static_editable": "5メトリクスを『最小・Q1・中央値・Q3・最大』の厳密な順序で手動設定",
+          "impossible": "5個以外のメトリクス数は不可。順序を誤ると意味が壊れる。四分位の自動計算なし(MIN/MAX/MEDIAN/PERCENTILE計算フィールドを事前に作る)",
+          "evidence": "'Boxplot charts require five metrics... arranged in order of minimum value, 25th percentile value, median value, 75th percentile value, and maximum value.' (SC-26)"
+        },
+        {
+          "slot": "box color",
+          "auto": "-",
+          "static_editable": "Line color / Fill color per series",
+          "impossible": "特定の1本の箱だけの条件付き強調は不可",
+          "evidence": "SC-26 Series section"
+        }
+      ],
+      "new_known_limitations": [
+        "箱ひげ図は5メトリクスを厳密な順序で用意する必要があり、四分位はPERCENTILE等の計算フィールドで事前作成が必要。",
+        "特定の1箱だけを条件付きで強調表示する手段は文書上ない。"
+      ]
+    },
+    "candlestick": {
+      "slots": [
+        {
+          "slot": "candle components",
+          "auto": "塗り/中抜きは終値vs始値の比較で完全自動",
+          "static_editable": "4メトリクス(高値・始値・終値・安値)を厳密な順序で手動設定。Line color/weight のみ",
+          "impossible": "陽線・陰線の個別色分けオプションなし。Fill color 設定自体が存在しない",
+          "evidence": "'Candlestick charts require four metrics... high value, opening value, closing value, and minimum value.' + Series offers only Line color/weight (SC-27)"
+        },
+        {
+          "slot": "breakdown dimension",
+          "auto": "-",
+          "static_editable": "-",
+          "impossible": "ブレークダウン指定で単一メトリクス制限になるが、ローソク足は4メトリクス必須のため実質併用不可の可能性(要実機検証)",
+          "evidence": "SC-27 Dimension section — NEEDS_LIVE_TEST"
+        }
+      ],
+      "new_known_limitations": [
+        "ローソク足は4メトリクス厳密順序。箱の塗り/中抜きは自動でユーザー制御不可。",
+        "陽線・陰線の個別色分けオプションは存在しない(Line color/weightのみ)。",
+        "ブレークダウンディメンションとの併用は実質不可能の可能性(要実機検証)。"
+      ]
+    },
+    "waterfall": {
+      "slots": [
+        {
+          "slot": "totals/subtotals",
+          "auto": "Total calculation period (None/At End/Annually/Quarterly/Monthly) で自動計算",
+          "static_editable": "5つの定義済み粒度から選択。Custom aggregation で開始基準値(静的数値)を設定",
+          "impossible": "任意カテゴリでのカスタム小計グルーピング不可。開始基準値にメトリクス/パラメータは使えない(静的数値のみ)",
+          "evidence": "'The options include the following: None... At End... Annually... Quarterly... Monthly.' / 'Enter a value into the text field to specify a custom aggregation.' (SC-25)"
+        },
+        {
+          "slot": "rising/falling bar color",
+          "auto": "正負で自動適用",
+          "static_editable": "陽性バー全体に1色、陰性バー全体に1色(+stroke)",
+          "impossible": "特定の1本だけ第3の色にする手段なし",
+          "evidence": "SC-25 rising/falling bars sections"
+        },
+        {
+          "slot": "cross-filtering",
+          "auto": "ウォーターフォールではデフォルトで自動有効",
+          "static_editable": "DOC_SILENT (無効化可否)",
+          "impossible": "-",
+          "evidence": "'Cross-filtering is automatically turned on for waterfall charts.' (SC-25)"
+        }
+      ],
+      "new_known_limitations": [
+        "ウォーターフォールのバー色は陽性/陰性で各1色のみ。特定バーの個別着色不可。",
+        "小計は時間ベースの5粒度のみ。任意グルーピング小計は不可。",
+        "開始基準値(Custom aggregation)は静的数値のみで動的参照不可。"
+      ]
+    },
+    "pie": {
+      "slots": [
+        {
+          "slot": "slice_label_content",
+          "auto": "4択のみ: None / Percentage(既定) / Label(ディメンション値) / Value(指標値)",
+          "static_editable": "4択から選択+フォント",
+          "impossible": "ディメンションと指標を同時表示する組み合わせラベル不可(ツリーマップとは異なる)。自由記述不可",
+          "evidence": "'Slice label: ... None ... Percentage (default) ... Label ... Value.' (SC-17)"
+        },
+        {
+          "slot": "others_bucket",
+          "auto": "上限超過分は『Others』固定ラベルのスライスへ自動集約",
+          "static_editable": "ON/OFF、スライス数(Top/Bottom N)、Others色",
+          "impossible": "Othersのラベル文言変更不可。comparison metrics と非互換",
+          "evidence": "'aggregates any superfluous data points into a slice labeled Others.' / 'not compatible with comparison metrics.' (SC-17)"
+        },
+        {
+          "slot": "slice_count",
+          "auto": "1〜10スライス",
+          "static_editable": "Top/Bottom N",
+          "impossible": "10スライス超は不可",
+          "evidence": "'Pie charts in Data Studio support as few as 1 slice to as many as 10 slices.' (SC-17)"
+        },
+        {
+          "slot": "structure",
+          "auto": "1ディメンション+1指標",
+          "static_editable": "フィールド選択",
+          "impossible": "2ディメンションの入れ子(多階層)円グラフ不可",
+          "evidence": "'Pie charts can have one dimension.' (SC-17)"
+        },
+        {
+          "slot": "slice_color_mode",
+          "auto": "Single color / Slice order / Dimension values の3モード",
+          "static_editable": "モード選択と色指定",
+          "impossible": "3モード以外の自由な着色規則なし",
+          "evidence": "SC-17 color section"
+        }
+      ],
+      "new_known_limitations": [
+        "円グラフのスライスラベルは「なし/割合/ラベル/値」の4択のみ。ディメンション+指標の同時表示ラベルは不可。",
+        "Othersスライスのラベル文言は固定で変更不可。",
+        "円グラフは最大10スライス・1ディメンションのみ(多階層円グラフ不可)。"
+      ]
+    },
+    "treemap": {
+      "slots": [
+        {
+          "slot": "branch_label_content",
+          "auto": "4モード固定: None / Dimension only / Dimension and metric (value) / Dimension and metric (percent) — percent は常にチャート全体の指標合計比",
+          "static_editable": "モード選択+フォント",
+          "impossible": "指標のみの表示不可。percent の基準(親ブランチ比等)は変更不可",
+          "evidence": "'Show data labels as: ... the percentage of the metric value against the total of the metric values in the chart.' (SC-23)"
+        },
+        {
+          "slot": "secondary_label",
+          "auto": "追加の1フィールドの値を表示",
+          "static_editable": "フィールド選択",
+          "impossible": "1フィールドのみ。複数の補足や自由文は不可",
+          "evidence": "'You can optionally choose another dimension or metric for the Secondary label setting' (SC-23)"
+        },
+        {
+          "slot": "color_mode",
+          "auto": "Single color / Gradient(metric) / Dimension values",
+          "static_editable": "モード+色",
+          "impossible": "Gradient は Metric 選択時のみ、Dimension values は Dimension 選択時のみ。混在不可",
+          "evidence": "'The Gradient option appears only when Metric is selected...' (SC-23)"
+        }
+      ],
+      "new_known_limitations": [
+        "ツリーマップの割合ラベルはチャート全体の指標合計比のみ。親ブランチ比等への変更不可。",
+        "セカンダリラベルは1フィールドのみ。"
+      ]
+    },
+    "sankey": {
+      "slots": [
+        {
+          "slot": "node_label_content",
+          "auto": "ディメンション値(表示内容セレクタの記載なし)",
+          "static_editable": "フォントのみ",
+          "impossible": "DOC_SILENT — NEEDS_LIVE_TEST (指標合計やカスタム文字列の表示可否)",
+          "evidence": "SC-24 Text section lists only font styling"
+        },
+        {
+          "slot": "link_thickness",
+          "auto": "Weight指標値で厳密に自動決定",
+          "static_editable": "どの指標をWeightにするか選択。Node thickness/paddingはノード側のみ",
+          "impossible": "リンク太さの個別手動上書き不可。Weight指標以外での駆動不可",
+          "evidence": "'The higher the metric value, the thicker the link' (SC-24)"
+        },
+        {
+          "slot": "structure",
+          "auto": "2ディメンション(source/target)+1 Weight指標で自動描画",
+          "static_editable": "フィールド選択",
+          "impossible": "source/targetの組が一意でないとエラー。1ディメンション構成不可",
+          "evidence": "'Warning: The source and target data must be unique.' (SC-24)"
+        },
+        {
+          "slot": "link_color_mode",
+          "auto": "Default / Source color / Target color / Gradient の4択",
+          "static_editable": "モード選択",
+          "impossible": "4モード以外の個別リンク着色不可",
+          "evidence": "SC-24 Link color mode"
+        },
+        {
+          "slot": "row_limit",
+          "auto": "-",
+          "static_editable": "最大5,000行まで選択",
+          "impossible": "5,000行超不可",
+          "evidence": "'Select a row limit of up to 5,000' (SC-24)"
+        }
+      ],
+      "new_known_limitations": [
+        "サンキー図はsource/targetの組が一意である必要があり、重複はエラー。",
+        "リンク太さはWeight指標のみで自動決定。個別上書き不可。",
+        "ノードラベルの表示内容切替オプションは記載なし(DOC_SILENT、要実機検証)。"
+      ]
+    },
+    "funnel": {
+      "slots": [
+        {
+          "slot": "step_label_content",
+          "auto": "Number / Percentage / Number+Percentage の3択",
+          "static_editable": "表示モード、Show dimension/metric、フォント、桁数",
+          "impossible": "自由記述のステップラベル不可",
+          "evidence": "'Show data labels as: ... Number, Percentage, or Number + Percentage.' (SC-29)"
+        },
+        {
+          "slot": "percentage_baseline",
+          "auto": "% of max (最大値比) / % of previous (直前ステップ比) の2択",
+          "static_editable": "2択から選択",
+          "impossible": "任意の基準値(固定目標、指名ステージ、外部値)に対する割合は不可",
+          "evidence": "'% of max ... % of previous' (SC-29)"
+        },
+        {
+          "slot": "step_order",
+          "auto": "Sortフィールドの昇順/降順",
+          "static_editable": "別ディメンションでのソートも可(名前順になる場合あり)",
+          "impossible": "手動ドラッグでの任意並べ替え不可",
+          "evidence": "SC-29 Sort field"
+        },
+        {
+          "slot": "funnel_shape",
+          "auto": "3プリセット: Smoothed bar / Stepped bar / Inverted triangle",
+          "static_editable": "プリセット選択",
+          "impossible": "カスタム形状不可",
+          "evidence": "SC-29 Funnel shape"
+        }
+      ],
+      "new_known_limitations": [
+        "ファネルの割合は「最大値比」か「直前ステップ比」の2択のみ。任意基準比は不可。",
+        "ステップの手動並べ替え不可(ソートフィールド順のみ)。",
+        "ステップラベルに自由記述テキスト不可。"
+      ]
+    },
+    "timeline": {
+      "slots": [
+        {
+          "slot": "row_label",
+          "auto": "文字列型ディメンション必須",
+          "static_editable": "フィールド選択+スタイル",
+          "impossible": "文字列ディメンション以外不可。Row label/Start time欠損行は描画されない",
+          "evidence": "'If a value does not have a corresponding Row label or Start time, the value won't show up' (SC-28)"
+        },
+        {
+          "slot": "bar_label",
+          "auto": "任意の第2文字列ディメンション",
+          "static_editable": "フィールド・フォント・表示切替",
+          "impossible": "指標や自由テキスト不可。未指定で同一Row labelの複数レコードは1本の連続バーになる",
+          "evidence": "SC-28 Bar label"
+        },
+        {
+          "slot": "start_end_duration",
+          "auto": "Start time + (End time または Duration)",
+          "static_editable": "Durationの単位選択",
+          "impossible": "End timeとDurationの同時使用不可(片方設定でもう片方が消える)",
+          "evidence": "'You can't use both an End time field and a Duration field at the same time' (SC-28)"
+        },
+        {
+          "slot": "tooltip_extra",
+          "auto": "Row/Bar label, Start/End自動表示",
+          "static_editable": "追加ディメンション1つのみ",
+          "impossible": "複数フィールドや自由文の追加不可",
+          "evidence": "'The tooltip field must be a dimension.' (SC-28)"
+        }
+      ],
+      "new_known_limitations": [
+        "タイムラインのバーラベルは文字列型ディメンション限定。指標・自由記述不可。",
+        "End timeとDurationは排他。",
+        "Row label/Start time欠損行は自動的に非表示。"
+      ]
+    },
+    "scatter": {
+      "slots": [
+        {
+          "slot": "point_label",
+          "auto": "Show data labels で系列の個別値を表示(チャート単位)",
+          "static_editable": "ON/OFFのみ",
+          "impossible": "DOC_SILENT — NEEDS_LIVE_TEST (個別点への任意テキスト)",
+          "evidence": "'Show data labels: Displays individual values for the data points in the series.' (SC-20)"
+        },
+        {
+          "slot": "bubble_size",
+          "auto": "Bubble size指標値のみで自動",
+          "static_editable": "どの指標か選択",
+          "impossible": "点ごとの手動サイズ指定不可。ディメンションでのサイズ駆動不可",
+          "evidence": "SC-20 Bubble size metric"
+        },
+        {
+          "slot": "bubble_color",
+          "auto": "Bubble Colorディメンション(カテゴリ)またはNone(単色)",
+          "static_editable": "ディメンション選択",
+          "impossible": "バブルへの指標グラデーション着色はDOC_SILENT",
+          "evidence": "SC-20 Bubble Color"
+        },
+        {
+          "slot": "max_points",
+          "auto": "-",
+          "static_editable": "Number of bubbles で Top N 制限",
+          "impossible": "最大1,000バブルの絶対上限",
+          "evidence": "'A scatter chart in Data Studio can display a maximum of 1,000 bubbles.' (SC-20)"
+        },
+        {
+          "slot": "trendline",
+          "auto": "Linear/Polynomial/Exponentialの3種",
+          "static_editable": "種類・太さ・スタイル・色",
+          "impossible": "移動平均は時系列専用で散布図では不可。カスタム式不可",
+          "evidence": "'The Moving average trend line type is available only for time series charts.' (SC-20)"
+        }
+      ],
+      "new_known_limitations": [
+        "散布図の個別点への自由記述ラベルは公式リファレンスに明記なし(要実機検証)。",
+        "バブルサイズは指標値のみで自動決定。手動上書き不可。",
+        "散布図は最大1,000バブルの絶対上限。",
+        "散布図のトレンドラインは線形・多項式・指数のみ(移動平均不可)。"
+      ]
+    },
+    "geo_map": {
+      "slots": [
+        {
+          "slot": "geo_tooltip (Geoチャート)",
+          "auto": "DOC_SILENT (Googleマップと異なりTooltipフィールドの記載なし)",
+          "static_editable": "DOC_SILENT",
+          "impossible": "DOC_SILENT — NEEDS_LIVE_TEST",
+          "evidence": "SC-18 lists only Geo dimension, Metric, Optional metrics, Zoom area, Style"
+        },
+        {
+          "slot": "zoom_area (Geoチャート)",
+          "auto": "ジオフィールド型に応じたプリセット(World/Continent/Subcontinent/Country/Region)",
+          "static_editable": "プリセットから選択",
+          "impossible": "任意の緯度経度ビューポート指定不可(Googleマップとの差)",
+          "evidence": "'The choices available depend on the scope of the geo field type' (SC-18)"
+        },
+        {
+          "slot": "color (Geoチャート)",
+          "auto": "指標値のグラデーションのみ",
+          "static_editable": "Max/Mid/Min/Dataless色",
+          "impossible": "ディメンション値によるカテゴリ色分け不可(GoogleマップのColor dimensionとの差)",
+          "evidence": "SC-18 Style section"
+        },
+        {
+          "slot": "row_cap (Geoチャート)",
+          "auto": "上位5,000行・指標降順固定",
+          "static_editable": "変更不可",
+          "impossible": "行上限の引き上げ不可",
+          "evidence": "'Geo charts include the first 5,000 rows of data' (SC-18)"
+        },
+        {
+          "slot": "tooltip (Googleマップ)",
+          "auto": "Locationフィールドから自動",
+          "static_editable": "Tooltipディメンションで上書き可",
+          "impossible": "Locationごとに一意でない値を使うとマップ全体がエラー。1:1でない自由文不可",
+          "evidence": "'The Tooltip option requires unique values for each Location value.' (SC-19)"
+        },
+        {
+          "slot": "color (Googleマップ)",
+          "auto": "-",
+          "static_editable": "Color dimension(カテゴリ) または Color metric(グラデーション)",
+          "impossible": "両者は排他。Color dimensionも一意値必須",
+          "evidence": "'If you choose this option, you can't use the Color metric option.' (SC-19)"
+        },
+        {
+          "slot": "default_viewport (Googleマップ)",
+          "auto": "-",
+          "static_editable": "手動でパン・ズームして『Set as default view』で任意カメラ位置を保存可能(自由)",
+          "impossible": "特になし — Geoチャートとの明確な差",
+          "evidence": "'Set as default view to save the placement' (SC-19)"
+        },
+        {
+          "slot": "drill/optional metrics (Googleマップ)",
+          "auto": "-",
+          "static_editable": "-",
+          "impossible": "Googleマップではドリルダウン・Optional metricsとも一切不可",
+          "evidence": "'You can't enable drill down in Google Maps. Google Maps doesn't support using optional metrics.' (SC-19)"
+        },
+        {
+          "slot": "connection_map",
+          "auto": "-",
+          "static_editable": "最大10ポイントの連結",
+          "impossible": "地理タイプ非互換の連結不可(City→Country等)。500文字超のロケーション名はジオコード不可",
+          "evidence": "'You can connect up to 10 dimensions.' (SC-19)"
+        },
+        {
+          "slot": "filled_map",
+          "auto": "-",
+          "static_editable": "-",
+          "impossible": "緯度・経度・住所タイプ非対応",
+          "evidence": "'Filled area maps don't support Latitude, Longitude, or Address geographic field types.' (SC-19)"
+        }
+      ],
+      "new_known_limitations": [
+        "GoogleマップのTooltip/ColorディメンションはLocationごとに一意必須。重複でマップ全体がエラー。",
+        "Color dimensionとColor metricは排他。",
+        "GoogleマップはドリルダウンとOptional metrics非対応(Geoチャートとの差)。",
+        "接続マップは地理タイプ互換が必要(City↔Country直結不可)。",
+        "塗りつぶしマップは緯度・経度・住所タイプ非対応。",
+        "GeoチャートはGoogleマップと異なり任意ビューポート指定不可・ディメンション色分け不可・上位5,000行固定。"
+      ]
+    },
+    "date_range_control": {
+      "slots": [
+        {
+          "slot": "preset ranges",
+          "auto": "組み込み固定プリセット(Today, Yesterday, Last 7 days, Last quarter, Year to Date等)",
+          "static_editable": "デフォルト日付範囲(Auto/Custom/Advanced)",
+          "impossible": "カスタムプリセット名の追加不可(記載なし)",
+          "evidence": "'select from a list of predefined ranges' (SC-30)"
+        },
+        {
+          "slot": "scope",
+          "auto": "デフォルトはページ上の全チャート",
+          "static_editable": "チャート個別のDate rangeプロパティで上書き、またはグルーピングで限定",
+          "impossible": "-",
+          "evidence": "SC-30"
+        },
+        {
+          "slot": "applicable data",
+          "auto": "-",
+          "static_editable": "-",
+          "impossible": "日付ディメンションの無いデータソースには無効。複数日付フィールドはDate Range Dimensionで指定した1つのみに効く",
+          "evidence": "'Date range controls only affect charts built on data sources that have a date dimension.' (SC-30)"
+        }
+      ],
+      "new_known_limitations": [
+        "日付範囲コントロールのプリセットはGoogle標準セット限定。カスタムプリセット追加不可。"
+      ]
+    },
+    "dropdown_control": {
+      "slots": [
+        {
+          "slot": "list values",
+          "auto": "ディメンション値またはパラメータ許容値から自動生成",
+          "static_editable": "include/excludeフィルタ、ソート順、Show top N",
+          "impossible": "カスケード(前段選択に応じた絞り込み)ドロップダウンは記載なし(DOC_SILENT — NEEDS_LIVE_TEST)",
+          "evidence": "SC-31"
+        },
+        {
+          "slot": "reference metric",
+          "auto": "指定メトリック値をラベル横に表示",
+          "static_editable": "桁数、Show values OFF",
+          "impossible": "メトリック値でのフィルタ不可(ソート専用)",
+          "evidence": "'you can't filter based on the metric value.' (SC-31)"
+        },
+        {
+          "slot": "default selection",
+          "auto": "-",
+          "static_editable": "固定値(複数はカンマ区切り)",
+          "impossible": "パラメータコントロールは単一デフォルト値のみ",
+          "evidence": "'Parameter controls only support selecting a single default value.' (SC-31)"
+        },
+        {
+          "slot": "search box",
+          "auto": "-",
+          "static_editable": "ON/OFFのみ",
+          "impossible": "検索アルゴリズムの詳細指定不可",
+          "evidence": "SC-31"
+        }
+      ],
+      "new_known_limitations": [
+        "カスケード・ドロップダウン(段階的絞り込み)は文書上確認できない。",
+        "メトリック表示はソート専用でフィルタ条件には使えない。"
+      ]
+    },
+    "input_box_control": {
+      "slots": [
+        {
+          "slot": "search operator",
+          "auto": "-",
+          "static_editable": "Equals/Contains/Starts With/Regexp/In(フィルタ用途時)",
+          "impossible": "パラメータ入力用途では検索演算子は適用外",
+          "evidence": "SC-32"
+        }
+      ],
+      "new_known_limitations": []
+    },
+    "slider_control": {
+      "slots": [
+        {
+          "slot": "mode/min/max/step",
+          "auto": "-",
+          "static_editable": "Range/Single/Locked min/Locked max、Min/Max/Step、目盛り",
+          "impossible": "-",
+          "evidence": "SC-33"
+        },
+        {
+          "slot": "current value text",
+          "auto": "現在の最小・最大値を自動表示",
+          "static_editable": "ON/OFF",
+          "impossible": "表示フォーマットのカスタム不可",
+          "evidence": "SC-33"
+        }
+      ],
+      "new_known_limitations": []
+    },
+    "checkbox_control": {
+      "slots": [
+        {
+          "slot": "field type",
+          "auto": "-",
+          "static_editable": "-",
+          "impossible": "ブール型ディメンション/パラメータ専用",
+          "evidence": "'Checkbox controls filter by a Boolean dimension or set the value of a Boolean parameter.' (SC-34)"
+        }
+      ],
+      "new_known_limitations": [
+        "チェックボックスはブール型フィールド専用。"
+      ]
+    },
+    "advanced_filter_control": {
+      "slots": [
+        {
+          "slot": "operators",
+          "auto": "-",
+          "static_editable": "文字列: Equals/Contains/Starts With/Regexp/In。数値: Between/>=/>/<=/</In",
+          "impossible": "パラメータ値の設定には使用不可(フィルタ専用)",
+          "evidence": "'Advanced filters can't set parameter values.' (SC-35)"
+        }
+      ],
+      "new_known_limitations": [
+        "Advanced filterはフィルタ専用でパラメータ設定不可。"
+      ]
+    },
+    "preset_filter_control": {
+      "slots": [
+        {
+          "slot": "button label",
+          "auto": "なし",
+          "static_editable": "手入力の静的テキスト",
+          "impossible": "データ駆動ラベル(件数等)不可",
+          "evidence": "'Add a label to your filter button by clicking in the button' (SC-36)"
+        },
+        {
+          "slot": "control field",
+          "auto": "-",
+          "static_editable": "ブール型ディメンションまたはCONTAINS_TEXT等の計算フィールド",
+          "impossible": "ブール以外不可。2状態(選択/非選択)のみ",
+          "evidence": "'You must use a boolean type field' (SC-36)"
+        },
+        {
+          "slot": "button groups",
+          "auto": "-",
+          "static_editable": "グループ番号割当で排他制御",
+          "impossible": "1ページ最大5グループ",
+          "evidence": "'up to five button filter groups per report page.' (SC-36)"
+        }
+      ],
+      "new_known_limitations": [
+        "プリセットフィルタボタンのラベルは静的テキストのみ。",
+        "排他制御グループは1ページ最大5つ。"
+      ]
+    },
+    "data_control": {
+      "slots": [
+        {
+          "slot": "selectable datasets",
+          "auto": "閲覧者のアクセス権があるアカウント/ビューを自動列挙",
+          "static_editable": "デフォルトデータセット",
+          "impossible": "対応コネクタ(GA/Google Ads/Attribution 360/Ad Manager/CM360/Search Console/YouTube)以外不可。埋め込みレポートでは動作しない",
+          "evidence": "'Data controls don't work in embedded reports.' (SC-37)"
+        },
+        {
+          "slot": "compatibility",
+          "auto": "-",
+          "static_editable": "-",
+          "impossible": "切替先に使用中のフィールドが無いとチャートがエラー表示",
+          "evidence": "SC-37"
+        }
+      ],
+      "new_known_limitations": [
+        "データコントロールは7種の特定Googleコネクタ専用。Sheetsなど任意のデータソースには使えない。",
+        "データコントロールは埋め込みレポートで動作しない。"
+      ]
+    },
+    "dimension_control": {
+      "slots": [
+        {
+          "slot": "swappable list",
+          "auto": "-",
+          "static_editable": "エディタが事前定義したディメンション候補から閲覧者が選択",
+          "impossible": "閲覧者の自由追加不可。複数ディメンションのチャートでは最初のディメンションのみに作用",
+          "evidence": "'the dimension control only affects the first dimension.' (SC-38)"
+        },
+        {
+          "slot": "multi-control",
+          "auto": "同一スコープの他コントロールの異なる値は自動クリア",
+          "static_editable": "-",
+          "impossible": "-",
+          "evidence": "SC-38"
+        }
+      ],
+      "new_known_limitations": [
+        "ディメンションコントロールは事前定義リストからの切替のみ。チャートの最初のディメンションにしか作用しない。"
+      ]
+    },
+    "button": {
+      "slots": [
+        {
+          "slot": "label",
+          "auto": "なし",
+          "static_editable": "静的テキスト",
+          "impossible": "動的/データ駆動ラベルは記載なし(DOC_SILENT)",
+          "evidence": "'Label your button by typing in the button field.' (SC-39)"
+        },
+        {
+          "slot": "action type",
+          "auto": "-",
+          "static_editable": "Navigation / Report actions / Filter の3種のみ",
+          "impossible": "カスタムアクション(外部API等)不可",
+          "evidence": "'There are several types of button actions: Navigation, Report actions, Filter' (SC-39)"
+        },
+        {
+          "slot": "navigation link",
+          "auto": "Dynamic link はクロスフィルタ選択値に応じてURL自動変化",
+          "static_editable": "Static link(固定URL)、Dynamic link(ディメンション/concat計算フィールド)",
+          "impossible": "クロスフィルタ無効時のDynamic linkは常にデータ先頭行の値を使う",
+          "evidence": "'If cross-filtering is not enabled, dynamic link navigation uses the value of the first row of the dataset by default.' (SC-39)"
+        },
+        {
+          "slot": "report action",
+          "auto": "-",
+          "static_editable": "Invite people/Get report link/Download report/Reset filters/Refresh data の5種",
+          "impossible": "5種以外不可",
+          "evidence": "SC-39"
+        }
+      ],
+      "new_known_limitations": [
+        "ボタンのアクションはNavigation/Report actions/Filterの3種のみ。",
+        "Dynamic linkはクロスフィルタ有効時のみ選択値と連動。無効時は先頭行値固定。",
+        "ボタンラベルは静的テキストのみ。"
+      ]
+    },
+    "text": {
+      "slots": [
+        {
+          "slot": "content",
+          "auto": "なし",
+          "static_editable": "手入力静的テキスト+フォント/色/パディング/スクロール",
+          "impossible": "データ値・パラメータの本文への動的埋め込み(補間)は記載なし(DOC_SILENT — NEEDS_LIVE_TEST)",
+          "evidence": "'Use text to add headings and descriptions to your reports.' (SC-65)"
+        },
+        {
+          "slot": "hyperlink",
+          "auto": "-",
+          "static_editable": "レポート内ページ/動的ページリンク(First/Previous/Next/Last)/Webリンク/コンポーネントリンク",
+          "impossible": "データ値に応じた動的URL不可(それはボタンのDynamic linkのみ)",
+          "evidence": "SC-65 / SC-64"
+        }
+      ],
+      "new_known_limitations": [
+        "テキスト部品へのデータ値・パラメータの動的埋め込みは文書上確認できない。静的テキストのみ。"
+      ]
+    },
+    "image": {
+      "slots": [
+        {
+          "slot": "source",
+          "auto": "-",
+          "static_editable": "アップロードまたはWeb画像URL",
+          "impossible": "部品単体でのデータ駆動画像切替不可(テーブル内IMAGE関数のみデータ駆動可)",
+          "evidence": "'You can also add images from your data to tables by using the IMAGE function.' (SC-65)"
+        },
+        {
+          "slot": "link",
+          "auto": "-",
+          "static_editable": "HTTPS固定URLのみ",
+          "impossible": "ページ内Dynamic link不可。Google画像検索由来の著作権画像は表示不可",
+          "evidence": "'The link must begin with the HTTPS protocol.' (SC-65)"
+        }
+      ],
+      "new_known_limitations": [
+        "画像部品は静的画像のみ。データ駆動の画像はテーブル内IMAGE関数経由に限られる。",
+        "画像リンクはHTTPS固定URLのみ。"
+      ]
+    },
+    "rectangle": {
+      "slots": [
+        {
+          "slot": "shape/line types",
+          "auto": "-",
+          "static_editable": "Shape/Arrow/Callout/Line/Elbow/Curved Connector+外観",
+          "impossible": "データ値に応じた条件付き書式は記載なし(DOC_SILENT)",
+          "evidence": "SC-65"
+        },
+        {
+          "slot": "connector anchoring",
+          "auto": "コンポーネント移動に自動追従",
+          "static_editable": "アンカーへの手動接続",
+          "impossible": "-",
+          "evidence": "SC-65"
+        }
+      ],
+      "new_known_limitations": [
+        "図形・線にデータ駆動の条件付き書式は文書上確認できない。"
+      ]
+    },
+    "theme": {
+      "slots": [
+        {
+          "slot": "scope",
+          "auto": "レポート全体",
+          "static_editable": "個別コンポーネントの上書き(テーマ再適用でも保持)",
+          "impossible": "ページ単位の別テーマ不可。カスタムテーマは同時1つのみ(新規作成で上書き)",
+          "evidence": "'Themes apply to the entire report. It's not possible to apply different themes on separate pages.' (SC-05)"
+        },
+        {
+          "slot": "portability",
+          "auto": "-",
+          "static_editable": "-",
+          "impossible": "カスタムテーマはレポート間で共有不可(レポートごとコピーするしかない)",
+          "evidence": "'Custom themes aren't shared across reports.' (SC-05)"
+        }
+      ],
+      "new_known_limitations": [
+        "テーマはレポート全体一括。ページ別テーマ不可。",
+        "カスタムテーマは同時1つのみ・レポート間共有不可。"
+      ]
+    },
+    "pages_navigation": {
+      "slots": [
+        {
+          "slot": "position/style",
+          "auto": "-",
+          "static_editable": "Left/Tab/Top Left/Hidden の4種",
+          "impossible": "4種以外不可",
+          "evidence": "SC-63"
+        },
+        {
+          "slot": "visibility",
+          "auto": "-",
+          "static_editable": "常時非表示、またはグループメンバーシップ変数による条件表示",
+          "impossible": "-",
+          "evidence": "SC-63"
+        },
+        {
+          "slot": "hierarchy",
+          "auto": "-",
+          "static_editable": "ページ・セクション・ヘッダー",
+          "impossible": "セクション階層は最大3レベル",
+          "evidence": "'You can add only three levels of page sections' (SC-63)"
+        },
+        {
+          "slot": "icons",
+          "auto": "-",
+          "static_editable": "トップレベル項目にアイコン割当",
+          "impossible": "セクション内ページには不可。1つ設定すると全トップレベルにアイコン必須",
+          "evidence": "'Icons can be applied only to the top level of content.' (SC-63)"
+        },
+        {
+          "slot": "link target",
+          "auto": "-",
+          "static_editable": "固定ページ/動的(First/Previous/Next/Last)/コンポーネントリンク",
+          "impossible": "非表示・削除済みページへのリンクは遷移しない。カット&ペーストでコンポーネントリンク失効",
+          "evidence": "SC-64"
+        }
+      ],
+      "new_known_limitations": [
+        "ナビゲーション配置はLeft/Tab/Top Left/Hiddenの4種のみ。",
+        "ページセクション階層は最大3レベル。",
+        "アイコンはトップレベル項目のみ。"
+      ]
+    }
+  }
+}

@@ -1,0 +1,60 @@
+{
+  "manifest_version": "1",
+  "task_slug": "example-sales-dashboard",
+  "layout_mode": "freeform",
+  "canvas": { "width": 1200, "height": 900 },
+  "declared_external_assets": [],
+  "sensitive_keywords": [],
+  "pages": [
+    { "page_id": "overview", "title": "概要" }
+  ],
+  "components": [
+    {
+      "mock_id": "monthly-sales-trend",
+      "title": "月次売上推移",
+      "page_id": "overview",
+      "business_question_id": "Q-01",
+      "component_type": "time_series",
+      "component_variant": "standard",
+      "source_worksheet": "売上明細",
+      "source_range": "A1:M",
+      "dimensions": [
+        { "field": "売上日", "granularity": "month" }
+      ],
+      "metrics": [
+        { "field": "売上金額", "aggregation": "SUM" }
+      ],
+      "calculated_fields": [],
+      "date_range": "past_12_months",
+      "filters": ["キャンセル区分 = FALSE"],
+      "control_scope": null,
+      "interactions": ["date_range_control", "cross_filtering"],
+      "layout": { "x": 20, "y": 140, "width": 760, "height": 320 },
+      "style": { "series": "line weight 2px" },
+      "sample_values": { "provenance": "placeholder" },
+      "capability_ids": ["chart.time_series.native"],
+      "source_claim_ids": ["SC-01"],
+      "visual_feasibility": "NATIVE_CONFIRMED",
+      "data_feasibility": "NATIVE_CONFIRMED",
+      "verification_notes": []
+    },
+    {
+      "mock_id": "date-range",
+      "title": "期間",
+      "page_id": "overview",
+      "business_question_id": "Q-01",
+      "component_type": "date_range_control",
+      "component_variant": "standard",
+      "control_scope": "page",
+      "interactions": [],
+      "layout": { "x": 900, "y": 20, "width": 280, "height": 48 },
+      "style": {},
+      "sample_values": { "provenance": "placeholder", "value": "過去12ヶ月" },
+      "capability_ids": ["control.date_range.native"],
+      "source_claim_ids": ["SC-04"],
+      "visual_feasibility": "NATIVE_CONFIRMED",
+      "data_feasibility": "NATIVE_CONFIRMED",
+      "verification_notes": []
+    }
+  ]
+}

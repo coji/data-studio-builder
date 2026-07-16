@@ -1,0 +1,48 @@
+---
+function: log10
+url: https://docs.cloud.google.com/data-studio/log10
+fetched_at: 2026-07-16T12:34:18+00:00
+---
+
+Looker Studio is now called Data Studio. Learn more about this change . 
+
+- Home 
+
+Documentation 
+
+Data analytics 
+
+Data Studio 
+
+Guides Send feedback 
+
+# LOG10 Stay organized with collections Save and categorize content based on your preferences. 
+
+Returns the logarithm of a positive number with base 10. 
+
+## Sample usage 
+
+LOG10(Users) 
+
+## Syntax 
+
+LOG10( X ) 
+
+### Parameters 
+
+- X - a field or expression containing at least one field. X must be positive. 
+
+## Examples 
+
+ | Example formula | Input | Output 
+ | LOG10(Users) | 1 | 0 
+ | LOG10(Users) | 100 | 2 
+
+## Related resources 
+
+- Calculated fields 
+- Data Studio function list Send feedback 
+
+Except as otherwise noted, the content of this page is licensed under the Creative Commons Attribution 4.0 License , and code samples are licensed under the Apache 2.0 License . For details, see the Google Developers Site Policies . Java is a registered trademark of Oracle and/or its affiliates. 
+Last updated 2026-07-10 UTC. 
+Need to tell us more? [[["Easy to understand","easyToUnderstand","thumb-up"],["Solved my problem","solvedMyProblem","thumb-up"],["Other","otherUp","thumb-up"]],[["Hard to understand","hardToUnderstand","thumb-down"],["Incorrect information or sample code","incorrectInformationOrSampleCode","thumb-down"],["Missing the information/samples I need","missingTheInformationSamplesINeed","thumb-down"],["Other","otherDown","thumb-down"]],["Last updated 2026-07-10 UTC."],[],[]]

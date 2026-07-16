@@ -1,0 +1,941 @@
+{
+  "entries": {
+    "SC-01": {
+      "file": "SC-01-types-of-charts-in-data-studio.md",
+      "url": "https://docs.cloud.google.com/data-studio/types-of-charts",
+      "fetched_at": "2026-07-16T12:22:31+00:00",
+      "title": "Types of charts in Data Studio"
+    },
+    "SC-02": {
+      "file": "SC-02-connect-to-google-sheets.md",
+      "url": "https://docs.cloud.google.com/data-studio/connect-to-google-sheets",
+      "fetched_at": "2026-07-16T12:22:31+00:00",
+      "title": "Connect to Google Sheets"
+    },
+    "SC-03": {
+      "file": "SC-03-report-and-page-layout.md",
+      "url": "https://docs.cloud.google.com/data-studio/report-and-page-layout",
+      "fetched_at": "2026-07-16T12:22:31+00:00",
+      "title": "Report and page layout"
+    },
+    "SC-04": {
+      "file": "SC-04-about-controls.md",
+      "url": "https://docs.cloud.google.com/data-studio/about-controls",
+      "fetched_at": "2026-07-16T12:22:31+00:00",
+      "title": "About controls"
+    },
+    "SC-06": {
+      "file": "SC-06-about-calculated-fields.md",
+      "url": "https://docs.cloud.google.com/data-studio/about-calculated-fields",
+      "fetched_at": "2026-07-16T12:22:31+00:00",
+      "title": "About calculated fields"
+    },
+    "SC-05": {
+      "file": "SC-05-report-themes.md",
+      "url": "https://docs.cloud.google.com/data-studio/themes",
+      "fetched_at": "2026-07-16T12:22:31+00:00",
+      "title": "Report themes"
+    },
+    "SC-10": {
+      "file": "SC-10-table-reference.md",
+      "url": "https://docs.cloud.google.com/data-studio/table-reference",
+      "fetched_at": "2026-07-16T12:22:31+00:00",
+      "title": "Table reference"
+    },
+    "SC-11": {
+      "file": "SC-11-pivot-table-reference.md",
+      "url": "https://docs.cloud.google.com/data-studio/pivot-table-reference",
+      "fetched_at": "2026-07-16T12:22:31+00:00",
+      "title": "Pivot table reference"
+    },
+    "SC-12": {
+      "file": "SC-12-scorecard-reference.md",
+      "url": "https://docs.cloud.google.com/data-studio/scorecard-reference",
+      "fetched_at": "2026-07-16T12:22:31+00:00",
+      "title": "Scorecard reference"
+    },
+    "SC-13": {
+      "file": "SC-13-time-series-reference.md",
+      "url": "https://docs.cloud.google.com/data-studio/time-series-reference",
+      "fetched_at": "2026-07-16T12:22:31+00:00",
+      "title": "Time series reference"
+    },
+    "SC-14": {
+      "file": "SC-14-line-chart-and-combo-chart-reference.md",
+      "url": "https://docs.cloud.google.com/data-studio/line-chart-and-combo-chart-reference",
+      "fetched_at": "2026-07-16T12:22:31+00:00",
+      "title": "Line chart and combo chart reference"
+    },
+    "SC-15": {
+      "file": "SC-15-bar-chart-and-column-chart-reference.md",
+      "url": "https://docs.cloud.google.com/data-studio/bar-chart-and-column-chart-reference",
+      "fetched_at": "2026-07-16T12:22:31+00:00",
+      "title": "Bar chart and column chart reference"
+    },
+    "SC-16": {
+      "file": "SC-16-area-chart-reference.md",
+      "url": "https://docs.cloud.google.com/data-studio/area-chart-reference",
+      "fetched_at": "2026-07-16T12:22:31+00:00",
+      "title": "Area chart reference"
+    },
+    "SC-17": {
+      "file": "SC-17-pie-chart-reference.md",
+      "url": "https://docs.cloud.google.com/data-studio/pie-chart-reference",
+      "fetched_at": "2026-07-16T12:22:31+00:00",
+      "title": "Pie chart reference"
+    },
+    "SC-18": {
+      "file": "SC-18-geo-chart-reference.md",
+      "url": "https://docs.cloud.google.com/data-studio/geo-chart-reference",
+      "fetched_at": "2026-07-16T12:22:31+00:00",
+      "title": "Geo chart reference"
+    },
+    "SC-19": {
+      "file": "SC-19-google-maps-reference.md",
+      "url": "https://docs.cloud.google.com/data-studio/google-maps-reference",
+      "fetched_at": "2026-07-16T12:22:31+00:00",
+      "title": "Google Maps reference"
+    },
+    "SC-20": {
+      "file": "SC-20-scatter-chart-reference.md",
+      "url": "https://docs.cloud.google.com/data-studio/scatter-chart-reference",
+      "fetched_at": "2026-07-16T12:22:31+00:00",
+      "title": "Scatter chart reference"
+    },
+    "SC-21": {
+      "file": "SC-21-bullet-chart-reference.md",
+      "url": "https://docs.cloud.google.com/data-studio/bullet-chart-reference",
+      "fetched_at": "2026-07-16T12:22:31+00:00",
+      "title": "Bullet chart reference"
+    },
+    "SC-22": {
+      "file": "SC-22-gauge-chart-reference.md",
+      "url": "https://docs.cloud.google.com/data-studio/gauge-chart-reference",
+      "fetched_at": "2026-07-16T12:22:31+00:00",
+      "title": "Gauge chart reference"
+    },
+    "SC-23": {
+      "file": "SC-23-treemap-reference.md",
+      "url": "https://docs.cloud.google.com/data-studio/treemap-reference",
+      "fetched_at": "2026-07-16T12:22:31+00:00",
+      "title": "Treemap reference"
+    },
+    "SC-24": {
+      "file": "SC-24-sankey-chart-reference.md",
+      "url": "https://docs.cloud.google.com/data-studio/sankey-chart-reference",
+      "fetched_at": "2026-07-16T12:22:31+00:00",
+      "title": "Sankey chart reference"
+    },
+    "SC-25": {
+      "file": "SC-25-waterfall-chart-reference.md",
+      "url": "https://docs.cloud.google.com/data-studio/waterfall-chart-reference",
+      "fetched_at": "2026-07-16T12:22:31+00:00",
+      "title": "Waterfall chart reference"
+    },
+    "SC-26": {
+      "file": "SC-26-boxplot-chart-reference.md",
+      "url": "https://docs.cloud.google.com/data-studio/boxplot-chart-reference",
+      "fetched_at": "2026-07-16T12:22:31+00:00",
+      "title": "Boxplot chart reference"
+    },
+    "SC-27": {
+      "file": "SC-27-candlestick-chart-reference.md",
+      "url": "https://docs.cloud.google.com/data-studio/candlestick-chart-reference",
+      "fetched_at": "2026-07-16T12:22:31+00:00",
+      "title": "Candlestick chart reference"
+    },
+    "SC-28": {
+      "file": "SC-28-timeline-chart-reference.md",
+      "url": "https://docs.cloud.google.com/data-studio/timeline-chart-reference",
+      "fetched_at": "2026-07-16T12:22:31+00:00",
+      "title": "Timeline chart reference"
+    },
+    "SC-29": {
+      "file": "SC-29-funnel-chart-reference.md",
+      "url": "https://docs.cloud.google.com/data-studio/funnel-chart-reference",
+      "fetched_at": "2026-07-16T12:22:31+00:00",
+      "title": "Funnel chart reference"
+    },
+    "SC-30": {
+      "file": "SC-30-date-range-control.md",
+      "url": "https://docs.cloud.google.com/data-studio/date-range-control",
+      "fetched_at": "2026-07-16T12:22:31+00:00",
+      "title": "Date range control"
+    },
+    "SC-31": {
+      "file": "SC-31-drop-down-list-and-fixed-size-list-control.md",
+      "url": "https://docs.cloud.google.com/data-studio/drop-down-list-and-fixed-size-list-control",
+      "fetched_at": "2026-07-16T12:22:31+00:00",
+      "title": "Drop-down list and fixed-size list control"
+    },
+    "SC-32": {
+      "file": "SC-32-input-box-control.md",
+      "url": "https://docs.cloud.google.com/data-studio/input-box-control",
+      "fetched_at": "2026-07-16T12:22:31+00:00",
+      "title": "Input box control"
+    },
+    "SC-33": {
+      "file": "SC-33-slider-control.md",
+      "url": "https://docs.cloud.google.com/data-studio/slider-control",
+      "fetched_at": "2026-07-16T12:22:31+00:00",
+      "title": "Slider control"
+    },
+    "SC-34": {
+      "file": "SC-34-checkbox-control.md",
+      "url": "https://docs.cloud.google.com/data-studio/checkbox-control",
+      "fetched_at": "2026-07-16T12:22:31+00:00",
+      "title": "Checkbox control"
+    },
+    "SC-35": {
+      "file": "SC-35-advanced-filter-control.md",
+      "url": "https://docs.cloud.google.com/data-studio/advanced-filter-control",
+      "fetched_at": "2026-07-16T12:22:31+00:00",
+      "title": "Advanced filter control"
+    },
+    "SC-36": {
+      "file": "SC-36-preset-filter-control.md",
+      "url": "https://docs.cloud.google.com/data-studio/preset-filter-control",
+      "fetched_at": "2026-07-16T12:22:31+00:00",
+      "title": "Preset filter control"
+    },
+    "SC-37": {
+      "file": "SC-37-data-control.md",
+      "url": "https://docs.cloud.google.com/data-studio/data-control",
+      "fetched_at": "2026-07-16T12:22:31+00:00",
+      "title": "Data control"
+    },
+    "SC-38": {
+      "file": "SC-38-dimension-control.md",
+      "url": "https://docs.cloud.google.com/data-studio/dimension-control",
+      "fetched_at": "2026-07-16T12:22:31+00:00",
+      "title": "Dimension control"
+    },
+    "SC-39": {
+      "file": "SC-39-add-buttons.md",
+      "url": "https://docs.cloud.google.com/data-studio/add-buttons",
+      "fetched_at": "2026-07-16T12:22:31+00:00",
+      "title": "Add buttons"
+    },
+    "SC-40": {
+      "file": "SC-40-chart-cross-filtering.md",
+      "url": "https://docs.cloud.google.com/data-studio/chart-cross-filtering",
+      "fetched_at": "2026-07-16T12:22:31+00:00",
+      "title": "Chart cross-filtering"
+    },
+    "SC-07": {
+      "file": "SC-07-about-data-sources.md",
+      "url": "https://docs.cloud.google.com/data-studio/about-data-sources",
+      "fetched_at": "2026-07-16T12:27:36+00:00",
+      "title": "About data sources"
+    },
+    "SC-41": {
+      "file": "SC-41-how-blends-work.md",
+      "url": "https://docs.cloud.google.com/data-studio/how-blends-work",
+      "fetched_at": "2026-07-16T12:27:36+00:00",
+      "title": "How blends work"
+    },
+    "SC-42": {
+      "file": "SC-42-blended-data-overview.md",
+      "url": "https://docs.cloud.google.com/data-studio/blended-data",
+      "fetched_at": "2026-07-16T12:27:36+00:00",
+      "title": "Blended data overview"
+    },
+    "SC-43": {
+      "file": "SC-43-join-keys-in-blends.md",
+      "url": "https://docs.cloud.google.com/data-studio/join-key",
+      "fetched_at": "2026-07-16T12:27:36+00:00",
+      "title": "Join keys in blends"
+    },
+    "SC-44": {
+      "file": "SC-44-create-edit-and-manage-blends.md",
+      "url": "https://docs.cloud.google.com/data-studio/create-edit-and-manage-blends",
+      "fetched_at": "2026-07-16T12:27:36+00:00",
+      "title": "Create, edit, and manage blends"
+    },
+    "SC-45": {
+      "file": "SC-45-blending-tips-and-advanced-concepts.md",
+      "url": "https://docs.cloud.google.com/data-studio/blending-tips-and-advanced-concepts",
+      "fetched_at": "2026-07-16T12:27:36+00:00",
+      "title": "Blending tips and advanced concepts"
+    },
+    "SC-46": {
+      "file": "SC-46-use-blending-to-reaggregate-data.md",
+      "url": "https://docs.cloud.google.com/data-studio/use-blending-to-reaggregate-data",
+      "fetched_at": "2026-07-16T12:27:36+00:00",
+      "title": "Use blending to reaggregate data"
+    },
+    "SC-47": {
+      "file": "SC-47-use-functions-in-calculated-fields.md",
+      "url": "https://docs.cloud.google.com/data-studio/use-functions-in-calculated-fields",
+      "fetched_at": "2026-07-16T12:27:36+00:00",
+      "title": "Use functions in calculated fields"
+    },
+    "SC-48": {
+      "file": "SC-48-function-list.md",
+      "url": "https://docs.cloud.google.com/data-studio/function-list",
+      "fetched_at": "2026-07-16T12:27:36+00:00",
+      "title": "Function list"
+    },
+    "SC-49": {
+      "file": "SC-49-parameters.md",
+      "url": "https://docs.cloud.google.com/data-studio/parameters",
+      "fetched_at": "2026-07-16T12:27:36+00:00",
+      "title": "Parameters"
+    },
+    "SC-50": {
+      "file": "SC-50-about-filter-properties.md",
+      "url": "https://docs.cloud.google.com/data-studio/about-filter-properties",
+      "fetched_at": "2026-07-16T12:30:34+00:00",
+      "title": "About filter properties"
+    },
+    "SC-51": {
+      "file": "SC-51-configure-filter-conditions.md",
+      "url": "https://docs.cloud.google.com/data-studio/configure-filter-conditions",
+      "fetched_at": "2026-07-16T12:30:34+00:00",
+      "title": "Configure filter conditions"
+    },
+    "SC-52": {
+      "file": "SC-52-filter-examples.md",
+      "url": "https://docs.cloud.google.com/data-studio/filter-examples",
+      "fetched_at": "2026-07-16T12:30:34+00:00",
+      "title": "Filter examples"
+    },
+    "SC-53": {
+      "file": "SC-53-add-more-than-10-and-or-filters-to-a-chart.md",
+      "url": "https://docs.cloud.google.com/data-studio/how-to-add-more-than-10-andor-filters-to-a-chart",
+      "fetched_at": "2026-07-16T12:30:34+00:00",
+      "title": "Add more than 10 AND/OR filters to a chart"
+    },
+    "SC-54": {
+      "file": "SC-54-add-a-quick-filter.md",
+      "url": "https://docs.cloud.google.com/data-studio/add-a-quick-filter",
+      "fetched_at": "2026-07-16T12:30:34+00:00",
+      "title": "Add a quick filter"
+    },
+    "SC-55": {
+      "file": "SC-55-add-drill-actions-to-charts.md",
+      "url": "https://docs.cloud.google.com/data-studio/add-drill-actions-to-charts",
+      "fetched_at": "2026-07-16T12:30:34+00:00",
+      "title": "Add drill actions to charts"
+    },
+    "SC-56": {
+      "file": "SC-56-add-reference-lines-and-reference-bands.md",
+      "url": "https://docs.cloud.google.com/data-studio/add-reference-lines-and-reference-bands-to-charts",
+      "fetched_at": "2026-07-16T12:30:34+00:00",
+      "title": "Add reference lines and reference bands"
+    },
+    "SC-57": {
+      "file": "SC-57-add-intervals-to-charts.md",
+      "url": "https://docs.cloud.google.com/data-studio/add-intervals-to-charts",
+      "fetched_at": "2026-07-16T12:30:34+00:00",
+      "title": "Add intervals to charts"
+    },
+    "SC-58": {
+      "file": "SC-58-optional-metrics.md",
+      "url": "https://docs.cloud.google.com/data-studio/optional-metrics",
+      "fetched_at": "2026-07-16T12:30:34+00:00",
+      "title": "Optional metrics"
+    },
+    "SC-59": {
+      "file": "SC-59-metric-slider.md",
+      "url": "https://docs.cloud.google.com/data-studio/metric-slider",
+      "fetched_at": "2026-07-16T12:30:34+00:00",
+      "title": "Metric slider"
+    },
+    "SC-60": {
+      "file": "SC-60-add-comparison-metrics-and-running-totals.md",
+      "url": "https://docs.cloud.google.com/data-studio/add-comparison-metrics-and-running-totals",
+      "fetched_at": "2026-07-16T12:30:34+00:00",
+      "title": "Add comparison metrics and running totals"
+    },
+    "SC-61": {
+      "file": "SC-61-use-conditional-formatting-rules.md",
+      "url": "https://docs.cloud.google.com/data-studio/use-conditional-formatting-rules",
+      "fetched_at": "2026-07-16T12:30:34+00:00",
+      "title": "Use conditional formatting rules"
+    },
+    "SC-62": {
+      "file": "SC-62-zoom-and-pan-on-charts.md",
+      "url": "https://docs.cloud.google.com/data-studio/zoom-and-pan-on-charts",
+      "fetched_at": "2026-07-16T12:30:34+00:00",
+      "title": "Zoom and pan on charts"
+    },
+    "SC-63": {
+      "file": "SC-63-add-pages-and-report-navigation.md",
+      "url": "https://docs.cloud.google.com/data-studio/add-pages-and-report-navigation",
+      "fetched_at": "2026-07-16T12:30:34+00:00",
+      "title": "Add pages and report navigation"
+    },
+    "SC-64": {
+      "file": "SC-64-link-to-a-page.md",
+      "url": "https://docs.cloud.google.com/data-studio/link-to-a-page",
+      "fetched_at": "2026-07-16T12:30:34+00:00",
+      "title": "Link to a page"
+    },
+    "SC-65": {
+      "file": "SC-65-add-text-images-lines-and-shapes.md",
+      "url": "https://docs.cloud.google.com/data-studio/add-text-images-lines-and-shapes-to-your-reports",
+      "fetched_at": "2026-07-16T12:30:34+00:00",
+      "title": "Add text, images, lines, and shapes"
+    },
+    "SC-66": {
+      "file": "SC-66-create-a-responsive-report.md",
+      "url": "https://docs.cloud.google.com/data-studio/create-a-responsive-report",
+      "fetched_at": "2026-07-16T12:30:34+00:00",
+      "title": "Create a responsive report"
+    },
+    "SC-67": {
+      "file": "SC-67-report-settings.md",
+      "url": "https://docs.cloud.google.com/data-studio/report-settings",
+      "fetched_at": "2026-07-16T12:30:34+00:00",
+      "title": "Report settings"
+    },
+    "SC-68": {
+      "file": "SC-68-set-report-date-ranges.md",
+      "url": "https://docs.cloud.google.com/data-studio/set-report-date-ranges",
+      "fetched_at": "2026-07-16T12:30:34+00:00",
+      "title": "Set report date ranges"
+    },
+    "SC-69": {
+      "file": "SC-69-data-types.md",
+      "url": "https://docs.cloud.google.com/data-studio/data-types",
+      "fetched_at": "2026-07-16T12:30:34+00:00",
+      "title": "Data types"
+    },
+    "SC-70": {
+      "file": "SC-70-aggregation.md",
+      "url": "https://docs.cloud.google.com/data-studio/aggregation",
+      "fetched_at": "2026-07-16T12:30:34+00:00",
+      "title": "Aggregation"
+    },
+    "SC-71": {
+      "file": "SC-71-create-a-custom-group.md",
+      "url": "https://docs.cloud.google.com/data-studio/create-a-custom-group",
+      "fetched_at": "2026-07-16T12:30:34+00:00",
+      "title": "Create a custom group"
+    },
+    "SC-72": {
+      "file": "SC-72-create-a-custom-bin.md",
+      "url": "https://docs.cloud.google.com/data-studio/create-a-custom-bin",
+      "fetched_at": "2026-07-16T12:30:34+00:00",
+      "title": "Create a custom bin"
+    },
+    "SC-73": {
+      "file": "SC-73-format-fields-in-reports.md",
+      "url": "https://docs.cloud.google.com/data-studio/format-fields-in-reports",
+      "fetched_at": "2026-07-16T12:30:34+00:00",
+      "title": "Format fields in reports"
+    },
+    "SC-74": {
+      "file": "SC-74-dates-and-times.md",
+      "url": "https://docs.cloud.google.com/data-studio/dates-and-times",
+      "fetched_at": "2026-07-16T12:30:34+00:00",
+      "title": "Dates and times"
+    },
+    "SC-75": {
+      "file": "SC-75-operators.md",
+      "url": "https://docs.cloud.google.com/data-studio/operators",
+      "fetched_at": "2026-07-16T12:30:34+00:00",
+      "title": "Operators"
+    },
+    "SC-76": {
+      "file": "SC-76-apply-controls-to-specific-charts.md",
+      "url": "https://docs.cloud.google.com/data-studio/apply-controls-to-specific-charts",
+      "fetched_at": "2026-07-16T12:30:34+00:00",
+      "title": "Apply controls to specific charts"
+    },
+    "SC-77": {
+      "file": "SC-77-use-controls-across-data-sources.md",
+      "url": "https://docs.cloud.google.com/data-studio/use-controls-across-data-sources",
+      "fetched_at": "2026-07-16T12:30:34+00:00",
+      "title": "Use controls across data sources"
+    },
+    "SC-78": {
+      "file": "SC-78-community-visualizations-developer-preview.md",
+      "url": "https://docs.cloud.google.com/data-studio/community-visualizations-developer-preview",
+      "fetched_at": "2026-07-16T12:30:34+00:00",
+      "title": "Community visualizations (developer preview)"
+    },
+    "SC-79": {
+      "file": "SC-79-embed-external-content-in-reports.md",
+      "url": "https://docs.cloud.google.com/data-studio/embed-external-content-in-reports",
+      "fetched_at": "2026-07-16T12:30:34+00:00",
+      "title": "Embed external content in reports"
+    },
+    "SC-80": {
+      "file": "SC-80-invite-others-to-your-reports.md",
+      "url": "https://docs.cloud.google.com/data-studio/invite-others-to-your-reports",
+      "fetched_at": "2026-07-16T12:30:34+00:00",
+      "title": "Invite others to your reports"
+    },
+    "SC-81": {
+      "file": "SC-81-schedule-automatic-report-delivery.md",
+      "url": "https://docs.cloud.google.com/data-studio/schedule-automatic-report-delivery",
+      "fetched_at": "2026-07-16T12:30:34+00:00",
+      "title": "Schedule automatic report delivery"
+    },
+    "SC-82": {
+      "file": "SC-82-embed-a-report.md",
+      "url": "https://docs.cloud.google.com/data-studio/embed-a-report",
+      "fetched_at": "2026-07-16T12:30:34+00:00",
+      "title": "Embed a report"
+    },
+    "SC-83": {
+      "file": "SC-83-download-a-report-as-pdf.md",
+      "url": "https://docs.cloud.google.com/data-studio/download-a-report-as-pdf",
+      "fetched_at": "2026-07-16T12:30:34+00:00",
+      "title": "Download a report as PDF"
+    },
+    "SC-84": {
+      "file": "SC-84-upload-csv-files.md",
+      "url": "https://docs.cloud.google.com/data-studio/upload-csv-files",
+      "fetched_at": "2026-07-16T12:30:34+00:00",
+      "title": "Upload CSV files"
+    },
+    "SC-85": {
+      "file": "SC-85-the-dimension-value-color-map.md",
+      "url": "https://docs.cloud.google.com/data-studio/the-dimension-value-color-map",
+      "fetched_at": "2026-07-16T12:30:34+00:00",
+      "title": "The dimension value color map"
+    },
+    "SC-86": {
+      "file": "SC-86-histogram-reference.md",
+      "url": "https://docs.cloud.google.com/data-studio/histogram-reference",
+      "fetched_at": "2026-07-16T13:20:02+00:00",
+      "title": "Histogram reference"
+    }
+  },
+  "last_sync": "2026-07-16T13:20:02+00:00",
+  "functions": {
+    "abs": {
+      "file": "abs.md",
+      "url": "https://docs.cloud.google.com/data-studio/abs",
+      "fetched_at": "2026-07-16T12:34:18+00:00"
+    },
+    "acos": {
+      "file": "acos.md",
+      "url": "https://docs.cloud.google.com/data-studio/acos",
+      "fetched_at": "2026-07-16T12:34:18+00:00"
+    },
+    "approxcountdistinct": {
+      "file": "approxcountdistinct.md",
+      "url": "https://docs.cloud.google.com/data-studio/approxcountdistinct",
+      "fetched_at": "2026-07-16T12:34:18+00:00"
+    },
+    "asin": {
+      "file": "asin.md",
+      "url": "https://docs.cloud.google.com/data-studio/asin",
+      "fetched_at": "2026-07-16T12:34:18+00:00"
+    },
+    "atan": {
+      "file": "atan.md",
+      "url": "https://docs.cloud.google.com/data-studio/atan",
+      "fetched_at": "2026-07-16T12:34:18+00:00"
+    },
+    "avg": {
+      "file": "avg.md",
+      "url": "https://docs.cloud.google.com/data-studio/avg",
+      "fetched_at": "2026-07-16T12:34:18+00:00"
+    },
+    "case-searched": {
+      "file": "case-searched.md",
+      "url": "https://docs.cloud.google.com/data-studio/case-searched",
+      "fetched_at": "2026-07-16T12:34:18+00:00"
+    },
+    "case-simple": {
+      "file": "case-simple.md",
+      "url": "https://docs.cloud.google.com/data-studio/case-simple",
+      "fetched_at": "2026-07-16T12:34:18+00:00"
+    },
+    "cast": {
+      "file": "cast.md",
+      "url": "https://docs.cloud.google.com/data-studio/cast",
+      "fetched_at": "2026-07-16T12:34:18+00:00"
+    },
+    "ceil": {
+      "file": "ceil.md",
+      "url": "https://docs.cloud.google.com/data-studio/ceil",
+      "fetched_at": "2026-07-16T12:34:18+00:00"
+    },
+    "coalesce": {
+      "file": "coalesce.md",
+      "url": "https://docs.cloud.google.com/data-studio/coalesce",
+      "fetched_at": "2026-07-16T12:34:18+00:00"
+    },
+    "concat": {
+      "file": "concat.md",
+      "url": "https://docs.cloud.google.com/data-studio/concat",
+      "fetched_at": "2026-07-16T12:34:18+00:00"
+    },
+    "containstext": {
+      "file": "containstext.md",
+      "url": "https://docs.cloud.google.com/data-studio/containstext",
+      "fetched_at": "2026-07-16T12:34:18+00:00"
+    },
+    "cos": {
+      "file": "cos.md",
+      "url": "https://docs.cloud.google.com/data-studio/cos",
+      "fetched_at": "2026-07-16T12:34:18+00:00"
+    },
+    "count": {
+      "file": "count.md",
+      "url": "https://docs.cloud.google.com/data-studio/count",
+      "fetched_at": "2026-07-16T12:34:18+00:00"
+    },
+    "countdistinct": {
+      "file": "countdistinct.md",
+      "url": "https://docs.cloud.google.com/data-studio/countdistinct",
+      "fetched_at": "2026-07-16T12:34:18+00:00"
+    },
+    "currentdate": {
+      "file": "currentdate.md",
+      "url": "https://docs.cloud.google.com/data-studio/currentdate",
+      "fetched_at": "2026-07-16T12:34:18+00:00"
+    },
+    "currentdatetime": {
+      "file": "currentdatetime.md",
+      "url": "https://docs.cloud.google.com/data-studio/currentdatetime",
+      "fetched_at": "2026-07-16T12:34:18+00:00"
+    },
+    "date": {
+      "file": "date.md",
+      "url": "https://docs.cloud.google.com/data-studio/date",
+      "fetched_at": "2026-07-16T12:34:18+00:00"
+    },
+    "datediff": {
+      "file": "datediff.md",
+      "url": "https://docs.cloud.google.com/data-studio/datediff",
+      "fetched_at": "2026-07-16T12:34:18+00:00"
+    },
+    "datefromunixdate": {
+      "file": "datefromunixdate.md",
+      "url": "https://docs.cloud.google.com/data-studio/datefromunixdate",
+      "fetched_at": "2026-07-16T12:34:18+00:00"
+    },
+    "datetime": {
+      "file": "datetime.md",
+      "url": "https://docs.cloud.google.com/data-studio/datetime",
+      "fetched_at": "2026-07-16T12:34:18+00:00"
+    },
+    "datetimeadd": {
+      "file": "datetimeadd.md",
+      "url": "https://docs.cloud.google.com/data-studio/datetimeadd",
+      "fetched_at": "2026-07-16T12:34:18+00:00"
+    },
+    "datetimediff": {
+      "file": "datetimediff.md",
+      "url": "https://docs.cloud.google.com/data-studio/datetimediff",
+      "fetched_at": "2026-07-16T12:34:18+00:00"
+    },
+    "datetimesub": {
+      "file": "datetimesub.md",
+      "url": "https://docs.cloud.google.com/data-studio/datetimesub",
+      "fetched_at": "2026-07-16T12:34:18+00:00"
+    },
+    "datetimetrunc": {
+      "file": "datetimetrunc.md",
+      "url": "https://docs.cloud.google.com/data-studio/datetimetrunc",
+      "fetched_at": "2026-07-16T12:34:18+00:00"
+    },
+    "day": {
+      "file": "day.md",
+      "url": "https://docs.cloud.google.com/data-studio/day",
+      "fetched_at": "2026-07-16T12:34:18+00:00"
+    },
+    "endswith": {
+      "file": "endswith.md",
+      "url": "https://docs.cloud.google.com/data-studio/endswith",
+      "fetched_at": "2026-07-16T12:34:18+00:00"
+    },
+    "extract": {
+      "file": "extract.md",
+      "url": "https://docs.cloud.google.com/data-studio/extract",
+      "fetched_at": "2026-07-16T12:34:18+00:00"
+    },
+    "floor": {
+      "file": "floor.md",
+      "url": "https://docs.cloud.google.com/data-studio/floor",
+      "fetched_at": "2026-07-16T12:34:18+00:00"
+    },
+    "formatdatetime": {
+      "file": "formatdatetime.md",
+      "url": "https://docs.cloud.google.com/data-studio/formatdatetime",
+      "fetched_at": "2026-07-16T12:34:18+00:00"
+    },
+    "hour": {
+      "file": "hour.md",
+      "url": "https://docs.cloud.google.com/data-studio/hour",
+      "fetched_at": "2026-07-16T12:34:18+00:00"
+    },
+    "hyperlink": {
+      "file": "hyperlink.md",
+      "url": "https://docs.cloud.google.com/data-studio/hyperlink",
+      "fetched_at": "2026-07-16T12:34:18+00:00"
+    },
+    "if": {
+      "file": "if.md",
+      "url": "https://docs.cloud.google.com/data-studio/if",
+      "fetched_at": "2026-07-16T12:34:18+00:00"
+    },
+    "ifnull": {
+      "file": "ifnull.md",
+      "url": "https://docs.cloud.google.com/data-studio/ifnull",
+      "fetched_at": "2026-07-16T12:34:18+00:00"
+    },
+    "image": {
+      "file": "image.md",
+      "url": "https://docs.cloud.google.com/data-studio/image",
+      "fetched_at": "2026-07-16T12:34:18+00:00"
+    },
+    "lefttext": {
+      "file": "lefttext.md",
+      "url": "https://docs.cloud.google.com/data-studio/lefttext",
+      "fetched_at": "2026-07-16T12:34:18+00:00"
+    },
+    "length": {
+      "file": "length.md",
+      "url": "https://docs.cloud.google.com/data-studio/length",
+      "fetched_at": "2026-07-16T12:34:18+00:00"
+    },
+    "limits-of-the-looker-connector": {
+      "file": "limits-of-the-looker-connector.md",
+      "url": "https://docs.cloud.google.com/data-studio/limits-of-the-looker-connector",
+      "fetched_at": "2026-07-16T12:34:18+00:00"
+    },
+    "log": {
+      "file": "log.md",
+      "url": "https://docs.cloud.google.com/data-studio/log",
+      "fetched_at": "2026-07-16T12:34:18+00:00"
+    },
+    "log10": {
+      "file": "log10.md",
+      "url": "https://docs.cloud.google.com/data-studio/log10",
+      "fetched_at": "2026-07-16T12:34:18+00:00"
+    },
+    "lower": {
+      "file": "lower.md",
+      "url": "https://docs.cloud.google.com/data-studio/lower",
+      "fetched_at": "2026-07-16T12:34:18+00:00"
+    },
+    "max": {
+      "file": "max.md",
+      "url": "https://docs.cloud.google.com/data-studio/max",
+      "fetched_at": "2026-07-16T12:34:18+00:00"
+    },
+    "median": {
+      "file": "median.md",
+      "url": "https://docs.cloud.google.com/data-studio/median",
+      "fetched_at": "2026-07-16T12:34:18+00:00"
+    },
+    "min": {
+      "file": "min.md",
+      "url": "https://docs.cloud.google.com/data-studio/min",
+      "fetched_at": "2026-07-16T12:34:18+00:00"
+    },
+    "minute": {
+      "file": "minute.md",
+      "url": "https://docs.cloud.google.com/data-studio/minute",
+      "fetched_at": "2026-07-16T12:34:18+00:00"
+    },
+    "month": {
+      "file": "month.md",
+      "url": "https://docs.cloud.google.com/data-studio/month",
+      "fetched_at": "2026-07-16T12:34:18+00:00"
+    },
+    "narymax": {
+      "file": "narymax.md",
+      "url": "https://docs.cloud.google.com/data-studio/narymax",
+      "fetched_at": "2026-07-16T12:34:18+00:00"
+    },
+    "narymin": {
+      "file": "narymin.md",
+      "url": "https://docs.cloud.google.com/data-studio/narymin",
+      "fetched_at": "2026-07-16T12:34:18+00:00"
+    },
+    "nativedimension": {
+      "file": "nativedimension.md",
+      "url": "https://docs.cloud.google.com/data-studio/nativedimension",
+      "fetched_at": "2026-07-16T12:34:18+00:00"
+    },
+    "nullif": {
+      "file": "nullif.md",
+      "url": "https://docs.cloud.google.com/data-studio/nullif",
+      "fetched_at": "2026-07-16T12:34:18+00:00"
+    },
+    "parsedate": {
+      "file": "parsedate.md",
+      "url": "https://docs.cloud.google.com/data-studio/parsedate",
+      "fetched_at": "2026-07-16T12:34:18+00:00"
+    },
+    "parsedatetime": {
+      "file": "parsedatetime.md",
+      "url": "https://docs.cloud.google.com/data-studio/parsedatetime",
+      "fetched_at": "2026-07-16T12:34:18+00:00"
+    },
+    "percentile": {
+      "file": "percentile.md",
+      "url": "https://docs.cloud.google.com/data-studio/percentile",
+      "fetched_at": "2026-07-16T12:34:18+00:00"
+    },
+    "power": {
+      "file": "power.md",
+      "url": "https://docs.cloud.google.com/data-studio/power",
+      "fetched_at": "2026-07-16T12:34:18+00:00"
+    },
+    "quarter": {
+      "file": "quarter.md",
+      "url": "https://docs.cloud.google.com/data-studio/quarter",
+      "fetched_at": "2026-07-16T12:34:18+00:00"
+    },
+    "regexpcontains": {
+      "file": "regexpcontains.md",
+      "url": "https://docs.cloud.google.com/data-studio/regexpcontains",
+      "fetched_at": "2026-07-16T12:34:18+00:00"
+    },
+    "regexpextract": {
+      "file": "regexpextract.md",
+      "url": "https://docs.cloud.google.com/data-studio/regexpextract",
+      "fetched_at": "2026-07-16T12:34:18+00:00"
+    },
+    "regexpmatch": {
+      "file": "regexpmatch.md",
+      "url": "https://docs.cloud.google.com/data-studio/regexpmatch",
+      "fetched_at": "2026-07-16T12:34:18+00:00"
+    },
+    "regexpreplace": {
+      "file": "regexpreplace.md",
+      "url": "https://docs.cloud.google.com/data-studio/regexpreplace",
+      "fetched_at": "2026-07-16T12:34:18+00:00"
+    },
+    "replace": {
+      "file": "replace.md",
+      "url": "https://docs.cloud.google.com/data-studio/replace",
+      "fetched_at": "2026-07-16T12:34:18+00:00"
+    },
+    "righttext": {
+      "file": "righttext.md",
+      "url": "https://docs.cloud.google.com/data-studio/righttext",
+      "fetched_at": "2026-07-16T12:34:18+00:00"
+    },
+    "round": {
+      "file": "round.md",
+      "url": "https://docs.cloud.google.com/data-studio/round",
+      "fetched_at": "2026-07-16T12:34:18+00:00"
+    },
+    "second": {
+      "file": "second.md",
+      "url": "https://docs.cloud.google.com/data-studio/second",
+      "fetched_at": "2026-07-16T12:34:18+00:00"
+    },
+    "sin": {
+      "file": "sin.md",
+      "url": "https://docs.cloud.google.com/data-studio/sin",
+      "fetched_at": "2026-07-16T12:34:18+00:00"
+    },
+    "sqrt": {
+      "file": "sqrt.md",
+      "url": "https://docs.cloud.google.com/data-studio/sqrt",
+      "fetched_at": "2026-07-16T12:34:18+00:00"
+    },
+    "startswith": {
+      "file": "startswith.md",
+      "url": "https://docs.cloud.google.com/data-studio/startswith",
+      "fetched_at": "2026-07-16T12:34:18+00:00"
+    },
+    "stddev": {
+      "file": "stddev.md",
+      "url": "https://docs.cloud.google.com/data-studio/stddev",
+      "fetched_at": "2026-07-16T12:34:18+00:00"
+    },
+    "substr": {
+      "file": "substr.md",
+      "url": "https://docs.cloud.google.com/data-studio/substr",
+      "fetched_at": "2026-07-16T12:34:18+00:00"
+    },
+    "sum": {
+      "file": "sum.md",
+      "url": "https://docs.cloud.google.com/data-studio/sum",
+      "fetched_at": "2026-07-16T12:34:18+00:00"
+    },
+    "tan": {
+      "file": "tan.md",
+      "url": "https://docs.cloud.google.com/data-studio/tan",
+      "fetched_at": "2026-07-16T12:34:18+00:00"
+    },
+    "tocontinent": {
+      "file": "tocontinent.md",
+      "url": "https://docs.cloud.google.com/data-studio/tocontinent",
+      "fetched_at": "2026-07-16T12:34:18+00:00"
+    },
+    "tocountry": {
+      "file": "tocountry.md",
+      "url": "https://docs.cloud.google.com/data-studio/tocountry",
+      "fetched_at": "2026-07-16T12:34:18+00:00"
+    },
+    "todate": {
+      "file": "todate.md",
+      "url": "https://docs.cloud.google.com/data-studio/todate",
+      "fetched_at": "2026-07-16T12:34:18+00:00"
+    },
+    "today": {
+      "file": "today.md",
+      "url": "https://docs.cloud.google.com/data-studio/today",
+      "fetched_at": "2026-07-16T12:34:18+00:00"
+    },
+    "toregion": {
+      "file": "toregion.md",
+      "url": "https://docs.cloud.google.com/data-studio/toregion",
+      "fetched_at": "2026-07-16T12:34:18+00:00"
+    },
+    "tosubcontinent": {
+      "file": "tosubcontinent.md",
+      "url": "https://docs.cloud.google.com/data-studio/tosubcontinent",
+      "fetched_at": "2026-07-16T12:34:18+00:00"
+    },
+    "trim": {
+      "file": "trim.md",
+      "url": "https://docs.cloud.google.com/data-studio/trim",
+      "fetched_at": "2026-07-16T12:34:18+00:00"
+    },
+    "unixdate": {
+      "file": "unixdate.md",
+      "url": "https://docs.cloud.google.com/data-studio/unixdate",
+      "fetched_at": "2026-07-16T12:34:18+00:00"
+    },
+    "upper": {
+      "file": "upper.md",
+      "url": "https://docs.cloud.google.com/data-studio/upper",
+      "fetched_at": "2026-07-16T12:34:18+00:00"
+    },
+    "variance": {
+      "file": "variance.md",
+      "url": "https://docs.cloud.google.com/data-studio/variance",
+      "fetched_at": "2026-07-16T12:34:18+00:00"
+    },
+    "week": {
+      "file": "week.md",
+      "url": "https://docs.cloud.google.com/data-studio/week",
+      "fetched_at": "2026-07-16T12:34:18+00:00"
+    },
+    "weekday": {
+      "file": "weekday.md",
+      "url": "https://docs.cloud.google.com/data-studio/weekday",
+      "fetched_at": "2026-07-16T12:34:18+00:00"
+    },
+    "welcome": {
+      "file": "welcome.md",
+      "url": "https://docs.cloud.google.com/data-studio/welcome",
+      "fetched_at": "2026-07-16T12:34:18+00:00"
+    },
+    "year": {
+      "file": "year.md",
+      "url": "https://docs.cloud.google.com/data-studio/year",
+      "fetched_at": "2026-07-16T12:34:18+00:00"
+    },
+    "yearweek": {
+      "file": "yearweek.md",
+      "url": "https://docs.cloud.google.com/data-studio/yearweek",
+      "fetched_at": "2026-07-16T12:34:18+00:00"
+    }
+  }
+}

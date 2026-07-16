@@ -1,0 +1,2214 @@
+{
+  "catalog_version": "0.7.0",
+  "notes": "Google Data Studio (一時期の名称は Looker Studio) ネイティブ機能カタログ。verification_status が DOC_VERIFIED のものは公式ドキュメントで確認済み。NEEDS_LIVE_TEST は実機確認までモックの承認対象に含めないこと。",
+  "source_claims": {
+    "SC-01": {
+      "title": "Types of charts in Data Studio",
+      "url": "https://docs.cloud.google.com/data-studio/types-of-charts"
+    },
+    "SC-02": {
+      "title": "Connect to Google Sheets",
+      "url": "https://docs.cloud.google.com/data-studio/connect-to-google-sheets"
+    },
+    "SC-03": {
+      "title": "Report and page layout",
+      "url": "https://docs.cloud.google.com/data-studio/report-and-page-layout"
+    },
+    "SC-04": {
+      "title": "About controls",
+      "url": "https://docs.cloud.google.com/data-studio/about-controls"
+    },
+    "SC-05": {
+      "title": "Report themes",
+      "url": "https://docs.cloud.google.com/data-studio/themes"
+    },
+    "SC-06": {
+      "title": "About calculated fields",
+      "url": "https://docs.cloud.google.com/data-studio/about-calculated-fields"
+    },
+    "SC-10": {
+      "title": "Table reference",
+      "url": "https://docs.cloud.google.com/data-studio/table-reference"
+    },
+    "SC-11": {
+      "title": "Pivot table reference",
+      "url": "https://docs.cloud.google.com/data-studio/pivot-table-reference"
+    },
+    "SC-12": {
+      "title": "Scorecard reference",
+      "url": "https://docs.cloud.google.com/data-studio/scorecard-reference"
+    },
+    "SC-13": {
+      "title": "Time series reference",
+      "url": "https://docs.cloud.google.com/data-studio/time-series-reference"
+    },
+    "SC-14": {
+      "title": "Line chart and combo chart reference",
+      "url": "https://docs.cloud.google.com/data-studio/line-chart-and-combo-chart-reference"
+    },
+    "SC-15": {
+      "title": "Bar chart and column chart reference",
+      "url": "https://docs.cloud.google.com/data-studio/bar-chart-and-column-chart-reference"
+    },
+    "SC-16": {
+      "title": "Area chart reference",
+      "url": "https://docs.cloud.google.com/data-studio/area-chart-reference"
+    },
+    "SC-17": {
+      "title": "Pie chart reference",
+      "url": "https://docs.cloud.google.com/data-studio/pie-chart-reference"
+    },
+    "SC-18": {
+      "title": "Geo chart reference",
+      "url": "https://docs.cloud.google.com/data-studio/geo-chart-reference"
+    },
+    "SC-19": {
+      "title": "Google Maps reference",
+      "url": "https://docs.cloud.google.com/data-studio/google-maps-reference"
+    },
+    "SC-20": {
+      "title": "Scatter chart reference",
+      "url": "https://docs.cloud.google.com/data-studio/scatter-chart-reference"
+    },
+    "SC-21": {
+      "title": "Bullet chart reference",
+      "url": "https://docs.cloud.google.com/data-studio/bullet-chart-reference"
+    },
+    "SC-22": {
+      "title": "Gauge chart reference",
+      "url": "https://docs.cloud.google.com/data-studio/gauge-chart-reference"
+    },
+    "SC-23": {
+      "title": "Treemap reference",
+      "url": "https://docs.cloud.google.com/data-studio/treemap-reference"
+    },
+    "SC-24": {
+      "title": "Sankey chart reference",
+      "url": "https://docs.cloud.google.com/data-studio/sankey-chart-reference"
+    },
+    "SC-25": {
+      "title": "Waterfall chart reference",
+      "url": "https://docs.cloud.google.com/data-studio/waterfall-chart-reference"
+    },
+    "SC-26": {
+      "title": "Boxplot chart reference",
+      "url": "https://docs.cloud.google.com/data-studio/boxplot-chart-reference"
+    },
+    "SC-27": {
+      "title": "Candlestick chart reference",
+      "url": "https://docs.cloud.google.com/data-studio/candlestick-chart-reference"
+    },
+    "SC-28": {
+      "title": "Timeline chart reference",
+      "url": "https://docs.cloud.google.com/data-studio/timeline-chart-reference"
+    },
+    "SC-29": {
+      "title": "Funnel chart reference",
+      "url": "https://docs.cloud.google.com/data-studio/funnel-chart-reference"
+    },
+    "SC-30": {
+      "title": "Date range control",
+      "url": "https://docs.cloud.google.com/data-studio/date-range-control"
+    },
+    "SC-31": {
+      "title": "Drop-down list and fixed-size list control",
+      "url": "https://docs.cloud.google.com/data-studio/drop-down-list-and-fixed-size-list-control"
+    },
+    "SC-32": {
+      "title": "Input box control",
+      "url": "https://docs.cloud.google.com/data-studio/input-box-control"
+    },
+    "SC-33": {
+      "title": "Slider control",
+      "url": "https://docs.cloud.google.com/data-studio/slider-control"
+    },
+    "SC-34": {
+      "title": "Checkbox control",
+      "url": "https://docs.cloud.google.com/data-studio/checkbox-control"
+    },
+    "SC-35": {
+      "title": "Advanced filter control",
+      "url": "https://docs.cloud.google.com/data-studio/advanced-filter-control"
+    },
+    "SC-36": {
+      "title": "Preset filter control",
+      "url": "https://docs.cloud.google.com/data-studio/preset-filter-control"
+    },
+    "SC-37": {
+      "title": "Data control",
+      "url": "https://docs.cloud.google.com/data-studio/data-control"
+    },
+    "SC-38": {
+      "title": "Dimension control",
+      "url": "https://docs.cloud.google.com/data-studio/dimension-control"
+    },
+    "SC-39": {
+      "title": "Add buttons",
+      "url": "https://docs.cloud.google.com/data-studio/add-buttons"
+    },
+    "SC-40": {
+      "title": "Chart cross-filtering",
+      "url": "https://docs.cloud.google.com/data-studio/chart-cross-filtering"
+    },
+    "SC-07": {
+      "title": "About data sources",
+      "url": "https://docs.cloud.google.com/data-studio/about-data-sources"
+    },
+    "SC-41": {
+      "title": "How blends work",
+      "url": "https://docs.cloud.google.com/data-studio/how-blends-work"
+    },
+    "SC-42": {
+      "title": "Blended data overview",
+      "url": "https://docs.cloud.google.com/data-studio/blended-data"
+    },
+    "SC-43": {
+      "title": "Join keys in blends",
+      "url": "https://docs.cloud.google.com/data-studio/join-key"
+    },
+    "SC-44": {
+      "title": "Create, edit, and manage blends",
+      "url": "https://docs.cloud.google.com/data-studio/create-edit-and-manage-blends"
+    },
+    "SC-45": {
+      "title": "Blending tips and advanced concepts",
+      "url": "https://docs.cloud.google.com/data-studio/blending-tips-and-advanced-concepts"
+    },
+    "SC-46": {
+      "title": "Use blending to reaggregate data",
+      "url": "https://docs.cloud.google.com/data-studio/use-blending-to-reaggregate-data"
+    },
+    "SC-47": {
+      "title": "Use functions in calculated fields",
+      "url": "https://docs.cloud.google.com/data-studio/use-functions-in-calculated-fields"
+    },
+    "SC-48": {
+      "title": "Function list",
+      "url": "https://docs.cloud.google.com/data-studio/function-list"
+    },
+    "SC-49": {
+      "title": "Parameters",
+      "url": "https://docs.cloud.google.com/data-studio/parameters"
+    },
+    "SC-50": {
+      "title": "About filter properties",
+      "url": "https://docs.cloud.google.com/data-studio/about-filter-properties"
+    },
+    "SC-51": {
+      "title": "Configure filter conditions",
+      "url": "https://docs.cloud.google.com/data-studio/configure-filter-conditions"
+    },
+    "SC-52": {
+      "title": "Filter examples",
+      "url": "https://docs.cloud.google.com/data-studio/filter-examples"
+    },
+    "SC-53": {
+      "title": "Add more than 10 AND/OR filters to a chart",
+      "url": "https://docs.cloud.google.com/data-studio/how-to-add-more-than-10-andor-filters-to-a-chart"
+    },
+    "SC-54": {
+      "title": "Add a quick filter",
+      "url": "https://docs.cloud.google.com/data-studio/add-a-quick-filter"
+    },
+    "SC-55": {
+      "title": "Add drill actions to charts",
+      "url": "https://docs.cloud.google.com/data-studio/add-drill-actions-to-charts"
+    },
+    "SC-56": {
+      "title": "Add reference lines and reference bands",
+      "url": "https://docs.cloud.google.com/data-studio/add-reference-lines-and-reference-bands-to-charts"
+    },
+    "SC-57": {
+      "title": "Add intervals to charts",
+      "url": "https://docs.cloud.google.com/data-studio/add-intervals-to-charts"
+    },
+    "SC-58": {
+      "title": "Optional metrics",
+      "url": "https://docs.cloud.google.com/data-studio/optional-metrics"
+    },
+    "SC-59": {
+      "title": "Metric slider",
+      "url": "https://docs.cloud.google.com/data-studio/metric-slider"
+    },
+    "SC-60": {
+      "title": "Add comparison metrics and running totals",
+      "url": "https://docs.cloud.google.com/data-studio/add-comparison-metrics-and-running-totals"
+    },
+    "SC-61": {
+      "title": "Use conditional formatting rules",
+      "url": "https://docs.cloud.google.com/data-studio/use-conditional-formatting-rules"
+    },
+    "SC-62": {
+      "title": "Zoom and pan on charts",
+      "url": "https://docs.cloud.google.com/data-studio/zoom-and-pan-on-charts"
+    },
+    "SC-63": {
+      "title": "Add pages and report navigation",
+      "url": "https://docs.cloud.google.com/data-studio/add-pages-and-report-navigation"
+    },
+    "SC-64": {
+      "title": "Link to a page",
+      "url": "https://docs.cloud.google.com/data-studio/link-to-a-page"
+    },
+    "SC-65": {
+      "title": "Add text, images, lines, and shapes",
+      "url": "https://docs.cloud.google.com/data-studio/add-text-images-lines-and-shapes-to-your-reports"
+    },
+    "SC-66": {
+      "title": "Create a responsive report",
+      "url": "https://docs.cloud.google.com/data-studio/create-a-responsive-report"
+    },
+    "SC-67": {
+      "title": "Report settings",
+      "url": "https://docs.cloud.google.com/data-studio/report-settings"
+    },
+    "SC-68": {
+      "title": "Set report date ranges",
+      "url": "https://docs.cloud.google.com/data-studio/set-report-date-ranges"
+    },
+    "SC-69": {
+      "title": "Data types",
+      "url": "https://docs.cloud.google.com/data-studio/data-types"
+    },
+    "SC-70": {
+      "title": "Aggregation",
+      "url": "https://docs.cloud.google.com/data-studio/aggregation"
+    },
+    "SC-71": {
+      "title": "Create a custom group",
+      "url": "https://docs.cloud.google.com/data-studio/create-a-custom-group"
+    },
+    "SC-72": {
+      "title": "Create a custom bin",
+      "url": "https://docs.cloud.google.com/data-studio/create-a-custom-bin"
+    },
+    "SC-73": {
+      "title": "Format fields in reports",
+      "url": "https://docs.cloud.google.com/data-studio/format-fields-in-reports"
+    },
+    "SC-74": {
+      "title": "Dates and times",
+      "url": "https://docs.cloud.google.com/data-studio/dates-and-times"
+    },
+    "SC-75": {
+      "title": "Operators",
+      "url": "https://docs.cloud.google.com/data-studio/operators"
+    },
+    "SC-76": {
+      "title": "Apply controls to specific charts",
+      "url": "https://docs.cloud.google.com/data-studio/apply-controls-to-specific-charts"
+    },
+    "SC-77": {
+      "title": "Use controls across data sources",
+      "url": "https://docs.cloud.google.com/data-studio/use-controls-across-data-sources"
+    },
+    "SC-78": {
+      "title": "Community visualizations (developer preview)",
+      "url": "https://docs.cloud.google.com/data-studio/community-visualizations-developer-preview"
+    },
+    "SC-79": {
+      "title": "Embed external content in reports",
+      "url": "https://docs.cloud.google.com/data-studio/embed-external-content-in-reports"
+    },
+    "SC-80": {
+      "title": "Invite others to your reports",
+      "url": "https://docs.cloud.google.com/data-studio/invite-others-to-your-reports"
+    },
+    "SC-81": {
+      "title": "Schedule automatic report delivery",
+      "url": "https://docs.cloud.google.com/data-studio/schedule-automatic-report-delivery"
+    },
+    "SC-82": {
+      "title": "Embed a report",
+      "url": "https://docs.cloud.google.com/data-studio/embed-a-report"
+    },
+    "SC-83": {
+      "title": "Download a report as PDF",
+      "url": "https://docs.cloud.google.com/data-studio/download-a-report-as-pdf"
+    },
+    "SC-84": {
+      "title": "Upload CSV files",
+      "url": "https://docs.cloud.google.com/data-studio/upload-csv-files"
+    },
+    "SC-85": {
+      "title": "The dimension value color map",
+      "url": "https://docs.cloud.google.com/data-studio/the-dimension-value-color-map"
+    },
+    "SC-86": {
+      "title": "Histogram reference",
+      "url": "https://docs.cloud.google.com/data-studio/histogram-reference"
+    }
+  },
+  "common": {
+    "aggregations": [
+      "SUM",
+      "AVG",
+      "COUNT",
+      "COUNT_DISTINCT",
+      "MIN",
+      "MAX",
+      "MEDIAN",
+      "AUTO"
+    ],
+    "date_granularities": [
+      "year",
+      "quarter",
+      "month",
+      "iso_week",
+      "date",
+      "hour"
+    ],
+    "style_baseline": [
+      "background_color",
+      "border",
+      "border_radius",
+      "chart_header",
+      "font_family",
+      "font_size",
+      "font_color",
+      "series_colors",
+      "axis_labels",
+      "legend_position",
+      "data_labels"
+    ]
+  },
+  "capabilities": [
+    {
+      "capability_id": "chart.table.native",
+      "component_type": "table",
+      "component_variant": "standard | with_heatmap | with_bars",
+      "native_or_external": "native",
+      "supported_layout_modes": [
+        "freeform",
+        "responsive"
+      ],
+      "dimension_requirements": {
+        "min": 1,
+        "max": 100,
+        "note": "flexible schema(Sheets等)は最大100。fixed schema(GA等)は最大10(SC-10)"
+      },
+      "metric_requirements": {
+        "min": 0,
+        "max": 100,
+        "note": "flexible schema は最大100。fixed schema は最大20(SC-10)"
+      },
+      "supported_interactions": [
+        "sort",
+        "pagination",
+        "cross_filtering",
+        "drill_down",
+        "metric_sliders"
+      ],
+      "supported_style_properties": [
+        "Background and border",
+        "Chart header",
+        "Chart title",
+        "Conditional formatting",
+        "Dimensions",
+        "Metrics",
+        "Reset to report theme",
+        "Table style"
+      ],
+      "known_limitations": [
+        "セル内に任意HTMLは置けない",
+        "行単位のリンクはハイパーリンクフィールドでのみ可能",
+        "テーブルのバー列における目標値（Show target）は静的な数値のみ。別指標を参照する動的目標値は記載なし。",
+        "テーブルのセルに画像やアイコンを埋め込む機能は文書上存在しない。ヒートマップ／バー／数値の3表示形式のみ。",
+        "テーブルの合計行（サマリー行）には条件付き書式が適用できない。",
+        "テーブルのページネーションとTop N設定は排他。両方同時には使えない。",
+        "テーブルのツールチップはフィールドの説明文（データソースのDescription列由来）の表示のみ。行ごとの自由なツールチップ文言は不明（要実機検証）。"
+      ],
+      "source_claim_ids": [
+        "SC-01",
+        "SC-10"
+      ],
+      "verification_status": "DOC_VERIFIED",
+      "expressibility_ref": "references/expressibility.json#components.table"
+    },
+    {
+      "capability_id": "chart.pivot_table.native",
+      "component_type": "pivot_table",
+      "component_variant": "standard | with_heatmap | with_bars",
+      "native_or_external": "native",
+      "supported_layout_modes": [
+        "freeform",
+        "responsive"
+      ],
+      "dimension_requirements": {
+        "row_min": 1,
+        "col_min": 0,
+        "note": "利用可能な行/列ディメンション数はデータソースの種類に依存(SC-11)"
+      },
+      "metric_requirements": {
+        "min": 1,
+        "max": 10
+      },
+      "supported_interactions": [
+        "sort",
+        "expand_collapse",
+        "cross_filtering"
+      ],
+      "supported_style_properties": [
+        "Background and border",
+        "Chart header",
+        "Chart title",
+        "Column header",
+        "Conditional formatting",
+        "Metrics",
+        "Missing data",
+        "Reset to report theme",
+        "Row header",
+        "Table colors",
+        "Table header",
+        "Table labels"
+      ],
+      "known_limitations": [
+        "1ページあたり最大5個のピボットテーブル(SC-11)",
+        "描画は最大500,000セル。超過時はフィルターで削減(SC-11)",
+        "ピボットテーブルにはメトリクスフィルタを適用不可（エラー表示）。",
+        "ピボットテーブルの列見出しは折り返し設定をしても長すぎると省略される場合がある。",
+        "ピボットテーブルのカラースケール条件付き書式は1指標にしか適用できない。",
+        "ピボットテーブルには標準テーブルのようなページネーションが存在しない。",
+        "ピボットテーブルの折りたたみ時の条件付き書式反映には『Apply when collapsed』の明示的な有効化が必要。"
+      ],
+      "source_claim_ids": [
+        "SC-01",
+        "SC-11"
+      ],
+      "verification_status": "DOC_VERIFIED",
+      "expressibility_ref": "references/expressibility.json#components.pivot_table"
+    },
+    {
+      "capability_id": "chart.scorecard.native",
+      "component_type": "scorecard",
+      "component_variant": "standard | compact_numbers | with_sparkline | with_progress_visual | with_dimension",
+      "native_or_external": "native",
+      "supported_layout_modes": [
+        "freeform",
+        "responsive"
+      ],
+      "dimension_requirements": {
+        "min": 0,
+        "max": 0
+      },
+      "metric_requirements": {
+        "min": 1,
+        "max": 1
+      },
+      "supported_interactions": [
+        "comparison_to_previous_period",
+        "comparison_to_target_via_calculated_field"
+      ],
+      "supported_style_properties": [
+        "Background and border",
+        "Chart header",
+        "Chart title",
+        "Comparison fields",
+        "Conditional formatting",
+        "Labels",
+        "Missing data",
+        "Padding",
+        "Primary metric",
+        "Progress Visual",
+        "Reset to report theme",
+        "Sparkline"
+      ],
+      "known_limitations": [
+        "1スコアカード=1指標。複数KPIは複数スコアカードを並べる",
+        "ディメンション付きスコアカード(テキスト値表示)はUIで実在確認済み(2026-07-16)",
+        "Comparison fields は期間比較(前期比%・差分)の数値専用。「◯◯に集中」等の自然文インサイトは表示できない → content.text.native (静的テキスト・手動更新) に切り出し、自動連動しない旨を明記すること",
+        "スコアカードの比較スロットは Period／Value／Metric／None の4種のみ選択可能。自然言語の洞察テキストやコメントは一切表示不可。",
+        "スコアカードのスパークラインと進捗バーは同時に有効化できない（排他仕様）。",
+        "スコアカードの条件付き書式は『現在のスコアカードの指標値』にのみ基づける。他フィールドや自由なロジックでの着色は不可。",
+        "スコアカードのタイトルは自動生成か手動固定テキストのみ。指標値に応じた動的テキスト生成は不可。"
+      ],
+      "source_claim_ids": [
+        "SC-01",
+        "SC-12"
+      ],
+      "verification_status": "DOC_VERIFIED",
+      "ui_verified_at": "2026-07-16",
+      "expressibility_ref": "references/expressibility.json#components.scorecard"
+    },
+    {
+      "capability_id": "chart.time_series.native",
+      "component_type": "time_series",
+      "component_variant": "standard | sparkline | smoothed",
+      "native_or_external": "native",
+      "supported_layout_modes": [
+        "freeform",
+        "responsive"
+      ],
+      "dimension_requirements": {
+        "min": 1,
+        "max": 1,
+        "field_type": "date",
+        "breakdown_dimension_max": 1
+      },
+      "metric_requirements": {
+        "min": 1,
+        "max": 5
+      },
+      "supported_interactions": [
+        "cross_filtering",
+        "zoom",
+        "comparison_date_range",
+        "trendline",
+        "reference_line"
+      ],
+      "supported_style_properties": [
+        "Axes",
+        "Background and border",
+        "Chart header",
+        "Chart title",
+        "Color by",
+        "General",
+        "Grid",
+        "Intervals",
+        "Legend",
+        "Missing data",
+        "Reference lines",
+        "Reset to report theme",
+        "Series",
+        "Zoom"
+      ],
+      "known_limitations": [
+        "X軸は日付型フィールドのみ",
+        "時系列チャートの注釈(特定データポイントへの自由記述テキスト)機能は公式ドキュメントに記載がなく、存在するか不明(要実機検証)。",
+        "参照線/参照帯の値はメトリクス集計・定数値・単一値の数値パラメータのみ。自然言語や文字列パラメータは不可。",
+        "メトリクスベースの参照線はチャートに現在表示されているデータのみを集計対象とする(フィルタ外は含まれない)。",
+        "データラベルは対象メトリクス値の数値表示のみカスタマイズ可能で、任意の文字列には置換できない。",
+        "凡例エントリは系列名・ディメンション値から自動生成され、個別に自由テキストへ書き換え不可。",
+        "トレンドラインは時系列・散布図のみ。他チャートには適用できない。"
+      ],
+      "source_claim_ids": [
+        "SC-01",
+        "SC-13"
+      ],
+      "verification_status": "DOC_VERIFIED",
+      "expressibility_ref": "references/expressibility.json#components.time_series"
+    },
+    {
+      "capability_id": "chart.line.native",
+      "component_type": "line",
+      "component_variant": "line | smoothed_line | combo | stacked_combo",
+      "native_or_external": "native",
+      "supported_layout_modes": [
+        "freeform",
+        "responsive"
+      ],
+      "dimension_requirements": {
+        "min": 1,
+        "max": 2
+      },
+      "metric_requirements": {
+        "min": 1,
+        "max": 5
+      },
+      "supported_interactions": [
+        "cross_filtering",
+        "reference_line",
+        "trendline"
+      ],
+      "supported_style_properties": [
+        "Axes",
+        "Background and border",
+        "Chart header",
+        "Chart spacing",
+        "Chart title",
+        "Color by",
+        "Data label",
+        "General",
+        "Grid",
+        "Legend",
+        "Line chart",
+        "Reference lines",
+        "Reset to report theme",
+        "Zoom"
+      ],
+      "known_limitations": [
+        "公式分類では Combo チャートの一種(line-chart-and-combo-chart-reference)",
+        "ブレークダウンディメンション指定時は指標1つに制限",
+        "合計カード(Show total card)は自動計算のみで内容カスタマイズ不可。",
+        "線チャートはトレンドラインを一切サポートしない(時系列・散布図限定)。",
+        "積み上げ棒/エリアの参照線は定数値かパラメータのみ。メトリクスベース不可。"
+      ],
+      "source_claim_ids": [
+        "SC-01",
+        "SC-14"
+      ],
+      "verification_status": "DOC_VERIFIED",
+      "expressibility_ref": "references/expressibility.json#components.line"
+    },
+    {
+      "capability_id": "chart.bar.native",
+      "component_type": "bar",
+      "component_variant": "column | stacked_column | 100_percent_stacked_column | horizontal_bar | stacked_bar | 100_percent_stacked_bar",
+      "native_or_external": "native",
+      "supported_layout_modes": [
+        "freeform",
+        "responsive"
+      ],
+      "dimension_requirements": {
+        "min": 1,
+        "max": 2
+      },
+      "metric_requirements": {
+        "min": 1,
+        "max": 5
+      },
+      "supported_interactions": [
+        "cross_filtering",
+        "sort",
+        "reference_line",
+        "drill_down"
+      ],
+      "supported_style_properties": [
+        "Axes",
+        "Background and border",
+        "Bar chart",
+        "Chart header",
+        "Chart title",
+        "Color by",
+        "Conditional formatting",
+        "Grid",
+        "Legend",
+        "Reference lines",
+        "Reset to report theme",
+        "Zoom"
+      ],
+      "known_limitations": [
+        "表示バー数はスタイルで上限指定(既定10)",
+        "ブレークダウンディメンション指定時は指標1つに制限",
+        "条件付き書式は棒/列チャート固有の、バーを条件で色分けする唯一の文書化された手段。ルール粒度は要実機検証。",
+        "100%積み上げ棒/列は参照線を一切サポートしない。通常の積み上げは定数値参照線のみ。",
+        "100%積み上げのPercentageラベルは小数2桁固定で変更不可。"
+      ],
+      "source_claim_ids": [
+        "SC-01",
+        "SC-15"
+      ],
+      "verification_status": "DOC_VERIFIED",
+      "expressibility_ref": "references/expressibility.json#components.bar"
+    },
+    {
+      "capability_id": "chart.area.native",
+      "component_type": "area",
+      "component_variant": "area | stacked_area | 100_percent_stacked_area",
+      "native_or_external": "native",
+      "supported_layout_modes": [
+        "freeform",
+        "responsive"
+      ],
+      "dimension_requirements": {
+        "min": 1,
+        "max": 2
+      },
+      "metric_requirements": {
+        "min": 1,
+        "max": 5
+      },
+      "supported_interactions": [
+        "cross_filtering"
+      ],
+      "supported_style_properties": [
+        "Area chart",
+        "Axes",
+        "Background and border",
+        "Chart header",
+        "Chart title",
+        "Color by",
+        "Grid",
+        "Legend",
+        "Missing data",
+        "Reference lines",
+        "Reset to report theme",
+        "Zoom"
+      ],
+      "known_limitations": [
+        "エリアチャートは単一メトリクス+必須ブレークダウンディメンション構成に固定。",
+        "欠損データの表現は3種類の定義済み挙動のみで、欠損箇所への注釈は不可。"
+      ],
+      "source_claim_ids": [
+        "SC-01",
+        "SC-16"
+      ],
+      "verification_status": "DOC_VERIFIED",
+      "expressibility_ref": "references/expressibility.json#components.area"
+    },
+    {
+      "capability_id": "chart.pie.native",
+      "component_type": "pie",
+      "component_variant": "pie | donut",
+      "native_or_external": "native",
+      "supported_layout_modes": [
+        "freeform",
+        "responsive"
+      ],
+      "dimension_requirements": {
+        "min": 1,
+        "max": 1,
+        "note": "Pie charts can have one dimension (SC-17)"
+      },
+      "metric_requirements": {
+        "min": 1,
+        "max": 1
+      },
+      "supported_interactions": [
+        "cross_filtering"
+      ],
+      "supported_style_properties": [
+        "Background and border",
+        "Chart header",
+        "Chart title",
+        "Color by",
+        "Label",
+        "Legend",
+        "Pie chart",
+        "Reset to report theme"
+      ],
+      "known_limitations": [
+        "スライス数が多いと『その他』へまとめられる",
+        "円グラフのスライスラベルは「なし/割合/ラベル/値」の4択のみ。ディメンション+指標の同時表示ラベルは不可。",
+        "Othersスライスのラベル文言は固定で変更不可。",
+        "円グラフは最大10スライス・1ディメンションのみ(多階層円グラフ不可)。"
+      ],
+      "source_claim_ids": [
+        "SC-01",
+        "SC-17"
+      ],
+      "verification_status": "DOC_VERIFIED",
+      "expressibility_ref": "references/expressibility.json#components.pie"
+    },
+    {
+      "capability_id": "chart.geo_map.native",
+      "component_type": "geo_map",
+      "component_variant": "geo_chart | google_maps_bubble | google_maps_filled | google_maps_heatmap | google_maps_line | google_maps_connection | google_maps_composite",
+      "native_or_external": "native",
+      "supported_layout_modes": [
+        "freeform",
+        "responsive"
+      ],
+      "dimension_requirements": {
+        "min": 1,
+        "max": 1,
+        "field_type": "geo"
+      },
+      "metric_requirements": {
+        "min": 1,
+        "max": 2
+      },
+      "supported_interactions": [
+        "cross_filtering",
+        "zoom_pan(google_maps)"
+      ],
+      "supported_style_properties": [
+        "Background and border",
+        "Chart header",
+        "Chart title",
+        "Font",
+        "Geo chart",
+        "Reset to report theme"
+      ],
+      "known_limitations": [
+        "地理フィールドの型設定(国・都道府県・市区町村・緯度経度)が必要",
+        "複合地図(composite)タイルはUIに存在するがドキュメント未確認 → NEEDS_LIVE_TEST 扱い",
+        "GoogleマップのTooltip/ColorディメンションはLocationごとに一意必須。重複でマップ全体がエラー。",
+        "Color dimensionとColor metricは排他。",
+        "GoogleマップはドリルダウンとOptional metrics非対応(Geoチャートとの差)。",
+        "接続マップは地理タイプ互換が必要(City↔Country直結不可)。",
+        "塗りつぶしマップは緯度・経度・住所タイプ非対応。",
+        "GeoチャートはGoogleマップと異なり任意ビューポート指定不可・ディメンション色分け不可・上位5,000行固定。"
+      ],
+      "source_claim_ids": [
+        "SC-01",
+        "SC-18",
+        "SC-19"
+      ],
+      "verification_status": "DOC_VERIFIED",
+      "ui_verified_at": "2026-07-16",
+      "expressibility_ref": "references/expressibility.json#components.geo_map"
+    },
+    {
+      "capability_id": "chart.scatter.native",
+      "component_type": "scatter",
+      "component_variant": "scatter | bubble",
+      "native_or_external": "native",
+      "supported_layout_modes": [
+        "freeform",
+        "responsive"
+      ],
+      "dimension_requirements": {
+        "min": 1,
+        "max": 2
+      },
+      "metric_requirements": {
+        "min": 2,
+        "max": 3
+      },
+      "supported_interactions": [
+        "cross_filtering",
+        "trendline"
+      ],
+      "supported_style_properties": [
+        "Axes",
+        "Background and border",
+        "Chart header",
+        "Chart title",
+        "Color by",
+        "Grid",
+        "Legend",
+        "Reference lines",
+        "Reset to report theme",
+        "Scatter chart",
+        "Trendline",
+        "Zoom"
+      ],
+      "known_limitations": [
+        "描画ポイント数に上限あり",
+        "散布図の個別点への自由記述ラベルは公式リファレンスに明記なし(要実機検証)。",
+        "バブルサイズは指標値のみで自動決定。手動上書き不可。",
+        "散布図は最大1,000バブルの絶対上限。",
+        "散布図のトレンドラインは線形・多項式・指数のみ(移動平均不可)。"
+      ],
+      "source_claim_ids": [
+        "SC-01",
+        "SC-20"
+      ],
+      "verification_status": "DOC_VERIFIED",
+      "expressibility_ref": "references/expressibility.json#components.scatter"
+    },
+    {
+      "capability_id": "chart.bullet.native",
+      "component_type": "bullet",
+      "component_variant": "standard",
+      "native_or_external": "native",
+      "supported_layout_modes": [
+        "freeform",
+        "responsive"
+      ],
+      "dimension_requirements": {
+        "min": 0,
+        "max": 0
+      },
+      "metric_requirements": {
+        "min": 1,
+        "max": 1
+      },
+      "supported_interactions": [],
+      "supported_style_properties": [
+        "Axis",
+        "Background and border",
+        "Bar colors",
+        "Chart header",
+        "Chart title",
+        "Reset to report theme"
+      ],
+      "known_limitations": [
+        "目標値・レンジは静的な数値指定",
+        "バレットチャートは指標を1つのみ設定可能。",
+        "バレットチャートの目標値・レンジしきい値はすべて手動固定数値。データ由来の動的しきい値/目標値は不可。",
+        "バレットチャート自体には数値ラベルを表示するスロットが無い。値の表示には別途スコアカードを重ねる必要がある（モックで誤認しやすい）。",
+        "バレットチャートには軸最小値/最大値の手動設定オプションが文書上見当たらない（要実機検証）。"
+      ],
+      "source_claim_ids": [
+        "SC-01",
+        "SC-21"
+      ],
+      "verification_status": "DOC_VERIFIED",
+      "expressibility_ref": "references/expressibility.json#components.bullet"
+    },
+    {
+      "capability_id": "chart.gauge.native",
+      "component_type": "gauge",
+      "component_variant": "standard",
+      "native_or_external": "native",
+      "supported_layout_modes": [
+        "freeform",
+        "responsive"
+      ],
+      "dimension_requirements": {
+        "min": 0,
+        "max": 0
+      },
+      "metric_requirements": {
+        "min": 1,
+        "max": 1
+      },
+      "supported_interactions": [],
+      "supported_style_properties": [
+        "Axis",
+        "Background and border",
+        "Bar colors",
+        "Chart header",
+        "Chart title",
+        "Comparison metric",
+        "Labels",
+        "Missing data",
+        "Primary metric",
+        "Range Limits",
+        "Reset to report theme",
+        "Target"
+      ],
+      "known_limitations": [
+        "ゲージチャートは指標を1つしか設定できない（複数値の同時表示は不可）。",
+        "ゲージの目標値（Target value）は静的な数値入力のみ。他指標を参照する動的目標値の設定は文書上言及なし。",
+        "ゲージのレンジ（しきい値バンド）は最大5本、すべて手動の固定数値。データ分布から自動算出されるレンジは存在しない。",
+        "ゲージの比較指標は期間比較（Comparison date range）でのみ有効。スコアカードのような『別指標との比較』オプションは無い。"
+      ],
+      "source_claim_ids": [
+        "SC-01",
+        "SC-22"
+      ],
+      "verification_status": "DOC_VERIFIED",
+      "expressibility_ref": "references/expressibility.json#components.gauge"
+    },
+    {
+      "capability_id": "chart.treemap.native",
+      "component_type": "treemap",
+      "component_variant": "standard",
+      "native_or_external": "native",
+      "supported_layout_modes": [
+        "freeform",
+        "responsive"
+      ],
+      "dimension_requirements": {
+        "min": 1,
+        "max": 3
+      },
+      "metric_requirements": {
+        "min": 1,
+        "max": 1
+      },
+      "supported_interactions": [
+        "drill_down"
+      ],
+      "supported_style_properties": [
+        "Background and border",
+        "Chart header",
+        "Chart title",
+        "Color By",
+        "Label",
+        "Legend",
+        "Reset to report theme",
+        "Treemap"
+      ],
+      "known_limitations": [
+        "負の値の指標は表現できない",
+        "ツリーマップの割合ラベルはチャート全体の指標合計比のみ。親ブランチ比等への変更不可。",
+        "セカンダリラベルは1フィールドのみ。"
+      ],
+      "source_claim_ids": [
+        "SC-01",
+        "SC-23"
+      ],
+      "verification_status": "DOC_VERIFIED",
+      "expressibility_ref": "references/expressibility.json#components.treemap"
+    },
+    {
+      "capability_id": "control.date_range.native",
+      "component_type": "date_range_control",
+      "component_variant": "standard",
+      "native_or_external": "native",
+      "supported_layout_modes": [
+        "freeform",
+        "responsive"
+      ],
+      "supported_interactions": [
+        "preset_ranges",
+        "custom_range",
+        "comparison_range_is_chart_level"
+      ],
+      "supported_style_properties": [
+        "default_date_range",
+        "font",
+        "background"
+      ],
+      "known_limitations": [
+        "日付型フィールドを持つデータソースにのみ作用",
+        "日付範囲コントロールのプリセットはGoogle標準セット限定。カスタムプリセット追加不可。"
+      ],
+      "source_claim_ids": [
+        "SC-04",
+        "SC-30",
+        "SC-68"
+      ],
+      "verification_status": "DOC_VERIFIED",
+      "expressibility_ref": "references/expressibility.json#components.date_range_control"
+    },
+    {
+      "capability_id": "control.dropdown.native",
+      "component_type": "dropdown_control",
+      "component_variant": "single_select | multi_select | with_search",
+      "native_or_external": "native",
+      "supported_layout_modes": [
+        "freeform",
+        "responsive"
+      ],
+      "supported_interactions": [
+        "select_values",
+        "search_within_control",
+        "metric_display"
+      ],
+      "supported_style_properties": [
+        "expandable",
+        "search_enabled",
+        "order"
+      ],
+      "known_limitations": [
+        "1コントロール=1ディメンション",
+        "カスケード・ドロップダウン(段階的絞り込み)は文書上確認できない。",
+        "メトリック表示はソート専用でフィルタ条件には使えない。"
+      ],
+      "source_claim_ids": [
+        "SC-04",
+        "SC-31",
+        "SC-76",
+        "SC-77"
+      ],
+      "verification_status": "DOC_VERIFIED",
+      "expressibility_ref": "references/expressibility.json#components.dropdown_control"
+    },
+    {
+      "capability_id": "control.fixed_size_list.native",
+      "component_type": "fixed_size_list_control",
+      "component_variant": "standard",
+      "native_or_external": "native",
+      "supported_layout_modes": [
+        "freeform",
+        "responsive"
+      ],
+      "supported_interactions": [
+        "select_values"
+      ],
+      "supported_style_properties": [
+        "order",
+        "metric_display"
+      ],
+      "known_limitations": [],
+      "source_claim_ids": [
+        "SC-04",
+        "SC-31"
+      ],
+      "verification_status": "DOC_VERIFIED"
+    },
+    {
+      "capability_id": "control.input_box.native",
+      "component_type": "input_box_control",
+      "component_variant": "standard",
+      "native_or_external": "native",
+      "supported_layout_modes": [
+        "freeform",
+        "responsive"
+      ],
+      "supported_interactions": [
+        "contains | equals | starts_with 等の一致条件"
+      ],
+      "supported_style_properties": [
+        "font",
+        "background"
+      ],
+      "known_limitations": [
+        "自由検索UIではない。単一ディメンションへの条件入力"
+      ],
+      "source_claim_ids": [
+        "SC-04",
+        "SC-32"
+      ],
+      "verification_status": "DOC_VERIFIED",
+      "expressibility_ref": "references/expressibility.json#components.input_box_control"
+    },
+    {
+      "capability_id": "control.slider.native",
+      "component_type": "slider_control",
+      "component_variant": "single | range",
+      "native_or_external": "native",
+      "supported_layout_modes": [
+        "freeform",
+        "responsive"
+      ],
+      "supported_interactions": [
+        "numeric_range_filter"
+      ],
+      "supported_style_properties": [
+        "font",
+        "background"
+      ],
+      "known_limitations": [
+        "数値フィールドのみ"
+      ],
+      "source_claim_ids": [
+        "SC-04",
+        "SC-33"
+      ],
+      "verification_status": "DOC_VERIFIED",
+      "expressibility_ref": "references/expressibility.json#components.slider_control"
+    },
+    {
+      "capability_id": "control.checkbox.native",
+      "component_type": "checkbox_control",
+      "component_variant": "standard",
+      "native_or_external": "native",
+      "supported_layout_modes": [
+        "freeform",
+        "responsive"
+      ],
+      "supported_interactions": [
+        "boolean_filter"
+      ],
+      "supported_style_properties": [
+        "font",
+        "background"
+      ],
+      "known_limitations": [
+        "boolean型フィールドのみ",
+        "チェックボックスはブール型フィールド専用。"
+      ],
+      "source_claim_ids": [
+        "SC-04",
+        "SC-34"
+      ],
+      "verification_status": "DOC_VERIFIED",
+      "expressibility_ref": "references/expressibility.json#components.checkbox_control"
+    },
+    {
+      "capability_id": "control.advanced_filter.native",
+      "component_type": "advanced_filter_control",
+      "component_variant": "standard",
+      "native_or_external": "native",
+      "supported_layout_modes": [
+        "freeform",
+        "responsive"
+      ],
+      "supported_interactions": [
+        "condition_builder"
+      ],
+      "supported_style_properties": [
+        "font",
+        "background"
+      ],
+      "known_limitations": [
+        "Advanced filterはフィルタ専用でパラメータ設定不可。"
+      ],
+      "source_claim_ids": [
+        "SC-04",
+        "SC-35"
+      ],
+      "verification_status": "DOC_VERIFIED",
+      "expressibility_ref": "references/expressibility.json#components.advanced_filter_control"
+    },
+    {
+      "capability_id": "control.button.native",
+      "component_type": "button",
+      "component_variant": "page_navigation | external_link | reset_filters",
+      "native_or_external": "native",
+      "supported_layout_modes": [
+        "freeform",
+        "responsive"
+      ],
+      "supported_interactions": [
+        "navigate_to_page",
+        "open_url",
+        "reset"
+      ],
+      "supported_style_properties": [
+        "label",
+        "colors",
+        "border"
+      ],
+      "known_limitations": [
+        "ボタンのアクションはNavigation/Report actions/Filterの3種のみ。",
+        "Dynamic linkはクロスフィルタ有効時のみ選択値と連動。無効時は先頭行値固定。",
+        "ボタンラベルは静的テキストのみ。"
+      ],
+      "source_claim_ids": [
+        "SC-04",
+        "SC-39"
+      ],
+      "verification_status": "DOC_VERIFIED",
+      "expressibility_ref": "references/expressibility.json#components.button"
+    },
+    {
+      "capability_id": "layout.freeform.native",
+      "component_type": "layout_mode",
+      "component_variant": "freeform",
+      "native_or_external": "native",
+      "supported_style_properties": [
+        "canvas_width",
+        "canvas_height",
+        "grid_snap",
+        "z_order",
+        "header_visibility",
+        "navigation_type(left|tab|top)"
+      ],
+      "known_limitations": [
+        "固定キャンバス。閲覧側の画面幅に追従しない"
+      ],
+      "source_claim_ids": [
+        "SC-03"
+      ],
+      "verification_status": "DOC_VERIFIED"
+    },
+    {
+      "capability_id": "layout.responsive.native",
+      "component_type": "layout_mode",
+      "component_variant": "responsive",
+      "native_or_external": "native",
+      "supported_style_properties": [
+        "sections",
+        "12_column_grid"
+      ],
+      "known_limitations": [
+        "要素の重なり不可",
+        "前面/背面配置不可",
+        "線・矢印など一部要素非対応",
+        "固定キャンバスサイズなし"
+      ],
+      "source_claim_ids": [
+        "SC-03",
+        "SC-66"
+      ],
+      "verification_status": "DOC_VERIFIED"
+    },
+    {
+      "capability_id": "content.text.native",
+      "component_type": "text",
+      "component_variant": "standard",
+      "native_or_external": "native",
+      "supported_layout_modes": [
+        "freeform",
+        "responsive"
+      ],
+      "supported_style_properties": [
+        "font",
+        "size",
+        "color",
+        "background",
+        "hyperlink"
+      ],
+      "known_limitations": [
+        "データ連動する動的テキストは不可。インサイト注記に使う場合、データ更新時に手動で見直す運用が前提(Gate 11 の引き継ぎに明記)",
+        "テキスト部品へのデータ値・パラメータの動的埋め込みは文書上確認できない。静的テキストのみ。"
+      ],
+      "source_claim_ids": [
+        "SC-03",
+        "SC-65"
+      ],
+      "verification_status": "DOC_VERIFIED",
+      "expressibility_ref": "references/expressibility.json#components.text"
+    },
+    {
+      "capability_id": "content.image.native",
+      "component_type": "image",
+      "component_variant": "uploaded | by_url",
+      "native_or_external": "native",
+      "supported_layout_modes": [
+        "freeform",
+        "responsive"
+      ],
+      "supported_style_properties": [
+        "fit"
+      ],
+      "known_limitations": [
+        "画像部品は静的画像のみ。データ駆動の画像はテーブル内IMAGE関数経由に限られる。",
+        "画像リンクはHTTPS固定URLのみ。"
+      ],
+      "source_claim_ids": [
+        "SC-03",
+        "SC-65"
+      ],
+      "verification_status": "DOC_VERIFIED",
+      "expressibility_ref": "references/expressibility.json#components.image"
+    },
+    {
+      "capability_id": "content.rectangle.native",
+      "component_type": "rectangle",
+      "component_variant": "rectangle | circle",
+      "native_or_external": "native",
+      "supported_layout_modes": [
+        "freeform"
+      ],
+      "supported_style_properties": [
+        "fill",
+        "border",
+        "border_radius"
+      ],
+      "known_limitations": [
+        "responsive では利用不可の場合あり(要素重なり前提のため)",
+        "図形・線にデータ駆動の条件付き書式は文書上確認できない。"
+      ],
+      "source_claim_ids": [
+        "SC-03",
+        "SC-65"
+      ],
+      "verification_status": "NEEDS_LIVE_TEST",
+      "expressibility_ref": "references/expressibility.json#components.rectangle"
+    },
+    {
+      "capability_id": "theme.report_theme.native",
+      "component_type": "theme",
+      "component_variant": "builtin | custom | extract_from_image",
+      "native_or_external": "native",
+      "supported_style_properties": [
+        "primary_color",
+        "secondary_color",
+        "background",
+        "chart_palette",
+        "font_family",
+        "text_styles"
+      ],
+      "known_limitations": [
+        "任意のCSSグラデーションや影の再現は不可。テーマで定義できる範囲のみ",
+        "テーマはレポート全体一括。ページ別テーマ不可。",
+        "カスタムテーマは同時1つのみ・レポート間共有不可。"
+      ],
+      "source_claim_ids": [
+        "SC-05",
+        "SC-85"
+      ],
+      "verification_status": "DOC_VERIFIED",
+      "expressibility_ref": "references/expressibility.json#components.theme"
+    },
+    {
+      "capability_id": "data.calculated_field.native",
+      "component_type": "calculated_field",
+      "component_variant": "data_source_level | chart_level",
+      "native_or_external": "native",
+      "supported_interactions": [
+        "arithmetic",
+        "CASE",
+        "date_functions",
+        "text_functions",
+        "aggregation_functions"
+      ],
+      "known_limitations": [
+        "別データソースのフィールドを参照できない(ブレンド必要)",
+        "チャート単位の計算フィールドでは再集計不可。再集計はブレンド経由で可能(SC-46)",
+        "使用可能な関数は SC-48 の関数リストで確認すること。存在しない関数を式に使わない"
+      ],
+      "source_claim_ids": [
+        "SC-06",
+        "SC-47",
+        "SC-48",
+        "SC-75",
+        "SC-74"
+      ],
+      "verification_status": "DOC_VERIFIED"
+    },
+    {
+      "capability_id": "data.blend.native",
+      "component_type": "data_blend",
+      "component_variant": "left_outer | right_outer | inner | full_outer | cross",
+      "native_or_external": "native",
+      "known_limitations": [
+        "結合キーの重複による数値水増しに注意(Gate 5 で必ず確認)",
+        "結合の種類・上限は SC-41/SC-44 を参照"
+      ],
+      "source_claim_ids": [
+        "SC-41",
+        "SC-42",
+        "SC-43",
+        "SC-44",
+        "SC-45"
+      ],
+      "verification_status": "DOC_VERIFIED"
+    },
+    {
+      "capability_id": "chart.sankey.native",
+      "component_type": "sankey",
+      "component_variant": "standard",
+      "native_or_external": "native",
+      "supported_layout_modes": [
+        "freeform",
+        "responsive"
+      ],
+      "dimension_requirements": {
+        "min": 2,
+        "max": 2,
+        "note": "require at least two dimensions (SC-24)"
+      },
+      "metric_requirements": {
+        "min": 1,
+        "max": 1
+      },
+      "supported_interactions": [
+        "cross_filtering"
+      ],
+      "supported_style_properties": [
+        "Background and border",
+        "Chart header",
+        "Chart title",
+        "Color by",
+        "Link",
+        "Missing data",
+        "Node",
+        "Reset to report theme",
+        "Text"
+      ],
+      "known_limitations": [
+        "フローの起点/終点の2ディメンション構成",
+        "サンキー図はsource/targetの組が一意である必要があり、重複はエラー。",
+        "リンク太さはWeight指標のみで自動決定。個別上書き不可。",
+        "ノードラベルの表示内容切替オプションは記載なし(DOC_SILENT、要実機検証)。"
+      ],
+      "source_claim_ids": [
+        "SC-01",
+        "SC-24"
+      ],
+      "verification_status": "DOC_VERIFIED",
+      "expressibility_ref": "references/expressibility.json#components.sankey"
+    },
+    {
+      "capability_id": "chart.waterfall.native",
+      "component_type": "waterfall",
+      "component_variant": "standard",
+      "native_or_external": "native",
+      "supported_layout_modes": [
+        "freeform",
+        "responsive"
+      ],
+      "dimension_requirements": {
+        "min": 1,
+        "max": 1,
+        "note": "require one dimension (SC-25)"
+      },
+      "metric_requirements": {
+        "min": 1,
+        "max": 1
+      },
+      "supported_interactions": [
+        "cross_filtering"
+      ],
+      "supported_style_properties": [
+        "Axes",
+        "Background and border",
+        "Chart header",
+        "Chart title",
+        "Falling bar styling",
+        "Grid",
+        "Reset to report theme",
+        "Rising bar styling",
+        "Waterfall"
+      ],
+      "known_limitations": [
+        "ウォーターフォールのバー色は陽性/陰性で各1色のみ。特定バーの個別着色不可。",
+        "小計は時間ベースの5粒度のみ。任意グルーピング小計は不可。",
+        "開始基準値(Custom aggregation)は静的数値のみで動的参照不可。"
+      ],
+      "source_claim_ids": [
+        "SC-01",
+        "SC-25"
+      ],
+      "verification_status": "DOC_VERIFIED",
+      "expressibility_ref": "references/expressibility.json#components.waterfall"
+    },
+    {
+      "capability_id": "chart.boxplot.native",
+      "component_type": "boxplot",
+      "component_variant": "standard",
+      "native_or_external": "native",
+      "supported_layout_modes": [
+        "freeform",
+        "responsive"
+      ],
+      "dimension_requirements": {
+        "min": 1,
+        "max": 2
+      },
+      "metric_requirements": {
+        "min": 1,
+        "max": 1
+      },
+      "supported_interactions": [
+        "cross_filtering"
+      ],
+      "supported_style_properties": [
+        "Axes",
+        "Background and border",
+        "Chart header",
+        "Chart title",
+        "Grid",
+        "Legend",
+        "Number of points",
+        "Reference lines",
+        "Reset to report theme",
+        "Series",
+        "Zoom"
+      ],
+      "known_limitations": [
+        "ブレークダウンディメンション指定時は指標1つに制限",
+        "箱ひげ図は5メトリクスを厳密な順序で用意する必要があり、四分位はPERCENTILE等の計算フィールドで事前作成が必要。",
+        "特定の1箱だけを条件付きで強調表示する手段は文書上ない。"
+      ],
+      "source_claim_ids": [
+        "SC-01",
+        "SC-26"
+      ],
+      "verification_status": "DOC_VERIFIED",
+      "expressibility_ref": "references/expressibility.json#components.boxplot"
+    },
+    {
+      "capability_id": "chart.candlestick.native",
+      "component_type": "candlestick",
+      "component_variant": "standard",
+      "native_or_external": "native",
+      "supported_layout_modes": [
+        "freeform",
+        "responsive"
+      ],
+      "dimension_requirements": {
+        "min": 1,
+        "max": 1
+      },
+      "metric_requirements": {
+        "min": 2,
+        "max": 4
+      },
+      "supported_interactions": [
+        "cross_filtering"
+      ],
+      "supported_style_properties": [
+        "Axes",
+        "Background and border",
+        "Chart header",
+        "Chart title",
+        "Grid",
+        "Legend",
+        "Number of points",
+        "Reference lines",
+        "Reset to report theme",
+        "Series",
+        "Zoom"
+      ],
+      "known_limitations": [
+        "開始/終了/高値/安値に対応する指標が必要",
+        "ブレークダウンディメンション指定時は指標1つに制限",
+        "ローソク足は4メトリクス厳密順序。箱の塗り/中抜きは自動でユーザー制御不可。",
+        "陽線・陰線の個別色分けオプションは存在しない(Line color/weightのみ)。",
+        "ブレークダウンディメンションとの併用は実質不可能の可能性(要実機検証)。"
+      ],
+      "source_claim_ids": [
+        "SC-01",
+        "SC-27"
+      ],
+      "verification_status": "DOC_VERIFIED",
+      "expressibility_ref": "references/expressibility.json#components.candlestick"
+    },
+    {
+      "capability_id": "chart.timeline.native",
+      "component_type": "timeline",
+      "component_variant": "standard",
+      "native_or_external": "native",
+      "supported_layout_modes": [
+        "freeform",
+        "responsive"
+      ],
+      "dimension_requirements": {
+        "min": 1,
+        "max": 2
+      },
+      "metric_requirements": {
+        "min": 0,
+        "max": 0
+      },
+      "supported_interactions": [
+        "cross_filtering"
+      ],
+      "supported_style_properties": [
+        "Axes",
+        "Background and border",
+        "Bar options",
+        "Chart header",
+        "Chart title",
+        "Color by",
+        "Grid",
+        "Missing data",
+        "Reset to report theme",
+        "Row options"
+      ],
+      "known_limitations": [
+        "開始日時・終了日時のフィールドが必要",
+        "タイムラインのバーラベルは文字列型ディメンション限定。指標・自由記述不可。",
+        "End timeとDurationは排他。",
+        "Row label/Start time欠損行は自動的に非表示。"
+      ],
+      "source_claim_ids": [
+        "SC-01",
+        "SC-28"
+      ],
+      "verification_status": "DOC_VERIFIED",
+      "expressibility_ref": "references/expressibility.json#components.timeline"
+    },
+    {
+      "capability_id": "chart.funnel.native",
+      "component_type": "funnel",
+      "component_variant": "bar | stepped_bar | smooth",
+      "native_or_external": "native",
+      "supported_layout_modes": [
+        "freeform",
+        "responsive"
+      ],
+      "dimension_requirements": {
+        "min": 1,
+        "max": 1
+      },
+      "metric_requirements": {
+        "min": 1,
+        "max": 1
+      },
+      "supported_interactions": [
+        "cross_filtering"
+      ],
+      "supported_style_properties": [
+        "Background and border",
+        "Chart header",
+        "Chart title",
+        "Funnel chart",
+        "Reset to report theme"
+      ],
+      "known_limitations": [
+        "ファネルの割合は「最大値比」か「直前ステップ比」の2択のみ。任意基準比は不可。",
+        "ステップの手動並べ替え不可(ソートフィールド順のみ)。",
+        "ステップラベルに自由記述テキスト不可。"
+      ],
+      "source_claim_ids": [
+        "SC-01",
+        "SC-29"
+      ],
+      "verification_status": "DOC_VERIFIED",
+      "ui_verified_at": "2026-07-16",
+      "expressibility_ref": "references/expressibility.json#components.funnel"
+    },
+    {
+      "capability_id": "control.preset_filter.native",
+      "component_type": "preset_filter_control",
+      "component_variant": "standard",
+      "native_or_external": "native",
+      "supported_layout_modes": [
+        "freeform",
+        "responsive"
+      ],
+      "supported_interactions": [
+        "apply_preconfigured_filters",
+        "combine_with_buttons"
+      ],
+      "supported_style_properties": [
+        "font",
+        "background"
+      ],
+      "known_limitations": [
+        "事前定義したフィルターの適用のみ",
+        "プリセットフィルタボタンのラベルは静的テキストのみ。",
+        "排他制御グループは1ページ最大5つ。"
+      ],
+      "source_claim_ids": [
+        "SC-04",
+        "SC-36"
+      ],
+      "verification_status": "DOC_VERIFIED",
+      "expressibility_ref": "references/expressibility.json#components.preset_filter_control"
+    },
+    {
+      "capability_id": "control.data_control.native",
+      "component_type": "data_control",
+      "component_variant": "standard",
+      "native_or_external": "native",
+      "supported_layout_modes": [
+        "freeform",
+        "responsive"
+      ],
+      "supported_interactions": [
+        "switch_dataset"
+      ],
+      "supported_style_properties": [
+        "font",
+        "background"
+      ],
+      "known_limitations": [
+        "同一スキーマのデータソース切替に使う",
+        "データコントロールは7種の特定Googleコネクタ専用。Sheetsなど任意のデータソースには使えない。",
+        "データコントロールは埋め込みレポートで動作しない。"
+      ],
+      "source_claim_ids": [
+        "SC-04",
+        "SC-37"
+      ],
+      "verification_status": "DOC_VERIFIED",
+      "expressibility_ref": "references/expressibility.json#components.data_control"
+    },
+    {
+      "capability_id": "control.dimension_control.native",
+      "component_type": "dimension_control",
+      "component_variant": "standard",
+      "native_or_external": "native",
+      "supported_layout_modes": [
+        "freeform",
+        "responsive"
+      ],
+      "supported_interactions": [
+        "switch_chart_dimension"
+      ],
+      "supported_style_properties": [
+        "font",
+        "background"
+      ],
+      "known_limitations": [
+        "ディメンションコントロールは事前定義リストからの切替のみ。チャートの最初のディメンションにしか作用しない。"
+      ],
+      "source_claim_ids": [
+        "SC-04",
+        "SC-38"
+      ],
+      "verification_status": "DOC_VERIFIED",
+      "expressibility_ref": "references/expressibility.json#components.dimension_control"
+    },
+    {
+      "capability_id": "data.data_source.native",
+      "component_type": "data_source",
+      "component_variant": "google_sheets",
+      "native_or_external": "native",
+      "supported_interactions": [
+        "field_editing",
+        "data_freshness_setting",
+        "field_type_override"
+      ],
+      "known_limitations": [
+        "Google Sheets コネクタは1データソース=1ワークシート(タブ)。複数タブは複数データソース(SC-02)"
+      ],
+      "source_claim_ids": [
+        "SC-02",
+        "SC-07",
+        "SC-84",
+        "SC-69",
+        "SC-70"
+      ],
+      "verification_status": "DOC_VERIFIED"
+    },
+    {
+      "capability_id": "data.parameter.native",
+      "component_type": "parameter",
+      "component_variant": "text | number | boolean",
+      "native_or_external": "native",
+      "supported_interactions": [
+        "user_input_via_controls",
+        "use_in_calculated_fields"
+      ],
+      "known_limitations": [
+        "入力ボックス等のコントロールと組み合わせて利用者入力を計算式へ渡せる"
+      ],
+      "source_claim_ids": [
+        "SC-49"
+      ],
+      "verification_status": "DOC_VERIFIED"
+    },
+    {
+      "capability_id": "feature.filter.native",
+      "component_type": "filter",
+      "component_variant": "standard",
+      "native_or_external": "native",
+      "supported_layout_modes": [
+        "freeform",
+        "responsive"
+      ],
+      "supported_interactions": [
+        "report_level",
+        "page_level",
+        "group_level",
+        "chart_level",
+        "include_exclude",
+        "and_or_conditions"
+      ],
+      "known_limitations": [
+        "1チャートのフィルター条件はUI上限あり。超過時の回避策は SC-53",
+        "フィルターはデータソースのフィールドIDに作用(SC-04)"
+      ],
+      "source_claim_ids": [
+        "SC-50",
+        "SC-51",
+        "SC-52",
+        "SC-53"
+      ],
+      "verification_status": "DOC_VERIFIED"
+    },
+    {
+      "capability_id": "feature.quick_filter.native",
+      "component_type": "quick_filter",
+      "component_variant": "standard",
+      "native_or_external": "native",
+      "supported_layout_modes": [
+        "freeform",
+        "responsive"
+      ],
+      "supported_interactions": [
+        "viewer_side_temporary_filter"
+      ],
+      "known_limitations": [],
+      "source_claim_ids": [
+        "SC-54"
+      ],
+      "verification_status": "DOC_VERIFIED"
+    },
+    {
+      "capability_id": "feature.drill_down.native",
+      "component_type": "drill_down",
+      "component_variant": "standard",
+      "native_or_external": "native",
+      "supported_layout_modes": [
+        "freeform",
+        "responsive"
+      ],
+      "supported_interactions": [
+        "drill_up_down",
+        "drill_actions"
+      ],
+      "known_limitations": [],
+      "source_claim_ids": [
+        "SC-55"
+      ],
+      "verification_status": "DOC_VERIFIED"
+    },
+    {
+      "capability_id": "feature.reference_line.native",
+      "component_type": "reference_line",
+      "component_variant": "standard",
+      "native_or_external": "native",
+      "supported_layout_modes": [
+        "freeform",
+        "responsive"
+      ],
+      "supported_interactions": [
+        "static_value",
+        "metric_based",
+        "parameter_based",
+        "reference_band"
+      ],
+      "known_limitations": [],
+      "source_claim_ids": [
+        "SC-56"
+      ],
+      "verification_status": "DOC_VERIFIED"
+    },
+    {
+      "capability_id": "feature.interval.native",
+      "component_type": "interval",
+      "component_variant": "standard",
+      "native_or_external": "native",
+      "supported_layout_modes": [
+        "freeform",
+        "responsive"
+      ],
+      "supported_interactions": [
+        "error_bars",
+        "confidence_intervals"
+      ],
+      "known_limitations": [],
+      "source_claim_ids": [
+        "SC-57"
+      ],
+      "verification_status": "DOC_VERIFIED"
+    },
+    {
+      "capability_id": "feature.optional_metrics.native",
+      "component_type": "optional_metrics",
+      "component_variant": "standard",
+      "native_or_external": "native",
+      "supported_layout_modes": [
+        "freeform",
+        "responsive"
+      ],
+      "supported_interactions": [
+        "viewer_toggles_metrics"
+      ],
+      "known_limitations": [],
+      "source_claim_ids": [
+        "SC-58"
+      ],
+      "verification_status": "DOC_VERIFIED"
+    },
+    {
+      "capability_id": "feature.metric_slider.native",
+      "component_type": "metric_slider",
+      "component_variant": "standard",
+      "native_or_external": "native",
+      "supported_layout_modes": [
+        "freeform",
+        "responsive"
+      ],
+      "supported_interactions": [
+        "viewer_filters_by_metric_value"
+      ],
+      "known_limitations": [],
+      "source_claim_ids": [
+        "SC-59"
+      ],
+      "verification_status": "DOC_VERIFIED"
+    },
+    {
+      "capability_id": "feature.comparison_metrics.native",
+      "component_type": "comparison_metrics",
+      "component_variant": "standard",
+      "native_or_external": "native",
+      "supported_layout_modes": [
+        "freeform",
+        "responsive"
+      ],
+      "supported_interactions": [
+        "period_comparison",
+        "running_total",
+        "percent_of_total"
+      ],
+      "known_limitations": [],
+      "source_claim_ids": [
+        "SC-60"
+      ],
+      "verification_status": "DOC_VERIFIED"
+    },
+    {
+      "capability_id": "feature.conditional_formatting.native",
+      "component_type": "conditional_formatting",
+      "component_variant": "standard",
+      "native_or_external": "native",
+      "supported_layout_modes": [
+        "freeform",
+        "responsive"
+      ],
+      "supported_interactions": [
+        "single_color",
+        "color_scale",
+        "rule_based"
+      ],
+      "known_limitations": [
+        "対応チャートは表・ピボット・スコアカード等。各チャートリファレンスで確認"
+      ],
+      "source_claim_ids": [
+        "SC-61"
+      ],
+      "verification_status": "DOC_VERIFIED"
+    },
+    {
+      "capability_id": "feature.zoom_pan.native",
+      "component_type": "zoom_pan",
+      "component_variant": "standard",
+      "native_or_external": "native",
+      "supported_layout_modes": [
+        "freeform",
+        "responsive"
+      ],
+      "supported_interactions": [
+        "zoom",
+        "pan"
+      ],
+      "known_limitations": [],
+      "source_claim_ids": [
+        "SC-62"
+      ],
+      "verification_status": "DOC_VERIFIED"
+    },
+    {
+      "capability_id": "layout.pages_navigation.native",
+      "component_type": "pages_navigation",
+      "component_variant": "standard",
+      "native_or_external": "native",
+      "supported_layout_modes": [
+        "freeform",
+        "responsive"
+      ],
+      "supported_interactions": [
+        "left_nav",
+        "tab_nav",
+        "top_nav",
+        "hidden_pages",
+        "link_to_page"
+      ],
+      "known_limitations": [
+        "ナビゲーション配置はLeft/Tab/Top Left/Hiddenの4種のみ。",
+        "ページセクション階層は最大3レベル。",
+        "アイコンはトップレベル項目のみ。"
+      ],
+      "source_claim_ids": [
+        "SC-63",
+        "SC-64"
+      ],
+      "verification_status": "DOC_VERIFIED",
+      "expressibility_ref": "references/expressibility.json#components.pages_navigation"
+    },
+    {
+      "capability_id": "data.custom_group.native",
+      "component_type": "custom_group",
+      "component_variant": "standard",
+      "native_or_external": "native",
+      "supported_layout_modes": [
+        "freeform",
+        "responsive"
+      ],
+      "supported_interactions": [
+        "group_dimension_values"
+      ],
+      "known_limitations": [],
+      "source_claim_ids": [
+        "SC-71"
+      ],
+      "verification_status": "DOC_VERIFIED"
+    },
+    {
+      "capability_id": "data.custom_bin.native",
+      "component_type": "custom_bin",
+      "component_variant": "standard",
+      "native_or_external": "native",
+      "supported_layout_modes": [
+        "freeform",
+        "responsive"
+      ],
+      "supported_interactions": [
+        "bin_numeric_values"
+      ],
+      "known_limitations": [],
+      "source_claim_ids": [
+        "SC-72"
+      ],
+      "verification_status": "DOC_VERIFIED"
+    },
+    {
+      "capability_id": "data.field_format.native",
+      "component_type": "field_format",
+      "component_variant": "standard",
+      "native_or_external": "native",
+      "supported_layout_modes": [
+        "freeform",
+        "responsive"
+      ],
+      "supported_interactions": [
+        "number_format",
+        "currency",
+        "date_format"
+      ],
+      "known_limitations": [],
+      "source_claim_ids": [
+        "SC-73",
+        "SC-69"
+      ],
+      "verification_status": "DOC_VERIFIED"
+    },
+    {
+      "capability_id": "delivery.share.native",
+      "component_type": "delivery",
+      "component_variant": "standard",
+      "native_or_external": "native",
+      "supported_layout_modes": [
+        "freeform",
+        "responsive"
+      ],
+      "supported_interactions": [
+        "invite",
+        "scheduled_email",
+        "embed",
+        "pdf_download"
+      ],
+      "known_limitations": [
+        "Gate 11/12 の納品時に利用。モックの表現対象ではない"
+      ],
+      "source_claim_ids": [
+        "SC-80",
+        "SC-81",
+        "SC-82",
+        "SC-83"
+      ],
+      "verification_status": "DOC_VERIFIED"
+    },
+    {
+      "capability_id": "external.community_visualization.external",
+      "component_type": "community_visualization",
+      "component_variant": "standard",
+      "native_or_external": "external",
+      "supported_layout_modes": [
+        "freeform",
+        "responsive"
+      ],
+      "supported_interactions": [
+        "custom_viz"
+      ],
+      "known_limitations": [
+        "EXTERNAL_EXCEPTION としてのみ利用可。ネイティブ代替を必ず併記"
+      ],
+      "source_claim_ids": [
+        "SC-78"
+      ],
+      "verification_status": "DOC_VERIFIED"
+    },
+    {
+      "capability_id": "external.embed_content.external",
+      "component_type": "embedded_external_content",
+      "component_variant": "standard",
+      "native_or_external": "external",
+      "supported_layout_modes": [
+        "freeform",
+        "responsive"
+      ],
+      "supported_interactions": [
+        "url_embed",
+        "iframe"
+      ],
+      "known_limitations": [
+        "EXTERNAL_EXCEPTION としてのみ利用可"
+      ],
+      "source_claim_ids": [
+        "SC-79"
+      ],
+      "verification_status": "DOC_VERIFIED"
+    },
+    {
+      "capability_id": "chart.histogram.native",
+      "component_type": "histogram",
+      "component_variant": "vertical | horizontal",
+      "native_or_external": "native",
+      "supported_layout_modes": [
+        "freeform",
+        "responsive"
+      ],
+      "dimension_requirements": {
+        "min": 1,
+        "max": 1,
+        "field_type": "number",
+        "note": "X軸は数値ディメンション。内訳ディメンション追加可。指標なし(Record Countを分布表示)"
+      },
+      "metric_requirements": {
+        "min": 0,
+        "max": 0
+      },
+      "supported_interactions": [
+        "cross_filtering",
+        "sort_asc_desc"
+      ],
+      "supported_style_properties": [
+        "Chart title",
+        "Histogram(縦/横・棒の幅・データの欠落・データラベル)",
+        "Bin(棒の数=ビン数、自動可)",
+        "Color palette",
+        "Reference lines",
+        "Axes(対数目盛・最小最大・ビンのラベルの形式)",
+        "Grid",
+        "Legend",
+        "Background and border",
+        "Chart header"
+      ],
+      "known_limitations": [
+        "types-of-charts 一覧には未掲載。ピッカーでは独立グループ「ヒストグラム」",
+        "ヒストグラムはRecord count固定(変更不可の場合あり)・オプションメトリクス/ドリルダウン/ブレンドデータすべて非対応。",
+        "ビン範囲外のデータはOthersにまとめられずnull同様の色で表示されるのみ。"
+      ],
+      "source_claim_ids": [
+        "SC-86"
+      ],
+      "verification_status": "DOC_VERIFIED",
+      "ui_verified_at": "2026-07-16",
+      "expressibility_ref": "references/expressibility.json#components.histogram"
+    }
+  ],
+  "picker_tile_audit": {
+    "note": "UI実機監査(2026-07-16)で49タイルを全て同定した。表3/スコアカード3(標準・コンパクト・ディメンション付き)/期間3/棒6/ヒストグラム1/円2/Googleマップ6(バブル・塗り・ヒートマップ・ライン・接続・複合)/マップチャート1/折れ線6(コンボ・積み上げ複合・折れ線・スムーズ・箱ひげ・ローソク足)/面3/散布図2/ピボット3/ブレット1/ツリーマップ1/サンキー1/ゲージ2/ウォーターフォール1/タイムライン1/ファネル3(バー・階段状バー・スムーズ)=49。箱ひげ・ローソク足はUIでは折れ線グループ内。",
+    "ui_tiles_observed": 49,
+    "ui_tiles_mapped": 49,
+    "verified_at": "2026-07-16"
+  },
+  "expressibility_cross_cutting_ref": "references/expressibility.json#cross_cutting"
+}

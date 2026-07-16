@@ -1,0 +1,23 @@
+{
+  "layout_mode": "freeform | responsive",
+  "canvas": { "width": 1200, "height": 900 },
+  "questions": [
+    {
+      "question_id": "Q-01",
+      "business_question": "",
+      "required_metric": "",
+      "required_dimension": "",
+      "required_date_field": "",
+      "source_worksheet": "",
+      "source_range": "",
+      "source_columns": [],
+      "aggregation": "",
+      "filters": [],
+      "calculated_fields": [],
+      "join_requirement": null,
+      "expected_result": "",
+      "data_availability": "AVAILABLE | MISSING | NEEDS_DEFINITION",
+      "unresolved_items": []
+    }
+  ]
+}
