@@ -57,7 +57,7 @@ table.ds-table th { text-align:left; color:var(--sub); font-weight:500;
                     border-bottom:1px solid #dadce0; padding:5px 8px; }
 table.ds-table th.num, table.ds-table td.num { text-align:right; }
 table.ds-table td { border-bottom:1px solid #f1f3f4; padding:5px 8px; }
-.ds-control { display:flex; align-items:center; gap:6px; font-size:12px;
+.ds-control { display:flex; align-items:center; gap:6px; font-size:12px; height:100%;
               border:1px solid #dadce0; border-radius:16px; padding:5px 12px;
               background:#fff; color:var(--sub); }
 svg text { font-family:inherit; }
@@ -250,7 +250,8 @@ def render_body(comp):
     if t == "treemap":
         return svg_treemap()
     if t == "date_range_control":
-        return '<div class="ds-control">📅 ' + esc(sv.get("value", "過去30日間")) + " ▾</div>"
+        label = (comp.get("title") + ": ") if comp.get("title") else ""
+        return f'<div class="ds-control">📅 {esc(label)}{esc(sv.get("value", "過去30日間"))} ▾</div>' 
     if t in ("dropdown_control", "fixed_size_list_control", "advanced_filter_control"):
         label = esc(comp.get("title") or (comp.get("dimensions") or ["選択"])[0])
         return f'<div class="ds-control">{label} ▾</div>'
@@ -300,7 +301,14 @@ def render_component(comp, layout_mode, canvas):
         badges += '<span class="ds-badge ds-warn">要実機確認 — 承認対象外</span>'
 
     title = comp.get("title") or comp.get("mock_id")
-    title_html = f"<h3>{esc(title)}</h3>" if comp.get("component_type") not in ("text", "rectangle") else ""
+    # コントロール類はラベルをピル内に表示する(Data Studio の実物と同じ)ため、
+    # 別建てのタイトル行を描かない(高さ44pxに収まらず切れる)
+    NO_TITLE_TYPES = {"text", "rectangle", "image", "button",
+                      "date_range_control", "dropdown_control", "fixed_size_list_control",
+                      "input_box_control", "slider_control", "checkbox_control",
+                      "advanced_filter_control", "preset_filter_control",
+                      "data_control", "dimension_control"}
+    title_html = f"<h3>{esc(title)}</h3>" if comp.get("component_type") not in NO_TITLE_TYPES else ""
     return (f'<div class="ds-comp" style="{style}" '
             f'data-mock-id="{esc(comp["mock_id"])}" '
             f'data-ds-component="{esc(comp["component_type"])}" '
@@ -315,6 +323,13 @@ def main():
     ap.add_argument("-o", "--output", required=True)
     args = ap.parse_args()
     manifest = json.loads(Path(args.manifest).read_text(encoding="utf-8"))
+
+    from _layout import resolve_layout
+    _, g_errors, _ = resolve_layout(manifest)
+    if g_errors:
+        for e in g_errors:
+            print(f"ERROR: {e}")
+        return 1
 
     layout_mode = manifest["layout_mode"]
     canvas = manifest.get("canvas") or {"width": 1200, "height": 900}

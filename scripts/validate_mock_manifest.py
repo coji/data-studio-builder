@@ -57,6 +57,12 @@ def main():
     caps = {c["capability_id"]: c for c in catalog.get("capabilities", [])}
     errors, warnings = [], []
 
+    # grid 指定があれば px 座標に解決してから検証(座標の手書きを不要にする)
+    from _layout import resolve_layout
+    _, g_errors, g_warnings = resolve_layout(manifest)
+    errors += g_errors
+    warnings += g_warnings
+
     # パイプライン照合の準備: 各ノードの出力列を解決(validate_pipeline.py と同じ規則の簡易版)
     node_cols = None
     if args.pipeline:

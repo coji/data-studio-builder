@@ -2,11 +2,17 @@
   "manifest_version": "1",
   "task_slug": "example-sales-dashboard",
   "layout_mode": "freeform",
-  "canvas": { "width": 1200, "height": 900 },
+  "canvas": {
+    "width": 1200,
+    "height": 900
+  },
   "declared_external_assets": [],
   "sensitive_keywords": [],
   "pages": [
-    { "page_id": "overview", "title": "概要" }
+    {
+      "page_id": "overview",
+      "title": "概要"
+    }
   ],
   "components": [
     {
@@ -19,24 +25,48 @@
       "source_worksheet": "売上明細",
       "source_range": "A1:M",
       "dimensions": [
-        { "field": "売上日", "granularity": "month" }
+        {
+          "field": "売上日",
+          "granularity": "month"
+        }
       ],
       "metrics": [
-        { "field": "売上金額", "aggregation": "SUM" }
+        {
+          "field": "売上金額",
+          "aggregation": "SUM"
+        }
       ],
       "calculated_fields": [],
       "date_range": "past_12_months",
-      "filters": ["キャンセル区分 = FALSE"],
+      "filters": [
+        "キャンセル区分 = FALSE"
+      ],
       "control_scope": null,
-      "interactions": ["date_range_control", "cross_filtering"],
-      "layout": { "x": 20, "y": 140, "width": 760, "height": 320 },
-      "style": { "series": "line weight 2px" },
-      "sample_values": { "provenance": "placeholder" },
-      "capability_ids": ["chart.time_series.native"],
-      "source_claim_ids": ["SC-01"],
+      "interactions": [
+        "date_range_control",
+        "cross_filtering"
+      ],
+      "style": {
+        "series": "line weight 2px"
+      },
+      "sample_values": {
+        "provenance": "placeholder"
+      },
+      "capability_ids": [
+        "chart.time_series.native"
+      ],
+      "source_claim_ids": [
+        "SC-01"
+      ],
       "visual_feasibility": "NATIVE_CONFIRMED",
       "data_feasibility": "NATIVE_CONFIRMED",
-      "verification_notes": []
+      "verification_notes": [],
+      "grid": {
+        "row": 2,
+        "col": 1,
+        "span": 12,
+        "height": "chart"
+      }
     },
     {
       "mock_id": "date-range",
@@ -47,14 +77,32 @@
       "component_variant": "standard",
       "control_scope": "page",
       "interactions": [],
-      "layout": { "x": 900, "y": 20, "width": 280, "height": 48 },
       "style": {},
-      "sample_values": { "provenance": "placeholder", "value": "過去12ヶ月" },
-      "capability_ids": ["control.date_range.native"],
-      "source_claim_ids": ["SC-04"],
+      "sample_values": {
+        "provenance": "placeholder",
+        "value": "過去12ヶ月"
+      },
+      "capability_ids": [
+        "control.date_range.native"
+      ],
+      "source_claim_ids": [
+        "SC-04"
+      ],
       "visual_feasibility": "NATIVE_CONFIRMED",
       "data_feasibility": "NATIVE_CONFIRMED",
-      "verification_notes": []
+      "verification_notes": [],
+      "grid": {
+        "row": 1,
+        "col": 9,
+        "span": 4,
+        "height": "control"
+      }
     }
-  ]
+  ],
+  "layout_grid": {
+    "columns": 12,
+    "gutter": 16,
+    "margin": 24,
+    "canvas_width": 1200
+  }
 }
