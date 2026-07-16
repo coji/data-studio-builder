@@ -47,6 +47,7 @@ body { font-family:Roboto,'Helvetica Neue',Arial,'Hiragino Kaku Gothic ProN',Mei
                  border-radius:8px 8px 0 0; }
 .ds-comp { background:#fff; border:none; padding:8px 10px; overflow:hidden; }
 .ds-comp.ds-inline { display:flex; align-items:center; gap:8px; }
+.ds-comp.ds-inline .ds-control { flex:1 1 auto; min-width:0; }
 .ds-comp h3 { font-size:12px; font-weight:500; color:var(--sub); margin-bottom:8px;
               text-transform:none; letter-spacing:.2px; }
 .ds-kpi { font-size:32px; font-weight:600; font-variant-numeric:tabular-nums;
@@ -66,6 +67,7 @@ table.ds-table th { text-align:left; color:var(--sub); font-weight:500;
 table.ds-table th.num, table.ds-table td.num { text-align:right; }
 table.ds-table td { border-bottom:1px solid var(--grid); padding:6px 8px; }
 .ds-control { display:flex; align-items:center; gap:6px; font-size:12px; height:100%;
+              white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
               border:1px solid #dadce0; border-radius:16px; padding:5px 12px;
               background:#fff; color:var(--sub); }
 svg text { font-family:inherit; }
