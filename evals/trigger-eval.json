@@ -1,0 +1,82 @@
+[
+ {
+  "query": "経営会議用に売上ダッシュボードつくりたい。データはこのスプシ: https://docs.google.com/spreadsheets/d/1abc.../edit 毎月見る用",
+  "should_trigger": true
+ },
+ {
+  "query": "Data StudioでうちのECの月次レポート作って。注文データはsheetsにある",
+  "should_trigger": true
+ },
+ {
+  "query": "Looker Studioのダッシュボード設計お願い。KPIサマリと明細の2ページ構成で",
+  "should_trigger": true
+ },
+ {
+  "query": "このcsv(在庫データ)でボトルネックの可視化やりたい。データポータルで",
+  "should_trigger": true
+ },
+ {
+  "query": "営業チームの成績をスプレッドシートから見える化したい。毎週の定例で使うやつ",
+  "should_trigger": true
+ },
+ {
+  "query": "顧客管理のスプシがあるんだけど、これ解約率とかぱっと見でわかるようにできない?",
+  "should_trigger": true
+ },
+ {
+  "query": "datastudioのレポートで達成率だしたいんだけど目標値は別タブなんだよね。ブレンドってやつ?",
+  "should_trigger": true
+ },
+ {
+  "query": "マーケの週次レポート、毎回手作業でグラフ作ってて辛い。sheetsのデータから自動で見れるダッシュボードにしたい",
+  "should_trigger": true
+ },
+ {
+  "query": "ダッシュボードのモック先に見せてほしい。実装前に上司に確認したいから。データはGoogleスプレッドシートの売上管理",
+  "should_trigger": true
+ },
+ {
+  "query": "会社のKPIモニタリング画面をdata studioで。何から始めればいい?",
+  "should_trigger": true
+ },
+ {
+  "query": "ReactでダッシュボードUIつくって。rechartsで売上グラフ表示するやつ",
+  "should_trigger": false
+ },
+ {
+  "query": "このCSVをpandasで集計して月次売上のグラフをmatplotlibで描いて",
+  "should_trigger": false
+ },
+ {
+  "query": "GrafanaでサーバーメトリクスのダッシュボードつくりたいんだけどPrometheusの設定教えて",
+  "should_trigger": false
+ },
+ {
+  "query": "スプレッドシートのVLOOKUPがエラーになる。#N/Aって出るんだけど",
+  "should_trigger": false
+ },
+ {
+  "query": "BigQueryのクエリが遅いから最適化して。ダッシュボード用の集計クエリなんだけど",
+  "should_trigger": false
+ },
+ {
+  "query": "TableauのワークブックをPowerBIに移行したい",
+  "should_trigger": false
+ },
+ {
+  "query": "GA4のexplorationでコンバージョンファネル見る方法おしえて",
+  "should_trigger": false
+ },
+ {
+  "query": "社内アンケートの結果をスライドにまとめて。円グラフとかいれて見やすく",
+  "should_trigger": false
+ },
+ {
+  "query": "Next.jsの管理画面にchart.jsでリアルタイムグラフを埋め込みたい",
+  "should_trigger": false
+ },
+ {
+  "query": "looker studioのレポートが表示されない。データソースの認証エラーっぽい",
+  "should_trigger": false
+ }
+]

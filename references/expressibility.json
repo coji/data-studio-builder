@@ -59,9 +59,9 @@
         {
           "slot": "labels (field name)",
           "auto": "Field name pulled automatically from the data source",
-          "static_editable": "Hide field name toggle; font family/size/color; alignment",
-          "impossible": "Custom relabeling isn't mentioned as directly editable text here (only hide/show + style) — renaming the label itself is DOC_SILENT",
-          "evidence": "'Hide field Name: Hides the default field name (which comes from the data source).' (SC-12); DOC_SILENT — NEEDS_LIVE_TEST for custom rename of field name label"
+          "static_editable": "フィールドチップの編集ポップオーバーに「表示名」欄があり、チャート単位でラベルを改名可能(静的テキスト)。加えて表示フォーマット/集計/比較計算/関数も同所で設定",
+          "impossible": "データ値に応じた動的ラベルは不可",
+          "evidence": "UI_VERIFIED 2026-07-17: 表示名/データ型/表示フォーマット/集計/比較計算/関数 の6項目を確認"
         },
         {
           "slot": "conditional background/font color",
@@ -69,6 +69,13 @@
           "static_editable": "Conditional formatting rules (single color or color scale) based on the scorecard's own metric value only",
           "impossible": "Conditional formatting on scorecards is restricted to 'Values' (the current scorecard metric) as the only basis — cannot condition on a different field or arbitrary logic/text",
           "evidence": "'the Values option is selected and can't be changed. The Values option automatically uses the current scorecard metric as the basis of the formatting rule.' (SC-61)"
+        },
+        {
+          "slot": "per-field comparison calculation (比較計算)",
+          "auto": "フィールド単位の比較計算7種: なし/全体に対する割合/合計との差異/合計に対する割合/最大値に対する割合/最大値との差異/最大値との差異の割合",
+          "static_editable": "フィールド編集ポップオーバーで選択",
+          "impossible": "任意の計算式による比較は計算フィールドで行う",
+          "evidence": "UI_VERIFIED 2026-07-17"
         }
       ],
       "new_known_limitations": [
@@ -350,8 +357,8 @@
           "slot": "annotating a specific data point with custom text",
           "auto": "-",
           "static_editable": "-",
-          "impossible": "DOC_SILENT — NEEDS_LIVE_TEST; no annotation feature documented anywhere (zero 'annotat' matches in cached docs)",
-          "evidence": "grep across library/*.md returned zero matches"
+          "impossible": "存在しない(UI実機確認 2026-07-17: 挿入メニューに注釈機能なし)",
+          "evidence": "UI_VERIFIED 2026-07-17"
         },
         {
           "slot": "series color",
@@ -454,9 +461,9 @@
         {
           "slot": "conditional formatting on bars",
           "auto": "-",
-          "static_editable": "Add conditional formatting rules (value-based color) — the one documented per-bar highlight mechanism",
-          "impossible": "DOC_SILENT on exact granularity (per-bar vs series) — NEEDS_LIVE_TEST",
-          "evidence": "'Click Add conditional formatting to apply conditional formatting rules to the chart.' (SC-15)"
+          "static_editable": "ルール型(単色) or カラースケール。条件はディメンション値でも指標値でも指定でき、「state=closed なら濃色」のように特定カテゴリのバーだけ色を変えられる。AND/OR 複合条件可。スタイル対象は「バー」等を選択",
+          "impossible": "フィールド選択には「任意の項目を選択」がありチャート外フィールドも候補に出る(公式ドキュメントの「選択済みフィールドのみ」より緩い。動作の完全検証は未実施)",
+          "evidence": "UI_VERIFIED 2026-07-17: 条件付き書式ダイアログを実機確認"
         },
         {
           "slot": "series/bar color",
@@ -1175,8 +1182,8 @@
           "slot": "content",
           "auto": "なし",
           "static_editable": "手入力静的テキスト+フォント/色/パディング/スクロール",
-          "impossible": "データ値・パラメータの本文への動的埋め込み(補間)は記載なし(DOC_SILENT — NEEDS_LIVE_TEST)",
-          "evidence": "'Use text to add headings and descriptions to your reports.' (SC-65)"
+          "impossible": "データ値・パラメータの動的埋め込みは不可(UI実機確認 2026-07-17: プロパティはフォント/パディング/背景/枠線のみで、フィールド挿入UIが存在しない)",
+          "evidence": "UI_VERIFIED 2026-07-17"
         },
         {
           "slot": "hyperlink",
@@ -1299,5 +1306,6 @@
         "アイコンはトップレベル項目のみ。"
       ]
     }
-  }
+  },
+  "ui_verified_at": "2026-07-17"
 }
