@@ -170,7 +170,31 @@ def svg_line(w=280, h=120, sv=None, comp=None):
     out = [f'<svg viewBox="0 0 {w} {h}" width="100%" height="{h}">',
            f'<line x1="10" y1="{h-12}" x2="{w-10}" y2="{h-12}" stroke="#eef0f2"/>']
     label_pad = 60 if multi else 0
+    # combo 対応: series の "type": "bar" は棒、"line"(既定) は折れ線で描く
+    bar_series = [s for s in (sv.get("series") or []) if s.get("type") == "bar"] if multi else []
+    if bar_series:
+        n = len(bar_series[0].get("points", []))
+        slot = (w - 20 - label_pad) / max(1, n)
+        for bi, s in enumerate(bar_series):
+            color = resolve_series_color(comp, s.get("name"), bi)
+            raw = [float(pt[1]) for pt in s.get("points", [])]
+            top = max((float(pt[1]) for pt in s.get("points", [])), default=1) or 1
+            for i, pt in enumerate(s.get("points", [])):
+                v = float(pt[1]) / top * 100
+                bh_ = v * (h - 40) / 100
+                bw = max(2, slot * 0.6)
+                x = 10 + i * slot + (slot - bw) / 2
+                out.append(f'<rect x="{x:.0f}" y="{h - 14 - bh_:.0f}" width="{bw:.0f}" '
+                           f'height="{max(1, bh_):.0f}" fill="{color}"/>')
+                out.append(f'<text x="{x + bw/2:.0f}" y="{h - 17 - bh_:.0f}" text-anchor="middle" '
+                           f'font-size="8" fill="#59636e">{fmt_num(raw[i])}</text>')
+            last_y = h - 14 - (float(s["points"][-1][1]) / top * 100) * (h - 40) / 100
+            out.append(f'<text x="{w - 6 - label_pad + 4}" y="{last_y + 3:.0f}" font-size="9" '
+                       f'fill="{color}">{html.escape(str(s.get("name", ""))[:10])}</text>')
     for si, s in enumerate(series_list):
+        src = (sv.get("series") or [{}])[si] if multi else {}
+        if src.get("type") == "bar":
+            continue  # 棒として描画済み
         vals = s["vals"] if len(s["vals"]) >= 2 else s["vals"] * 2
         color = resolve_series_color(comp, s["name"], si) if s["name"] else "#3d6fb4"
         pts = " ".join(f"{10 + i * (w - 20 - label_pad) / (len(vals) - 1):.0f},"
@@ -287,14 +311,40 @@ def render_table(comp):
     heads = dims + mets
     sv = comp.get("sample_values") or {}
     rows = sv.get("rows") or [["…"] * len(heads)] * 3
+    heat = comp.get("style", {}).get("heatmap_columns") or {}
+
+    def hex_rgba(hx, alpha):
+        hx = hx.lstrip("#")
+        r, g, b = int(hx[0:2], 16), int(hx[2:4], 16), int(hx[4:6], 16)
+        return f"rgba({r},{g},{b},{alpha:.2f})"
+
     def is_num(v):
         s = str(v).replace(",", "").replace("%", "").replace("¥", "").replace("-", "", 1)
         return s.replace(".", "", 1).isdigit()
     num_cols = {i for i in range(len(heads))
                 if rows and all(is_num(r[i]) or r[i] in ("…", "") for r in rows[:8] if i < len(r))}
+    # 列ごとの最大値(ヒートマップの正規化用)
+    col_max = {}
+    for i, hname in enumerate(heads):
+        if hname in heat:
+            vals = []
+            for r in rows[:8]:
+                if i < len(r) and is_num(r[i]):
+                    vals.append(float(str(r[i]).replace(",", "").replace("%", "").replace("¥", "")))
+            col_max[i] = max(vals) if vals else 1
+
+    def cell(i, c):
+        cls = "num" if i in num_cols else ""
+        style = ""
+        hname = heads[i] if i < len(heads) else None
+        if hname in heat and is_num(c) and col_max.get(i):
+            v = float(str(c).replace(",", "").replace("%", "").replace("¥", ""))
+            alpha = 0.08 + 0.72 * min(1.0, v / col_max[i]) if col_max[i] else 0
+            style = f' style="background:{hex_rgba(heat[hname], alpha)}"'
+        return f'<td class="{cls}"{style}>{esc(c)}</td>'
+
     th = "".join(f'<th class="{"num" if i in num_cols else ""}">{esc(x)}</th>' for i, x in enumerate(heads))
-    trs = "".join("<tr>" + "".join(f'<td class="{"num" if i in num_cols else ""}">{esc(c)}</td>'
-                                   for i, c in enumerate(r)) + "</tr>" for r in rows[:8])
+    trs = "".join("<tr>" + "".join(cell(i, c) for i, c in enumerate(r)) + "</tr>" for r in rows[:8])
     return f'<table class="ds-table"><thead><tr>{th}</tr></thead><tbody>{trs}</tbody></table>'
 
 
@@ -410,6 +460,11 @@ def main():
         return 1
 
     layout_mode = manifest["layout_mode"]
+
+    # テーマ適用 (as-built 再現や利用者ブランド用)。manifest.theme:
+    # { "accent": "#4db6c1", "background": "#fff", "page_background": "#f6f8fa",
+    #   "text": "#1f2328", "sub": "#59636e", "font_family": "Roboto, sans-serif" }
+    theme = manifest.get("theme") or {}
     canvas = manifest.get("canvas") or {"width": 1200, "height": 900}
     comps = manifest.get("components", [])
 
@@ -450,12 +505,26 @@ def main():
             f'<div class="ds-page-title">ページ: {esc(page.get("title", pid))}'
             f'（切替は Data Studio のページナビゲーションで実装）</div>{inner}</div>')
 
+    css = CSS
+    if theme.get("text"):
+        css = css.replace("--text:#1f2328", f"--text:{theme['text']}")
+    if theme.get("sub"):
+        css = css.replace("--sub:#59636e", f"--sub:{theme['sub']}")
+    if theme.get("page_background"):
+        css = css.replace("background:#f6f8fa;", f"background:{theme['page_background']};")
+    if theme.get("font_family"):
+        css = css.replace("font-family:Roboto,'Helvetica Neue',Arial",
+                          f"font-family:{theme['font_family']},Roboto,Arial")
+
     doc = (f"<!doctype html><html lang=\"ja\"><head><meta charset=\"utf-8\">"
            f"<meta name=\"viewport\" content=\"width=device-width,initial-scale=1\">"
            f"<title>{esc(manifest.get('task_slug', 'mock'))} — Data Studio mock</title>"
-           f"<style>{CSS}</style></head><body "
+           f"<style>{css}</style></head><body "
            f'data-layout-mode="{esc(layout_mode)}" data-manifest-version="{esc(manifest.get("manifest_version", "1"))}">'
            f"{note}{banner}{''.join(pages_html)}</body></html>")
+
+    if theme.get("accent"):
+        doc = doc.replace("#3d6fb4", theme["accent"])
 
     Path(args.output).parent.mkdir(parents=True, exist_ok=True)
     Path(args.output).write_text(doc, encoding="utf-8")

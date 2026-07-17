@@ -30,6 +30,25 @@ def resolve_layout(manifest):
     戻り値: (canvas_dict, errors, warnings)
     """
     errors, warnings = [], []
+
+    # 再現モード(faithful): as-built 取り込み用。grid 正規化を行わず、
+    # スキャンで実測した絶対座標(layout px)をそのまま使う。
+    # 提案モード(既定): grid 指定から座標を計算し、規範レイアウトを適用する。
+    if manifest.get("render_mode") == "faithful":
+        max_bottom = 0
+        for comp in manifest.get("components", []):
+            lay = comp.get("layout") or {}
+            if all(isinstance(lay.get(k), (int, float)) for k in ("x", "y", "width", "height")):
+                max_bottom = max(max_bottom, lay["y"] + lay["height"])
+            else:
+                errors.append(f"{comp.get('mock_id')}: render_mode=faithful では layout(x/y/width/height) が必須")
+        canvas = dict(manifest.get("canvas") or {})
+        canvas.setdefault("width", 1200)
+        if max_bottom:
+            canvas["height"] = max(int(canvas.get("height") or 0), int(max_bottom + 24))
+        manifest["canvas"] = canvas
+        return canvas, errors, warnings
+
     grid_conf = {**DEFAULT_GRID, **(manifest.get("layout_grid") or {})}
     cols = grid_conf["columns"]
     gutter = grid_conf["gutter"]
