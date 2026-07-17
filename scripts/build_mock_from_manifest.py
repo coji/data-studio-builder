@@ -306,8 +306,14 @@ def svg_treemap(w=280, h=120):
 
 
 def render_table(comp):
-    dims = [d.get("field", d) if isinstance(d, dict) else d for d in comp.get("dimensions", [])]
-    mets = [m.get("field", m) if isinstance(m, dict) else m for m in comp.get("metrics", [])]
+    # 表示名(label)があればフィールド名より優先する
+    # (Data Studio のフィールド編集ポップオーバー「表示名」に対応)
+    def head_of(x):
+        if isinstance(x, dict):
+            return x.get("label") or x.get("field", "")
+        return x
+    dims = [head_of(d) for d in comp.get("dimensions", [])]
+    mets = [head_of(m) for m in comp.get("metrics", [])]
     heads = dims + mets
     sv = comp.get("sample_values") or {}
     rows = sv.get("rows") or [["…"] * len(heads)] * 3
