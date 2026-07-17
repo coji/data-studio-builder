@@ -1,0 +1,11 @@
+{
+  "name": "data-studio-builder",
+  "description": "Google Data Studio (旧 Looker Studio) のダッシュボードを、Googleスプレッドシートを起点に設計・構築するスキル。実データ確認 → 実現可能性監査 → 制約付きHTMLモック提示 → 議論・承認 → 実装引き継ぎのゲート式ワークフロー。",
+  "version": "1.0.0",
+  "author": {
+    "name": "coji"
+  },
+  "homepage": "https://github.com/coji/data-studio-builder",
+  "repository": "https://github.com/coji/data-studio-builder",
+  "license": "MIT"
+}

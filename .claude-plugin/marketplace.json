@@ -1,0 +1,17 @@
+{
+  "name": "data-studio-builder",
+  "owner": {
+    "name": "coji"
+  },
+  "plugins": [
+    {
+      "name": "data-studio-builder",
+      "source": "./",
+      "description": "Google Data Studio (旧 Looker Studio) のダッシュボードをスプレッドシートから設計・構築するゲート式ワークフロー。ネイティブ機能カタログで実現可能性を監査し、HTMLモックで合意してから実装へ引き継ぐ。",
+      "version": "1.0.0",
+      "author": {
+        "name": "coji"
+      }
+    }
+  ]
+}

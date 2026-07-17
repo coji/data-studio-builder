@@ -1,0 +1,14 @@
+#!/usr/bin/env bash
+# 同梱JSON・スクリプト・SKILL.md に触れたコミットのときだけ配布前チェックを回す
+# (毎回走らせると遅いので、関係するファイルが staged のときだけ)。
+#
+# 有効化: git config core.hooksPath .githooks
+
+set -euo pipefail
+
+REPO_ROOT="$(git rev-parse --show-toplevel)"
+
+if git -C "${REPO_ROOT}" diff --cached --name-only \
+  | grep -qE '^skills/data-studio-builder/(scripts/|references/.*\.json$|SKILL\.md$|assets/)|^\.claude-plugin/'; then
+  "${REPO_ROOT}/dev/check-skill.sh"
+fi

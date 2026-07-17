@@ -1,4 +1,7 @@
-.claude/skills-workspaces/
-.data-studio-work/
 .DS_Store
+__pycache__/
+.claude/skills-workspaces/
 .claude/skills/
+
+# 案件ごとの作業ディレクトリ。実データ・機密(NDA)を含みうるためコミットしない
+.data-studio-work/
